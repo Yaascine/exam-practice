@@ -9,23 +9,54 @@
       "difficulty": "easy",
       "statement": "A voting machine has three judges $A$, $B$, $C$. Each presses a button (1 = yes, 0 = no). The output $F$ is 1 exactly when a majority (at least two) vote yes. Derive the logic, minimise it, and read the K-map.",
       "given": [
-        { "label": "Inputs", "value": "A, B, C (active-high)" },
-        { "label": "Output", "value": "F = 1 iff at least two inputs are 1" }
+        {
+          "label": "Inputs",
+          "value": "A, B, C (active-high)"
+        },
+        {
+          "label": "Output",
+          "value": "F = 1 iff at least two inputs are 1"
+        }
       ],
-      "assumptions": ["Active-high logic; no don't-cares.", "A is the most-significant bit of the minterm index."],
+      "assumptions": [
+        "Active-high logic; no don't-cares.",
+        "A is the most-significant bit of the minterm index."
+      ],
       "visual": {
         "type": "dld",
         "kind": "kmap",
         "vars": 3,
-        "minterms": [3, 5, 6, 7],
-        "groups": [[3, 7], [5, 7], [6, 7]],
+        "minterms": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "groups": [
+          [
+            3,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ]
+        ],
         "revealLevel": "l3"
       },
       "levels": [
         {
           "id": "l1",
           "question": "How many of the 8 input combinations make $F = 1$?",
-          "answer": { "type": "integer", "value": 4, "display": "4" },
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
           "hint": "List the combinations with at least two 1s.",
           "hint2": "Count the weight-2 and weight-3 rows of the truth table.",
           "solution": "The rows with at least two 1s are 011, 101, 110, 111 — minterms 3, 5, 6, 7. That is 4 combinations."
@@ -33,7 +64,11 @@
         {
           "id": "l2",
           "question": "Write $F$ as a sum-of-products boolean expression.",
-          "answer": { "type": "boolean", "expr": "AB+BC+AC", "display": "AB + BC + AC" },
+          "answer": {
+            "type": "boolean",
+            "expr": "AB+BC+AC",
+            "display": "AB + BC + AC"
+          },
           "hint": "Each pair of judges being yes is enough; OR the pairs.",
           "hint2": "F is the OR of the three pairwise ANDs.",
           "solution": "A majority means at least one pair is yes: $F = AB + BC + AC$. (Any equivalent form is accepted, e.g. the canonical sum $A'BC+AB'C+ABC'+ABC$.)"
@@ -41,7 +76,11 @@
         {
           "id": "l3",
           "question": "What is the minimum number of literals in a sum-of-products for $F$?",
-          "answer": { "type": "integer", "value": 6, "display": "6" },
+          "answer": {
+            "type": "integer",
+            "value": 6,
+            "display": "6"
+          },
           "hint": "Group the 1s in the K-map into the largest possible blocks.",
           "hint2": "Three essential prime implicants, each a 2-literal product.",
           "solution": "The K-map gives three essential prime implicants: $AB$, $BC$, $AC$ (each covers a minterm the others miss). Minimal SOP $F=AB+BC+AC$ has $2+2+2=6$ literals."
@@ -49,10 +88,4090 @@
         {
           "id": "l4",
           "question": "For $A=1, B=0, C=1$, what is $F$?",
-          "answer": { "type": "integer", "value": 1, "display": "1" },
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
           "hint": "Substitute into your expression, or count the yes votes.",
           "hint2": "Two of the three inputs are yes.",
           "solution": "$A=1,B=0,C=1$ has two yes votes (A and C), a majority, so $F=1$. Check: $AC=1$ makes $F=1$."
+        }
+      ]
+    },
+    {
+      "id": "dld-002",
+      "subject": "digital-logic",
+      "section": "dld-adders",
+      "number": 2,
+      "title": "BCD adder: correcting an invalid digit",
+      "difficulty": "easy",
+      "statement": "A decimal (BCD) adder adds two single decimal digits as 4-bit binary, then corrects any invalid result. In the lab you add $7+8$. Work out the raw binary sum, the correction, and the final BCD word.",
+      "given": [
+        {
+          "label": "Digits",
+          "value": "7 and 8 (single BCD digits)"
+        },
+        {
+          "label": "Correction rule",
+          "value": "add 6 when binary sum > 9 or a carry is generated"
+        }
+      ],
+      "assumptions": [
+        "Active-high binary logic.",
+        "A is the most-significant bit of each 4-bit group.",
+        "Correction condition here is binary sum > 9."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the raw 4-bit binary sum of $7+8$ (before any correction)?",
+          "answer": {
+            "type": "integer",
+            "value": 15,
+            "display": "15"
+          },
+          "hint": "Add the two digits as ordinary binary numbers.",
+          "hint2": "Perform straight binary addition of the two BCD digits.",
+          "solution": "$7=0111$, $8=1000$. Binary addition: $0111+1000=1111$, which is $15$ in decimal. This is greater than $9$, so it is not a valid single BCD digit."
+        },
+        {
+          "id": "l2",
+          "question": "What constant must be added to a binary sum greater than $9$ to correct it to BCD?",
+          "answer": {
+            "type": "integer",
+            "value": 6,
+            "display": "6"
+          },
+          "hint": "A BCD digit above nine must skip the six invalid 4-bit codes.",
+          "hint2": "The correction adds the gap between a binary carry and a decimal carry.",
+          "solution": "Binary carries at $16$ but a decimal digit carries at $10$. Adding $6$ ($0110$) skips the six invalid codes $1010$–$1111$ and produces the decimal carry: $15+6=21=0001\\,0101_{\\text{BCD}}$."
+        },
+        {
+          "id": "l3",
+          "question": "Write the corrected result as two BCD digits (tens then units), each a 4-bit group.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "0001",
+              "0101"
+            ],
+            "display": "0001 0101"
+          },
+          "hint": "After correction, split the result into a tens nibble and a units nibble.",
+          "hint2": "Encode each corrected decimal digit as its own four-bit group.",
+          "solution": "$15+6=21=0001\\,0101_2$. The upper nibble $0001$ is the decimal carry (tens digit $1$) and the lower nibble $0101$ is the units digit $5$, so the corrected BCD word represents $15$."
+        },
+        {
+          "id": "l4",
+          "question": "How many ordered pairs of decimal digits $(a,b)$, $0\\le a,b\\le9$, produce a binary sum that needs correction?",
+          "answer": {
+            "type": "integer",
+            "value": 45,
+            "display": "45"
+          },
+          "hint": "Count ordered digit pairs whose binary sum exceeds nine.",
+          "hint2": "Enumerate all pairs of decimal digits and test the correction condition.",
+          "solution": "Correction is needed when $a+b>9$. For $a=1$ there is $1$ choice ($b=9$), for $a=2$ there are $2$, ..., for $a=9$ there are $9$. Total $1+2+\\cdots+9=45$."
+        }
+      ]
+    },
+    {
+      "id": "dld-003",
+      "subject": "digital-logic",
+      "section": "dld-adders",
+      "number": 3,
+      "title": "2-bit array multiplier: partial products",
+      "difficulty": "medium",
+      "statement": "A $2\\times2$ binary multiplier forms partial products from $A=A_1A_0$ and $B=B_1B_0$ and adds them. Derive the product bits $P_3P_2P_1P_0$ from the partial-product columns.",
+      "given": [
+        {
+          "label": "Operands",
+          "value": "A = A1A0, B = B1B0 (unsigned)"
+        },
+        {
+          "label": "Product",
+          "value": "P3P2P1P0 = A × B"
+        }
+      ],
+      "assumptions": [
+        "A1 and B1 are the most-significant bits.",
+        "Unsigned multiplication.",
+        "P0 = A0B0 (column 0, no adder)."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write the product bit $P_1$ (the first column that needs an adder) as a boolean expression.",
+          "answer": {
+            "type": "boolean",
+            "expr": "A1B0^A0B1",
+            "display": "A1B0 ⊕ A0B1"
+          },
+          "hint": "The second column adds two partial-product bits with no incoming carry.",
+          "hint2": "A half-adder sum is the XOR of its two inputs.",
+          "solution": "Column 1 adds $A_1B_0$ and $A_0B_1$ with no carry-in, so $P_1=A_1B_0\\oplus A_0B_1$."
+        },
+        {
+          "id": "l2",
+          "question": "Write the carry $C_1$ generated by that column into the next column.",
+          "answer": {
+            "type": "boolean",
+            "expr": "A1B0A0B1",
+            "display": "A1B0 · A0B1"
+          },
+          "hint": "A carry appears only when both partial-product bits in the column are high.",
+          "hint2": "The half-adder carry is the AND of its two inputs.",
+          "solution": "The column-1 carry is $C_1=A_1B_0\\cdot A_0B_1$."
+        },
+        {
+          "id": "l3",
+          "question": "Write the product bit $P_2$ in terms of the partial products and $C_1$.",
+          "answer": {
+            "type": "boolean",
+            "expr": "A1B1^(A1B0A0B1)",
+            "display": "A1B1 ⊕ (A1B0·A0B1)"
+          },
+          "hint": "Column 2 adds the remaining partial product to the incoming carry.",
+          "hint2": "A full-adder sum with one input zero reduces to an XOR.",
+          "solution": "Column 2 adds $A_1B_1$ and $C_1$ (no other partial product), so $P_2=A_1B_1\\oplus C_1=A_1B_1\\oplus(A_1B_0A_0B_1)$."
+        },
+        {
+          "id": "l4",
+          "question": "What decimal product does the multiplier output for $A=11_2$ and $B=10_2$?",
+          "answer": {
+            "type": "integer",
+            "value": 6,
+            "display": "6"
+          },
+          "hint": "Convert the two operands to decimal and multiply.",
+          "hint2": "Evaluate the unsigned product of the two operand values.",
+          "solution": "$A=11_2=3$, $B=10_2=2$. Product $=3\\times2=6=0110_2$. Check: $P_3P_2P_1P_0=0110$."
+        }
+      ]
+    },
+    {
+      "id": "dld-004",
+      "subject": "digital-logic",
+      "section": "dld-adders",
+      "number": 4,
+      "title": "Design a 2-bit magnitude comparator (A > B)",
+      "difficulty": "hard",
+      "statement": "Design the greater-than output $G$ of a 2-bit magnitude comparator. Let $A_1A_0$ and $B_1B_0$ be the two unsigned numbers ($A_1,B_1$ the MSBs). $G=1$ exactly when $A>B$. Minimise $G$ and read the K-map.",
+      "given": [
+        {
+          "label": "Inputs",
+          "value": "A1A0 and B1B0 (unsigned 2-bit)"
+        },
+        {
+          "label": "Output",
+          "value": "G = 1 iff A > B"
+        }
+      ],
+      "assumptions": [
+        "A1, B1 are most-significant bits.",
+        "Minterm index order A1A0B1B0.",
+        "No don't-cares."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "How many of the 16 input combinations give $G=1$?",
+          "answer": {
+            "type": "integer",
+            "value": 6,
+            "display": "6"
+          },
+          "hint": "Compare the two 2-bit numbers on every input row.",
+          "hint2": "Count the rows where the first number exceeds the second.",
+          "solution": "Listing $A>B$: minterms $4,8,9,12,13,14$ (with $A_1A_0B_1B_0$ ordering). That is $6$ combinations."
+        },
+        {
+          "id": "l2",
+          "question": "Write a sum-of-products expression for $G$.",
+          "answer": {
+            "type": "boolean",
+            "expr": "A1B1'+A1A0B0'+A0B1'B0'",
+            "display": "A1B1' + A1A0B0' + A0B1'B0'"
+          },
+          "hint": "A beats B if its high bit wins, or the high bits tie and the low bit decides.",
+          "hint2": "Build the greater-than function from bit comparisons and OR the cases.",
+          "solution": "$G=A_1B_1' + (A_1\\odot B_1)A_0B_0'$. Expanding the XNOR and minimising gives $G=A_1B_1'+A_1A_0B_0'+A_0B_1'B_0'$."
+        },
+        {
+          "id": "l3",
+          "question": "What is the minimum number of literals in a sum-of-products for $G$?",
+          "answer": {
+            "type": "integer",
+            "value": 8,
+            "display": "8"
+          },
+          "hint": "Group the 1s in the K-map into the largest possible blocks.",
+          "hint2": "Count literals across the essential prime implicants.",
+          "solution": "The K-map yields three essential prime implicants: $A_1B_1'$ (2 literals), $A_1A_0B_0'$ (3) and $A_0B_1'B_0'$ (3). Minimum SOP literal count $=2+3+3=8$."
+        },
+        {
+          "id": "l4",
+          "question": "For $A=01_2$ and $B=10_2$, what is $G$?",
+          "answer": {
+            "type": "integer",
+            "value": 0,
+            "display": "0"
+          },
+          "hint": "Substitute the two numbers and compare their values.",
+          "hint2": "Evaluate the greater-than condition for the given operands.",
+          "solution": "$A=01_2=1$, $B=10_2=2$. Since $1<2$, $G=0$."
+        }
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "kmap",
+        "vars": 4,
+        "minterms": [
+          4,
+          8,
+          9,
+          12,
+          13,
+          14
+        ],
+        "groups": [
+          [
+            8,
+            9,
+            12,
+            13
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            4,
+            12
+          ]
+        ],
+        "revealLevel": "l2"
+      }
+    },
+    {
+      "id": "dld-005",
+      "subject": "digital-logic",
+      "section": "dld-adders",
+      "number": 5,
+      "title": "Lab: Excess-3 to Gray code converter",
+      "difficulty": "hard",
+      "statement": "A lab instrument reads a decimal digit in Excess-3 code and must display it in Gray code. The 4-bit input $ABCD$ ($A$ MSB) is the Excess-3 code of digit $d$ (so the input value is $d+3$); the output $WXYZ$ is the 4-bit Gray code of $d$. Only input codes $0011$–$1100$ are valid; the rest are don't-cares. Derive the converter.",
+      "given": [
+        {
+          "label": "Input",
+          "value": "ABCD = Excess-3 code of digit d (value d+3)"
+        },
+        {
+          "label": "Output",
+          "value": "WXYZ = 4-bit Gray code of d"
+        }
+      ],
+      "assumptions": [
+        "A and W are most-significant bits.",
+        "Valid inputs 0011..1100; others are don't-cares.",
+        "Gray(d) = d XOR (d >> 1)."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "For digit $5$, give the Excess-3 input code and the Gray output code (input then output).",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "1000",
+              "0111"
+            ],
+            "display": "1000 → 0111"
+          },
+          "hint": "Excess-3 shifts the digit up by three; Gray code changes one bit at a time.",
+          "hint2": "Add three to the digit for the input code; reflect the binary value to get Gray.",
+          "solution": "Digit $5$: Excess-3 $=5+3=8=1000$. Gray of $5$: $5=0101_2$, Gray $=0101\\oplus0010=0111$. So input $1000$, output $0111$."
+        },
+        {
+          "id": "l2",
+          "question": "Write the least-significant Gray output bit $Z$ as a minimal expression in $A,B,C,D$.",
+          "answer": {
+            "type": "boolean",
+            "expr": "C'",
+            "display": "C'",
+            "minimal": true,
+            "literals": 1
+          },
+          "hint": "Inspect the least-significant output bit across the valid rows.",
+          "hint2": "Minimise the output bit with a K-map, treating invalid codes as don't-cares.",
+          "solution": "Over the valid codes the LSB of the Gray output equals the complement of input bit $C$: $Z=C'$. (Gray LSB $=d_0\\oplus d_1$, and adding three makes this reduce to $C'$.) One literal."
+        },
+        {
+          "id": "l3",
+          "question": "Write the Gray output bit $X$ (weight 4) as a minimal sum-of-products.",
+          "answer": {
+            "type": "boolean",
+            "expr": "A+BCD",
+            "display": "A + BCD",
+            "minimal": true,
+            "literals": 4
+          },
+          "hint": "Group the 1s of this output bit, using the invalid codes as don't-cares.",
+          "hint2": "Find the minimal sum-of-products for the bit.",
+          "solution": "K-map minimisation with don't-cares $0,1,2,13,14,15$ gives $X=A+BCD$ (4 literals)."
+        },
+        {
+          "id": "l4",
+          "question": "How many input codes are don't-cares for this converter?",
+          "answer": {
+            "type": "integer",
+            "value": 6,
+            "display": "6"
+          },
+          "hint": "Count input codes outside the valid Excess-3 range.",
+          "hint2": "Subtract the number of valid digit codes from all possible input codes.",
+          "solution": "Valid Excess-3 codes for digits $0$–$9$ are $3$–$12$ (10 codes). Of $16$ possible codes, $16-10=6$ are don't-cares: $0,1,2,13,14,15$."
+        }
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "truth-table",
+        "vars": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "outputs": [
+          {
+            "name": "W",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "X",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Y",
+            "values": [
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Z",
+            "values": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l1"
+      }
+    },
+    {
+      "id": "dld-006",
+      "subject": "digital-logic",
+      "section": "dld-decoders",
+      "number": 1,
+      "title": "2-to-4 decoder with active-low enable",
+      "difficulty": "easy",
+      "statement": "A 2-to-4 decoder has select inputs $A$ (MSB) and $B$, an active-low enable $E$ (the decoder works when $E=0$), and active-low outputs $Y_0$–$Y_3$ (the selected output goes to 0). It can also be used as a demultiplexer.",
+      "given": [
+        {
+          "label": "Selects",
+          "value": "A (MSB), B"
+        },
+        {
+          "label": "Enable",
+          "value": "E, active-low"
+        },
+        {
+          "label": "Outputs",
+          "value": "Y0..Y3, active-low"
+        }
+      ],
+      "assumptions": [
+        "Active-low enable and outputs.",
+        "A is the most-significant select bit."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "With $E=0$ and $AB=10$, which output index goes low?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "Decode the binary value on the select lines.",
+          "hint2": "The selected output index equals the binary value of the selects.",
+          "solution": "$AB=10_2=2$, so output $Y_2$ is selected and goes low (others stay high)."
+        },
+        {
+          "id": "l2",
+          "question": "Write the active-low output $Y_2$ as a boolean expression in $E,A,B$.",
+          "answer": {
+            "type": "boolean",
+            "expr": "E+A'+B",
+            "display": "E + A' + B"
+          },
+          "hint": "The output is low only when enabled and the selects match that output's minterm.",
+          "hint2": "Complement the enabled minterm to get the active-low output.",
+          "solution": "$Y_2$ is low when $E=0,A=1,B=0$, i.e. $Y_2=(E'\\cdot A\\cdot B')'=E+A'+B$."
+        },
+        {
+          "id": "l3",
+          "question": "Used as a demultiplexer with data input $D$ (applied at the enable), write the data output at $Y_2$.",
+          "answer": {
+            "type": "boolean",
+            "expr": "D'+A'+B",
+            "display": "D' + A' + B"
+          },
+          "hint": "The data is gated onto the selected output; the output stays active-low.",
+          "hint2": "AND the data with the selected minterm, then complement for active-low.",
+          "solution": "As a demux, $Y_2=(D\\cdot A\\cdot B')'=D'+A'+B$. When selected ($A=1,B=0$), $Y_2=D'$, routing the (inverted) data to output 2."
+        },
+        {
+          "id": "l4",
+          "question": "How many select lines does a 1-to-16 demultiplexer need?",
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
+          "hint": "The number of outputs is two to the power of the number of selects.",
+          "hint2": "Solve 2^n = number of outputs for n.",
+          "solution": "$16=2^4$, so $4$ select lines are required."
+        }
+      ]
+    },
+    {
+      "id": "dld-007",
+      "subject": "digital-logic",
+      "section": "dld-decoders",
+      "number": 2,
+      "title": "Implement a function with a decoder and one gate",
+      "difficulty": "medium",
+      "statement": "Implement $F(A,B,C)=\\Sigma m(1,2,4,7)$ using a 3-to-8 decoder (active-high outputs) and a single OR gate. $A$ is the MSB of the minterm index.",
+      "given": [
+        {
+          "label": "Function",
+          "value": "F(A,B,C) = Σm(1,2,4,7)"
+        },
+        {
+          "label": "Decoder",
+          "value": "3-to-8, active-high outputs"
+        }
+      ],
+      "assumptions": [
+        "A is the most-significant bit of the minterm index.",
+        "Active-high decoder outputs."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "How many inputs does the OR gate need?",
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
+          "hint": "One decoder output per minterm of the function.",
+          "hint2": "Count the minterms in the canonical sum.",
+          "solution": "$F$ has four minterms ($1,2,4,7$), so four decoder outputs feed the OR gate: 4 inputs."
+        },
+        {
+          "id": "l2",
+          "question": "Write $F$ using XOR gates.",
+          "answer": {
+            "type": "boolean",
+            "expr": "A^B^C",
+            "display": "A ⊕ B ⊕ C"
+          },
+          "hint": "Look at the parity of the number of 1s in each minterm.",
+          "hint2": "The minterms are exactly the rows with odd input parity.",
+          "solution": "Minterms $1(001),2(010),4(100),7(111)$ are precisely the rows with an odd number of 1s, so $F=A\\oplus B\\oplus C$."
+        },
+        {
+          "id": "l3",
+          "question": "What is $F$ for $A=1,B=0,C=1$?",
+          "answer": {
+            "type": "integer",
+            "value": 0,
+            "display": "0"
+          },
+          "hint": "Substitute into your expression, or count the 1s.",
+          "hint2": "Evaluate the odd-parity function at the given inputs.",
+          "solution": "$101$ has two 1s (even parity), so $F=0$. Minterm $5$ is not in the list."
+        },
+        {
+          "id": "l4",
+          "question": "What is $F$ for $A=1,B=1,C=1$?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "Count how many inputs are high.",
+          "hint2": "Evaluate the odd-parity function at the given inputs.",
+          "solution": "$111$ has three 1s (odd parity), so $F=1$. Minterm $7$ is in the list."
+        }
+      ]
+    },
+    {
+      "id": "dld-008",
+      "subject": "digital-logic",
+      "section": "dld-decoders",
+      "number": 3,
+      "title": "Lab: BCD to 7-segment, segment a",
+      "difficulty": "hard",
+      "statement": "A BCD-to-7-segment decoder drives a common-cathode display (segment ON = 1). For segment $a$ (the top bar), the lit digits are $0,2,3,5,6,7,8,9$. The BCD input is $ABCD$ ($A$ MSB); input codes $10$–$15$ are don't-cares. Derive and minimise the segment-$a$ logic.",
+      "given": [
+        {
+          "label": "Display",
+          "value": "common-cathode, segment ON = 1"
+        },
+        {
+          "label": "Segment a ON",
+          "value": "digits 0,2,3,5,6,7,8,9"
+        }
+      ],
+      "assumptions": [
+        "A is the most-significant BCD bit.",
+        "Codes 1010..1111 are don't-cares."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "How many of the ten digits light segment $a$?",
+          "answer": {
+            "type": "integer",
+            "value": 8,
+            "display": "8"
+          },
+          "hint": "Count the digits listed as lighting the segment.",
+          "hint2": "Tally the digits for which the segment is ON.",
+          "solution": "Digits $0,2,3,5,6,7,8,9$ light segment $a$: that is $8$ digits (only $1$ and $4$ are off)."
+        },
+        {
+          "id": "l2",
+          "question": "Write a minimal sum-of-products for segment $a$.",
+          "answer": {
+            "type": "boolean",
+            "expr": "A+C+BD+B'D'",
+            "display": "A + C + BD + B'D'",
+            "minimal": true,
+            "literals": 6
+          },
+          "hint": "Group the 1s in the K-map, using the invalid codes as don't-cares.",
+          "hint2": "Find the essential prime implicants of the segment function.",
+          "solution": "With don't-cares $10$–$15$, the K-map gives $a=A+C+BD+B'D'$ (6 literals)."
+        },
+        {
+          "id": "l3",
+          "question": "Which digits do NOT light segment $a$? List them in increasing order.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "1",
+              "4"
+            ],
+            "display": "1, 4"
+          },
+          "hint": "Find the digits absent from the lit list.",
+          "hint2": "Subtract the lit digits from the full set of decimal digits.",
+          "solution": "Of $0$–$9$, only $1$ and $4$ leave segment $a$ off."
+        },
+        {
+          "id": "l4",
+          "question": "How many minterms are don't-cares?",
+          "answer": {
+            "type": "integer",
+            "value": 6,
+            "display": "6"
+          },
+          "hint": "Count the invalid BCD codes.",
+          "hint2": "Subtract the valid digit codes from all 4-bit codes.",
+          "solution": "Codes $10,11,12,13,14,15$ are invalid BCD: $6$ don't-cares."
+        }
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "kmap",
+        "vars": 4,
+        "minterms": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "dontcares": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "groups": [
+          [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          [
+            2,
+            3,
+            6,
+            7,
+            10,
+            11,
+            14,
+            15
+          ],
+          [
+            5,
+            7,
+            13,
+            15
+          ],
+          [
+            0,
+            2,
+            8,
+            10
+          ]
+        ],
+        "revealLevel": "l2"
+      }
+    },
+    {
+      "id": "dld-009",
+      "subject": "digital-logic",
+      "section": "dld-encoders",
+      "number": 1,
+      "title": "4-to-2 priority encoder",
+      "difficulty": "easy",
+      "statement": "A 4-to-2 priority encoder has active-high inputs $D_3,D_2,D_1,D_0$ with $D_3$ the highest priority, outputs $Y_1Y_0$, and a valid flag $V$. When several inputs are high, the highest-priority one is encoded.",
+      "given": [
+        {
+          "label": "Inputs",
+          "value": "D3..D0, active-high, D3 highest priority"
+        },
+        {
+          "label": "Outputs",
+          "value": "Y1Y0 code, V valid"
+        }
+      ],
+      "assumptions": [
+        "Active-high inputs and outputs.",
+        "D3 has the highest priority."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write the output $Y_1$ as a boolean expression.",
+          "answer": {
+            "type": "boolean",
+            "expr": "D3+D2",
+            "display": "D3 + D2"
+          },
+          "hint": "The high output bit is set by the two highest-priority inputs.",
+          "hint2": "OR the inputs whose encoded code has the high bit set.",
+          "solution": "$Y_1=1$ for codes $2$ and $3$, i.e. when $D_3$ or $D_2$ is the highest active input: $Y_1=D_3+D_2$."
+        },
+        {
+          "id": "l2",
+          "question": "Write the output $Y_0$ as a boolean expression.",
+          "answer": {
+            "type": "boolean",
+            "expr": "D3+D1D2'",
+            "display": "D3 + D1D2'"
+          },
+          "hint": "The low output bit is set by odd-numbered inputs, respecting priority.",
+          "hint2": "OR the highest-priority conditions that encode an odd index.",
+          "solution": "$Y_0=1$ when $D_3$ is active, or when $D_1$ is active and $D_2$ is not: $Y_0=D_3+D_1D_2'$."
+        },
+        {
+          "id": "l3",
+          "question": "What decimal value is encoded when $D_3D_2D_1D_0=0101$?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "Pick the highest-priority input that is high.",
+          "hint2": "Encode the index of the highest-priority active input.",
+          "solution": "$D_2=1$ and $D_0=1$; $D_2$ has higher priority, so the output encodes $2$ ($Y_1Y_0=10$)."
+        },
+        {
+          "id": "l4",
+          "question": "Write the valid flag $V$ (high when any input is high).",
+          "answer": {
+            "type": "boolean",
+            "expr": "D3+D2+D1+D0",
+            "display": "D3 + D2 + D1 + D0"
+          },
+          "hint": "The output is valid whenever at least one input is asserted.",
+          "hint2": "OR all of the inputs together.",
+          "solution": "$V=D_3+D_2+D_1+D_0$."
+        }
+      ]
+    },
+    {
+      "id": "dld-010",
+      "subject": "digital-logic",
+      "section": "dld-encoders",
+      "number": 2,
+      "title": "Ordinary 8-to-3 encoder: the ambiguity problem",
+      "difficulty": "hard",
+      "statement": "An ordinary (non-priority) 8-to-3 encoder has active-high inputs $D_0$–$D_7$ and outputs $Y_2Y_1Y_0$. It is only defined when exactly one input is high. Derive its equations and see what goes wrong with multiple active inputs.",
+      "given": [
+        {
+          "label": "Inputs",
+          "value": "D0..D7, active-high"
+        },
+        {
+          "label": "Constraint",
+          "value": "exactly one input high for valid operation"
+        }
+      ],
+      "assumptions": [
+        "Active-high inputs and outputs.",
+        "No priority logic."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write the output $Y_2$ as a boolean expression.",
+          "answer": {
+            "type": "boolean",
+            "expr": "D4+D5+D6+D7",
+            "display": "D4 + D5 + D6 + D7"
+          },
+          "hint": "The high output bit is set by the upper half of the inputs.",
+          "hint2": "OR the inputs whose index has the high bit set.",
+          "solution": "$Y_2=1$ for input indices $4$–$7$: $Y_2=D_4+D_5+D_6+D_7$."
+        },
+        {
+          "id": "l2",
+          "question": "Write the output $Y_0$ as a boolean expression.",
+          "answer": {
+            "type": "boolean",
+            "expr": "D1+D3+D5+D7",
+            "display": "D1 + D3 + D5 + D7"
+          },
+          "hint": "The low output bit is set by the odd-indexed inputs.",
+          "hint2": "OR the inputs whose index is odd.",
+          "solution": "$Y_0=1$ for odd indices: $Y_0=D_1+D_3+D_5+D_7$."
+        },
+        {
+          "id": "l3",
+          "question": "If $D_5$ and $D_2$ are both high (an invalid condition), what decimal value appears at the output?",
+          "answer": {
+            "type": "integer",
+            "value": 7,
+            "display": "7"
+          },
+          "hint": "Evaluate each output equation with both inputs high.",
+          "hint2": "OR together the contributions of all active inputs.",
+          "solution": "$D_5$ sets $Y_2,Y_0$; $D_2$ sets $Y_1$. Together $Y_2Y_1Y_0=111=7$, which is neither $5$ nor $2$ — the ambiguity of a non-priority encoder."
+        },
+        {
+          "id": "l4",
+          "question": "How many input patterns are valid (exactly one input high)?",
+          "answer": {
+            "type": "integer",
+            "value": 8,
+            "display": "8"
+          },
+          "hint": "Count the ways to choose a single active input.",
+          "hint2": "One valid pattern per input line.",
+          "solution": "Exactly one of the $8$ inputs high gives $8$ valid patterns."
+        }
+      ]
+    },
+    {
+      "id": "dld-011",
+      "subject": "digital-logic",
+      "section": "dld-mux",
+      "number": 1,
+      "title": "4-to-1 multiplexer basics",
+      "difficulty": "easy",
+      "statement": "A 4-to-1 multiplexer routes one of four data inputs $A,B,C,D$ (connected to $I_0,I_1,I_2,I_3$) to the output $F$, chosen by select lines $S$ (MSB) and $T$.",
+      "given": [
+        {
+          "label": "Data inputs",
+          "value": "I0=A, I1=B, I2=C, I3=D"
+        },
+        {
+          "label": "Selects",
+          "value": "S (MSB), T"
+        }
+      ],
+      "assumptions": [
+        "S is the most-significant select bit.",
+        "Active-high logic."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Which input index is selected when $ST=10$?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "Read the select lines as a binary number.",
+          "hint2": "The selected input index equals the binary value of the selects.",
+          "solution": "$ST=10_2=2$, so input $I_2=C$ is routed to $F$."
+        },
+        {
+          "id": "l2",
+          "question": "Write the output $F$ as a boolean expression.",
+          "answer": {
+            "type": "boolean",
+            "expr": "AS'T'+BS'T+CST'+DST",
+            "display": "A S'T' + B S'T + C S T' + D S T"
+          },
+          "hint": "Each data input is gated by its own select minterm.",
+          "hint2": "OR the data inputs ANDed with their select minterms.",
+          "solution": "$F=A S'T' + B S'T + C S T' + D S T$."
+        },
+        {
+          "id": "l3",
+          "question": "With $ABCD=1010$ and $ST=01$, what is $F$?",
+          "answer": {
+            "type": "integer",
+            "value": 0,
+            "display": "0"
+          },
+          "hint": "Determine which input is selected, then read its value.",
+          "hint2": "Evaluate the routed data input at the given selects.",
+          "solution": "$ST=01$ selects $I_1=B$. With $ABCD=1010$, $B=0$, so $F=0$."
+        },
+        {
+          "id": "l4",
+          "question": "How many select lines does a 16-to-1 multiplexer need?",
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
+          "hint": "The number of inputs is two to the power of the number of selects.",
+          "hint2": "Solve 2^n = number of inputs for n.",
+          "solution": "$16=2^4$, so $4$ select lines."
+        }
+      ]
+    },
+    {
+      "id": "dld-012",
+      "subject": "digital-logic",
+      "section": "dld-mux",
+      "number": 2,
+      "title": "Tri-state bus sharing",
+      "difficulty": "easy",
+      "statement": "Four devices share a single bus line, each through its own tri-state buffer with an enable. A tri-state buffer drives the bus when enabled and presents a high-impedance (disconnected) output when disabled.",
+      "given": [
+        {
+          "label": "Devices",
+          "value": "4, each with a tri-state buffer"
+        },
+        {
+          "label": "Rule",
+          "value": "at most one buffer enabled at a time"
+        }
+      ],
+      "assumptions": [
+        "Active-high enables.",
+        "High-impedance when disabled."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "How many tri-state buffers are needed?",
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
+          "hint": "One buffer per device that may drive the bus.",
+          "hint2": "Count the devices sharing the bus.",
+          "solution": "Each of the four devices needs one tri-state buffer: $4$."
+        },
+        {
+          "id": "l2",
+          "question": "When all enables are deasserted, what is the state of the bus?",
+          "answer": {
+            "type": "choice",
+            "value": "High-impedance",
+            "options": [
+              "High-impedance",
+              "Logic 0",
+              "Logic 1",
+              "Bus contention"
+            ],
+            "display": "High-impedance"
+          },
+          "hint": "No buffer is driving the line.",
+          "hint2": "A disabled tri-state output disconnects from the bus.",
+          "solution": "With every buffer disabled the bus is floating: high-impedance (Z)."
+        },
+        {
+          "id": "l3",
+          "question": "At most how many devices may drive the bus at once without contention?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "Two drivers fighting over the line cause contention.",
+          "hint2": "Only one driver may assert the bus at a time.",
+          "solution": "Exactly one device may drive the bus at a time; more causes contention. So $1$."
+        },
+        {
+          "id": "l4",
+          "question": "Of the $2^4$ enable combinations, how many are contention-free (at most one buffer enabled)?",
+          "answer": {
+            "type": "integer",
+            "value": 5,
+            "display": "5"
+          },
+          "hint": "Count the all-disabled case plus each single-enabled case.",
+          "hint2": "Sum the combinations with zero or one enable asserted.",
+          "solution": "All-disabled: $1$ combination. Exactly one enabled: $4$ combinations. Total $1+4=5$ contention-free combinations."
+        }
+      ]
+    },
+    {
+      "id": "dld-013",
+      "subject": "digital-logic",
+      "section": "dld-mux",
+      "number": 3,
+      "title": "Implement a 4-variable function with an 8-to-1 mux",
+      "difficulty": "medium",
+      "statement": "Implement $F(A,B,C,D)=\\Sigma m(0,2,5,7,8,10,13,15)$ using an 8-to-1 multiplexer. Use $A,B,C$ as the select lines ($A$ MSB) and let each data input $I_0$–$I_7$ be a function of the remaining variable $D$.",
+      "given": [
+        {
+          "label": "Function",
+          "value": "F(A,B,C,D) = Σm(0,2,5,7,8,10,13,15)"
+        },
+        {
+          "label": "Selects",
+          "value": "A (MSB), B, C"
+        }
+      ],
+      "assumptions": [
+        "A is the most-significant bit of the minterm index.",
+        "Data inputs may use D or D'."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "How many select lines are used?",
+          "answer": {
+            "type": "integer",
+            "value": 3,
+            "display": "3"
+          },
+          "hint": "An 8-to-1 mux chooses among eight inputs.",
+          "hint2": "Solve 2^n = 8 for the number of selects.",
+          "solution": "$8=2^3$, so $3$ select lines ($A,B,C$)."
+        },
+        {
+          "id": "l2",
+          "question": "Give the data-input settings $I_0,I_1,\\ldots,I_7$ in order (each is $D$, $D'$, 0 or 1).",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "D'",
+              "D'",
+              "D",
+              "D",
+              "D'",
+              "D'",
+              "D",
+              "D"
+            ],
+            "display": "D', D', D, D, D', D', D, D"
+          },
+          "hint": "For each select combination, see how F varies with the remaining variable.",
+          "hint2": "Shannon-expand F about the select variables and read each cofactor.",
+          "solution": "Grouping minterms by $ABC$: $000,001,100,101$ give $F=D'$; $010,011,110,111$ give $F=D$. So $I_0..I_7=D',D',D,D,D',D',D,D$."
+        },
+        {
+          "id": "l3",
+          "question": "Simplify $F$ to a minimal sum-of-products.",
+          "answer": {
+            "type": "boolean",
+            "expr": "BD+B'D'",
+            "display": "BD + B'D'",
+            "minimal": true,
+            "literals": 4
+          },
+          "hint": "Notice which variables actually control the output.",
+          "hint2": "Minimise the function with a K-map.",
+          "solution": "The K-map collapses to $F=BD+B'D'$ (an XNOR of $B$ and $D$), independent of $A$ and $C$: 4 literals."
+        },
+        {
+          "id": "l4",
+          "question": "What is $F$ for $ABCD=1011$?",
+          "answer": {
+            "type": "integer",
+            "value": 0,
+            "display": "0"
+          },
+          "hint": "Check whether the minterm index is in the list.",
+          "hint2": "Evaluate the simplified function at the given inputs.",
+          "solution": "$1011_2=11$, not in the minterm list. Also $B=0,D=1$ gives $BD+B'D'=0$. So $F=0$."
+        }
+      ]
+    },
+    {
+      "id": "dld-014",
+      "subject": "digital-logic",
+      "section": "dld-latches",
+      "number": 1,
+      "title": "SR latch with NOR gates",
+      "difficulty": "easy",
+      "statement": "A basic SR latch is built from two cross-coupled NOR gates with active-high inputs $S$ (set) and $R$ (reset), and complementary outputs $Q$ and $Q'$.",
+      "given": [
+        {
+          "label": "Latch",
+          "value": "cross-coupled NOR, active-high S,R"
+        },
+        {
+          "label": "Outputs",
+          "value": "Q and Q' (complementary)"
+        }
+      ],
+      "assumptions": [
+        "Active-high inputs.",
+        "NOR-based SR latch."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "With $S=1,R=0$, what is $Q$?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "The set input forces the latch into the set state.",
+          "hint2": "Apply the set condition of the NOR SR latch.",
+          "solution": "$S=1,R=0$ sets the latch: $Q=1$."
+        },
+        {
+          "id": "l2",
+          "question": "With $S=0,R=0$ and the previous $Q=1$, what is $Q$?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "With neither input asserted the latch remembers its state.",
+          "hint2": "The hold condition preserves the stored bit.",
+          "solution": "$S=R=0$ is the hold condition, so $Q$ stays $1$."
+        },
+        {
+          "id": "l3",
+          "question": "Which input combination $(S,R)$ is forbidden? Give S then R.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "1",
+              "1"
+            ],
+            "display": "S=1, R=1"
+          },
+          "hint": "Asserting both inputs at once breaks the complement relationship.",
+          "hint2": "Identify the input pair that drives both outputs to the same level.",
+          "solution": "$S=R=1$ forces both NOR outputs to $0$, violating $Q'=\\overline{Q}$; it is the forbidden combination."
+        },
+        {
+          "id": "l4",
+          "question": "When $S=R=1$, both outputs are forced to 0. What is $Q+Q'$ then?",
+          "answer": {
+            "type": "integer",
+            "value": 0,
+            "display": "0"
+          },
+          "hint": "Evaluate the OR of the two outputs under the forbidden input.",
+          "hint2": "Substitute the forced output values into the sum.",
+          "solution": "Under $S=R=1$, $Q=0$ and $Q'=0$, so $Q+Q'=0$ (normally it should be $1$)."
+        }
+      ]
+    },
+    {
+      "id": "dld-015",
+      "subject": "digital-logic",
+      "section": "dld-latches",
+      "number": 2,
+      "title": "Gated D latch: timing trace",
+      "difficulty": "medium",
+      "statement": "A gated D latch is transparent when the control $C=1$ (output follows $D$) and holds its value when $C=0$. Initially $Q=0$. Over six successive intervals the $(C,D)$ pairs are $(1,0),(1,1),(0,0),(0,1),(1,1),(1,0)$. Trace $Q$.",
+      "given": [
+        {
+          "label": "Latch",
+          "value": "gated D, transparent when C=1"
+        },
+        {
+          "label": "Initial",
+          "value": "Q=0"
+        },
+        {
+          "label": "(C,D)",
+          "value": "(1,0),(1,1),(0,0),(0,1),(1,1),(1,0)"
+        }
+      ],
+      "assumptions": [
+        "Level-sensitive (transparent) latch.",
+        "Q sampled per interval."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is $Q$ during interval 2?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "When the control is high the output follows the data.",
+          "hint2": "Read D while the latch is transparent.",
+          "solution": "Interval 2 has $C=1,D=1$, so the latch is transparent and $Q=1$."
+        },
+        {
+          "id": "l2",
+          "question": "Give $Q$ over the six intervals in order.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "0",
+              "1",
+              "1",
+              "1",
+              "1",
+              "0"
+            ],
+            "display": "0 1 1 1 1 0"
+          },
+          "hint": "Follow D when C is high; keep the last value when C is low.",
+          "hint2": "Apply the transparent/hold behaviour interval by interval.",
+          "solution": "Int1 $C=1,D=0\\to Q=0$; Int2 $C=1,D=1\\to Q=1$; Int3 $C=0$ hold $1$; Int4 $C=0$ hold $1$; Int5 $C=1,D=1\\to Q=1$; Int6 $C=1,D=0\\to Q=0$. Trace: $0,1,1,1,1,0$."
+        },
+        {
+          "id": "l3",
+          "question": "How many times does $Q$ change value across the six intervals?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "Count the transitions between successive interval values.",
+          "hint2": "Tally the edges in the Q trace.",
+          "solution": "$Q$ goes $0\\to1$ (interval 2) and $1\\to0$ (interval 6): $2$ changes."
+        },
+        {
+          "id": "l4",
+          "question": "How many times does $Q$ change while $C=0$?",
+          "answer": {
+            "type": "integer",
+            "value": 0,
+            "display": "0"
+          },
+          "hint": "A low control isolates the output from the data.",
+          "hint2": "Count Q transitions during the hold intervals.",
+          "solution": "While $C=0$ the latch holds, so $Q$ never changes: $0$."
+        }
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "C",
+            "values": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "D",
+            "values": [
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "Q",
+            "values": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "revealLevel": "l2"
+      }
+    },
+    {
+      "id": "dld-016",
+      "subject": "digital-logic",
+      "section": "dld-latches",
+      "number": 3,
+      "title": "Switch debounce with a NAND SR latch",
+      "difficulty": "medium",
+      "statement": "A mechanical switch is debounced with a cross-coupled NAND SR latch whose inputs $\\bar S,\\bar R$ are active-low. Initially $Q=0$. Over eight steps the $(\\bar S,\\bar R)$ pairs are $(1,1),(0,1),(1,1),(1,0),(1,1),(0,1),(1,0),(1,1)$. Trace $Q$.",
+      "given": [
+        {
+          "label": "Latch",
+          "value": "cross-coupled NAND, active-low S',R'"
+        },
+        {
+          "label": "Initial",
+          "value": "Q=0"
+        },
+        {
+          "label": "(S',R')",
+          "value": "(1,1),(0,1),(1,1),(1,0),(1,1),(0,1),(1,0),(1,1)"
+        }
+      ],
+      "assumptions": [
+        "Active-low inputs.",
+        "Both inputs high = hold; both low is avoided."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is $Q$ after step 2?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "A low on the set input forces the latch high.",
+          "hint2": "Apply the active-low set condition.",
+          "solution": "Step 2 has $\\bar S=0,\\bar R=1$, which sets the latch: $Q=1$."
+        },
+        {
+          "id": "l2",
+          "question": "Give $Q$ over the eight steps in order.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "0",
+              "1",
+              "1",
+              "0",
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            "display": "0 1 1 0 0 1 0 0"
+          },
+          "hint": "Low set input sets Q high; low reset input clears it; both high holds.",
+          "hint2": "Apply the active-low NAND latch behaviour step by step.",
+          "solution": "Step1 $(1,1)$ hold $0$; Step2 $(0,1)$ set $1$; Step3 $(1,1)$ hold $1$; Step4 $(1,0)$ reset $0$; Step5 $(1,1)$ hold $0$; Step6 $(0,1)$ set $1$; Step7 $(1,0)$ reset $0$; Step8 $(1,1)$ hold $0$. Trace: $0,1,1,0,0,1,0,0$."
+        },
+        {
+          "id": "l3",
+          "question": "How many times does $Q$ change value?",
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
+          "hint": "Count the transitions in the Q trace.",
+          "hint2": "Tally the edges of the output waveform.",
+          "solution": "Transitions: $0\\to1$ (step2), $1\\to0$ (step4), $0\\to1$ (step6), $1\\to0$ (step7): $4$ changes."
+        },
+        {
+          "id": "l4",
+          "question": "What is the final value of $Q$?",
+          "answer": {
+            "type": "integer",
+            "value": 0,
+            "display": "0"
+          },
+          "hint": "Read the last value of the trace.",
+          "hint2": "Evaluate the latch state after the final input pair.",
+          "solution": "The last step $(1,1)$ holds the reset value, so final $Q=0$."
+        }
+      ]
+    },
+    {
+      "id": "dld-017",
+      "subject": "digital-logic",
+      "section": "dld-flipflops",
+      "number": 1,
+      "title": "D flip-flop wired to toggle",
+      "difficulty": "easy",
+      "statement": "A positive-edge-triggered D flip-flop has its $D$ input connected to $Q'$, so it toggles on every rising clock edge. Initially $Q=0$. Six rising edges occur.",
+      "given": [
+        {
+          "label": "Flip-flop",
+          "value": "positive-edge D, D = Q'"
+        },
+        {
+          "label": "Initial",
+          "value": "Q=0"
+        },
+        {
+          "label": "Clock",
+          "value": "6 rising edges"
+        }
+      ],
+      "assumptions": [
+        "Positive-edge triggering.",
+        "D connected to Q' (toggle)."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is $Q$ after the first rising edge?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "The flip-flop copies its D input, which is the complement of Q.",
+          "hint2": "Apply the toggle behaviour on the first edge.",
+          "solution": "$D=Q'=1$ before the edge, so after the first edge $Q=1$."
+        },
+        {
+          "id": "l2",
+          "question": "Give $Q$ after each of the six rising edges.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "1",
+              "0",
+              "1",
+              "0",
+              "1",
+              "0"
+            ],
+            "display": "1 0 1 0 1 0"
+          },
+          "hint": "The output alternates on every edge.",
+          "hint2": "Toggle the stored bit once per clock edge.",
+          "solution": "Starting from $0$, toggling six times gives $1,0,1,0,1,0$."
+        },
+        {
+          "id": "l3",
+          "question": "By what factor does this circuit divide the clock frequency?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "The output completes one full cycle over two input edges.",
+          "hint2": "Compare the output period to the clock period.",
+          "solution": "$Q$ toggles each edge, so its period is two clock periods: divide-by-$2$."
+        },
+        {
+          "id": "l4",
+          "question": "After how many of the six edges is $Q=1$?",
+          "answer": {
+            "type": "integer",
+            "value": 3,
+            "display": "3"
+          },
+          "hint": "Count the high values in the output trace.",
+          "hint2": "Tally the edges that leave the output high.",
+          "solution": "$Q=1$ after edges 1, 3 and 5: $3$ times."
+        }
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "D",
+            "values": [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "Q",
+            "values": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "revealLevel": "l2"
+      }
+    },
+    {
+      "id": "dld-018",
+      "subject": "digital-logic",
+      "section": "dld-flipflops",
+      "number": 2,
+      "title": "JK flip-flop: characteristic equation and trace",
+      "difficulty": "medium",
+      "statement": "A positive-edge-triggered JK flip-flop starts at $Q=0$. At six successive rising edges the $(J,K)$ inputs are $(1,0),(1,1),(0,1),(0,0),(1,1),(1,0)$. Use the characteristic equation to trace $Q$.",
+      "given": [
+        {
+          "label": "Flip-flop",
+          "value": "positive-edge JK"
+        },
+        {
+          "label": "Initial",
+          "value": "Q=0"
+        },
+        {
+          "label": "(J,K)",
+          "value": "(1,0),(1,1),(0,1),(0,0),(1,1),(1,0)"
+        }
+      ],
+      "assumptions": [
+        "Positive-edge triggering.",
+        "J=K=1 toggles."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write the characteristic equation $Q_{next}$ of the JK flip-flop.",
+          "answer": {
+            "type": "boolean",
+            "expr": "JQ'+K'Q",
+            "display": "JQ' + K'Q"
+          },
+          "hint": "The next state combines a set term and a hold/reset term.",
+          "hint2": "Express the next state from the JK excitation behaviour.",
+          "solution": "$Q_{next}=JQ'+K'Q$: set when $J=1,Q=0$; hold/reset governed by $K$."
+        },
+        {
+          "id": "l2",
+          "question": "Give $Q$ after each of the six edges.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "1",
+              "0",
+              "0",
+              "0",
+              "1",
+              "1"
+            ],
+            "display": "1 0 0 0 1 1"
+          },
+          "hint": "Apply set, toggle, reset and hold for each input pair.",
+          "hint2": "Evaluate the characteristic equation at each edge.",
+          "solution": "Edge1 $(1,0)$ set $\\to1$; Edge2 $(1,1)$ toggle $\\to0$; Edge3 $(0,1)$ reset $\\to0$; Edge4 $(0,0)$ hold $0$; Edge5 $(1,1)$ toggle $\\to1$; Edge6 $(1,0)$ set $\\to1$. Trace: $1,0,0,0,1,1$."
+        },
+        {
+          "id": "l3",
+          "question": "How many of the six edges perform a toggle ($J=K=1$)?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "Count the input pairs that command a toggle.",
+          "hint2": "Tally the edges with both inputs asserted.",
+          "solution": "$(J,K)=(1,1)$ occurs at edges 2 and 5: $2$ toggles."
+        },
+        {
+          "id": "l4",
+          "question": "What is $Q$ after edge 5?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "Read the fifth value of the trace.",
+          "hint2": "Evaluate the state after the fifth clock edge.",
+          "solution": "After edge 5 (a toggle from $0$), $Q=1$."
+        }
+      ]
+    },
+    {
+      "id": "dld-019",
+      "subject": "digital-logic",
+      "section": "dld-flipflops",
+      "number": 3,
+      "title": "Build a T flip-flop from a D flip-flop",
+      "difficulty": "medium",
+      "statement": "A T flip-flop toggles when $T=1$ and holds when $T=0$. It can be built from a D flip-flop by feeding the right expression back to $D$.",
+      "given": [
+        {
+          "label": "Goal",
+          "value": "T flip-flop from a D flip-flop"
+        },
+        {
+          "label": "Initial",
+          "value": "Q=0 (parts 2-3), Q=1 (part 4)"
+        }
+      ],
+      "assumptions": [
+        "Positive-edge triggering.",
+        "T=1 toggles, T=0 holds."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write the D input needed to make a D flip-flop behave as a T flip-flop.",
+          "answer": {
+            "type": "boolean",
+            "expr": "T^Q",
+            "display": "T ⊕ Q"
+          },
+          "hint": "To toggle, feed back the complement; to hold, feed back the same value.",
+          "hint2": "XOR the toggle control with the present state.",
+          "solution": "$D=T\\oplus Q$: when $T=1$, $D=Q'$ (toggle); when $T=0$, $D=Q$ (hold)."
+        },
+        {
+          "id": "l2",
+          "question": "With $T=1$ and initial $Q=0$, give $Q$ after five rising edges.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "1",
+              "0",
+              "1",
+              "0",
+              "1"
+            ],
+            "display": "1 0 1 0 1"
+          },
+          "hint": "A high toggle input flips the state on every edge.",
+          "hint2": "Toggle the stored bit once per edge.",
+          "solution": "Toggling from $0$ five times gives $1,0,1,0,1$."
+        },
+        {
+          "id": "l3",
+          "question": "How many toggles occur in the previous part?",
+          "answer": {
+            "type": "integer",
+            "value": 5,
+            "display": "5"
+          },
+          "hint": "Every edge with the toggle input high causes a toggle.",
+          "hint2": "Count the edges that flip the state.",
+          "solution": "$T=1$ on all five edges, so $5$ toggles."
+        },
+        {
+          "id": "l4",
+          "question": "Now connect $T=Q$ (feedback). Starting from $Q=1$, give $Q$ after four rising edges.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            "display": "0 0 0 0"
+          },
+          "hint": "Once the state reaches the value that disables toggling, it stays there.",
+          "hint2": "Evaluate D = T XOR Q with T tied to the present state.",
+          "solution": "$T=Q$: from $Q=1$, $D=1\\oplus1=0\\to Q=0$. Then $T=0$, $D=0\\oplus0=0$, so it holds $0$. Trace: $0,0,0,0$."
+        }
+      ]
+    },
+    {
+      "id": "dld-020",
+      "subject": "digital-logic",
+      "section": "dld-flipflops",
+      "number": 4,
+      "title": "JK excitation table",
+      "difficulty": "medium",
+      "statement": "The excitation table lists the $J,K$ inputs required to drive each transition $Q\\to Q_{next}$. Use $X$ for a don't-care. Give the entries in the order $0\\to0,\\;0\\to1,\\;1\\to0,\\;1\\to1$.",
+      "given": [
+        {
+          "label": "Transition order",
+          "value": "0→0, 0→1, 1→0, 1→1"
+        },
+        {
+          "label": "Don't-care",
+          "value": "X"
+        }
+      ],
+      "assumptions": [
+        "JK flip-flop excitation table.",
+        "X denotes don't-care."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Give the required $J$ values for the four transitions, in order.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "0",
+              "1",
+              "X",
+              "X"
+            ],
+            "display": "0, 1, X, X"
+          },
+          "hint": "J controls setting a 0 into a 1; it is irrelevant when Q is already 1.",
+          "hint2": "Read the J column of the JK excitation table.",
+          "solution": "$0\\to0$: $J=0$; $0\\to1$: $J=1$; $1\\to0$: $J=X$; $1\\to1$: $J=X$. So $0,1,X,X$."
+        },
+        {
+          "id": "l2",
+          "question": "Give the required $K$ values for the four transitions, in order.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "X",
+              "X",
+              "1",
+              "0"
+            ],
+            "display": "X, X, 1, 0"
+          },
+          "hint": "K controls resetting a 1 to a 0; it is irrelevant when Q is 0.",
+          "hint2": "Read the K column of the JK excitation table.",
+          "solution": "$0\\to0$: $K=X$; $0\\to1$: $K=X$; $1\\to0$: $K=1$; $1\\to1$: $K=0$. So $X,X,1,0$."
+        },
+        {
+          "id": "l3",
+          "question": "How many don't-care entries are there in the full table (four transitions, J and K each)?",
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
+          "hint": "Count the X entries across both columns.",
+          "hint2": "Tally the don't-cares in the J and K columns.",
+          "solution": "$J$ has two $X$'s and $K$ has two $X$'s: $4$ don't-care entries."
+        }
+      ]
+    },
+    {
+      "id": "dld-021",
+      "subject": "digital-logic",
+      "section": "dld-flipflops",
+      "number": 5,
+      "title": "Flip-flop conversion: JK to D and back",
+      "difficulty": "hard",
+      "statement": "Flip-flops can be converted by combinational logic at their inputs. (a) Make a JK flip-flop behave as a D flip-flop. (b) Express the D input of a D flip-flop in terms of $J,K,Q$ so it mimics a JK flip-flop.",
+      "given": [
+        {
+          "label": "Part (a)",
+          "value": "JK flip-flop behaves as D"
+        },
+        {
+          "label": "Part (b)",
+          "value": "D flip-flop mimics JK"
+        }
+      ],
+      "assumptions": [
+        "Positive-edge triggering.",
+        "Conversion uses input combinational logic only."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "To make a JK flip-flop act as a D flip-flop, what must $K$ be in terms of $D$?",
+          "answer": {
+            "type": "boolean",
+            "expr": "D'",
+            "display": "D'"
+          },
+          "hint": "The reset input must be the opposite of the set/data input.",
+          "hint2": "Drive J and K from complementary versions of the data.",
+          "solution": "Set $J=D$ and $K=D'$. Then $D=1$ sets ($J=1,K=0$) and $D=0$ resets ($J=0,K=1$), giving $Q_{next}=D$."
+        },
+        {
+          "id": "l2",
+          "question": "Write the D input that makes a D flip-flop mimic a JK flip-flop.",
+          "answer": {
+            "type": "boolean",
+            "expr": "JQ'+K'Q",
+            "display": "JQ' + K'Q"
+          },
+          "hint": "The D input must equal the JK next-state expression.",
+          "hint2": "Substitute the JK characteristic equation into D.",
+          "solution": "$D=Q_{next}=JQ'+K'Q$, the JK characteristic equation."
+        },
+        {
+          "id": "l3",
+          "question": "For the JK-as-D circuit ($J=D,K=D'$), with $D$ sequence $1,1,0,1$ and initial $Q=0$, give $Q$ after each edge.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "1",
+              "1",
+              "0",
+              "1"
+            ],
+            "display": "1 1 0 1"
+          },
+          "hint": "A D flip-flop simply copies its data input on each edge.",
+          "hint2": "Apply Q_next = D at each clock edge.",
+          "solution": "$Q$ follows $D$: $1,1,0,1$."
+        },
+        {
+          "id": "l4",
+          "question": "How many $(J,K)$ input combinations make a JK flip-flop toggle on a given edge?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "Toggle requires both inputs asserted.",
+          "hint2": "Count the input pairs that command a toggle.",
+          "solution": "Only $(J,K)=(1,1)$ toggles: $1$ combination."
+        }
+      ]
+    },
+    {
+      "id": "dld-022",
+      "subject": "digital-logic",
+      "section": "dld-clocked-analysis",
+      "number": 1,
+      "title": "Analyze a D flip-flop counter",
+      "difficulty": "medium",
+      "statement": "A clocked circuit uses two D flip-flops with state bits $A$ (MSB) and $B$, wired as $D_A=A'$ and $D_B=B\\oplus A$. It starts at $AB=00$. Analyse the counting sequence.",
+      "given": [
+        {
+          "label": "Flip-flops",
+          "value": "2 D, state A (MSB), B"
+        },
+        {
+          "label": "Inputs",
+          "value": "DA = A', DB = B ⊕ A"
+        },
+        {
+          "label": "Initial",
+          "value": "AB=00"
+        }
+      ],
+      "assumptions": [
+        "Positive-edge triggering.",
+        "A is the most-significant state bit."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write the input equation for $D_B$.",
+          "answer": {
+            "type": "boolean",
+            "expr": "B^A",
+            "display": "B ⊕ A"
+          },
+          "hint": "Read the wiring of the second flip-flop's input.",
+          "hint2": "Express the input as the XOR of the two state bits.",
+          "solution": "$D_B=B\\oplus A$ (given by the wiring)."
+        },
+        {
+          "id": "l2",
+          "question": "Give the state sequence $AB$ starting from $00$ (one full cycle).",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "00",
+              "10",
+              "01",
+              "11"
+            ],
+            "display": "00 → 10 → 01 → 11"
+          },
+          "hint": "Apply both input equations to the present state each clock.",
+          "hint2": "Compute the next state from the D input equations.",
+          "solution": "$00\\to10\\to01\\to11\\to00$. (With $B$ as MSB this is a binary up-count.)"
+        },
+        {
+          "id": "l3",
+          "question": "What is the modulus of this counter?",
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
+          "hint": "Count the distinct states in the repeating cycle.",
+          "hint2": "The modulus equals the number of states in the cycle.",
+          "solution": "The cycle has four states, so modulus $4$."
+        },
+        {
+          "id": "l4",
+          "question": "How many unused states are there?",
+          "answer": {
+            "type": "integer",
+            "value": 0,
+            "display": "0"
+          },
+          "hint": "Compare the cycle length to the total number of states.",
+          "hint2": "Subtract the used states from all possible states.",
+          "solution": "Two flip-flops give $4$ states, all used: $0$ unused."
+        }
+      ]
+    },
+    {
+      "id": "dld-023",
+      "subject": "digital-logic",
+      "section": "dld-clocked-analysis",
+      "number": 2,
+      "title": "Analyze a serial-in shift circuit",
+      "difficulty": "medium",
+      "statement": "Two D flip-flops (state $A$ MSB, $B$) are wired as $D_A=x$ (serial input) and $D_B=A$. The circuit starts at $AB=00$ and the input sequence $x=1,0,1,1,0$ is applied, one bit per clock. Analyse it.",
+      "given": [
+        {
+          "label": "Flip-flops",
+          "value": "2 D, state A (MSB), B"
+        },
+        {
+          "label": "Inputs",
+          "value": "DA = x, DB = A"
+        },
+        {
+          "label": "Initial / x",
+          "value": "AB=00; x=1,0,1,1,0"
+        }
+      ],
+      "assumptions": [
+        "Positive-edge triggering.",
+        "A is the most-significant state bit."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "How many clocks does it take for an input bit to appear at $B$?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "The bit moves one flip-flop per clock.",
+          "hint2": "Count the stages between the input and the output bit.",
+          "solution": "The bit enters $A$ on the first clock and shifts into $B$ on the second: $2$ clocks."
+        },
+        {
+          "id": "l2",
+          "question": "Give the state $AB$ after each of the five clocks.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "10",
+              "01",
+              "10",
+              "11",
+              "01"
+            ],
+            "display": "10 01 10 11 01"
+          },
+          "hint": "Each clock loads x into A and shifts the old A into B.",
+          "hint2": "Apply the shift-register next-state equations per clock.",
+          "solution": "Clk1 $x=1\\to10$; Clk2 $x=0\\to01$; Clk3 $x=1\\to10$; Clk4 $x=1\\to11$; Clk5 $x=0\\to01$."
+        },
+        {
+          "id": "l3",
+          "question": "How many distinct states are reachable from $00$?",
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
+          "hint": "Explore all states the input sequence can drive the circuit into.",
+          "hint2": "Count the reachable states over both input values.",
+          "solution": "All four states $00,01,10,11$ are reachable: $4$."
+        },
+        {
+          "id": "l4",
+          "question": "What is the value of $B$ after the fifth clock?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "Read the low bit of the final state.",
+          "hint2": "Evaluate the least-significant state bit after the last clock.",
+          "solution": "After clock 5 the state is $01$, so $B=1$."
+        }
+      ]
+    },
+    {
+      "id": "dld-024",
+      "subject": "digital-logic",
+      "section": "dld-clocked-analysis",
+      "number": 3,
+      "title": "Analyze a JK circuit: modulus and unused state",
+      "difficulty": "medium",
+      "statement": "Two JK flip-flops (state $A$ MSB, $B$) are wired as $J_A=B',K_A=1$ and $J_B=A,K_B=1$. The circuit starts at $AB=00$. Analyse the counting cycle and the unused state.",
+      "given": [
+        {
+          "label": "Flip-flops",
+          "value": "2 JK, state A (MSB), B"
+        },
+        {
+          "label": "Inputs",
+          "value": "JA=B', KA=1, JB=A, KB=1"
+        },
+        {
+          "label": "Initial",
+          "value": "AB=00"
+        }
+      ],
+      "assumptions": [
+        "Positive-edge triggering.",
+        "A is the most-significant state bit."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Give the counting cycle of states $AB$ starting from $00$.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "00",
+              "10",
+              "01"
+            ],
+            "display": "00 → 10 → 01"
+          },
+          "hint": "Apply the JK characteristic equation to each flip-flop every clock.",
+          "hint2": "Compute the next state from the J and K equations.",
+          "solution": "$00\\to10\\to01\\to00$: a three-state cycle."
+        },
+        {
+          "id": "l2",
+          "question": "What is the modulus?",
+          "answer": {
+            "type": "integer",
+            "value": 3,
+            "display": "3"
+          },
+          "hint": "Count the states in the repeating cycle.",
+          "hint2": "The modulus equals the cycle length.",
+          "solution": "The cycle has three states: modulus $3$."
+        },
+        {
+          "id": "l3",
+          "question": "How many unused states are there?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "Compare the cycle length to the total number of states.",
+          "hint2": "Subtract the used states from all possible states.",
+          "solution": "$4$ total states minus $3$ used $=1$ unused state ($11$)."
+        },
+        {
+          "id": "l4",
+          "question": "Starting from the unused state $11$, how many clocks to enter the counting cycle?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "Simulate the unused state forward until it reaches a cycle state.",
+          "hint2": "Count the transitions from the unused state into the cycle.",
+          "solution": "From $11$: $J_A=B'=0,K_A=1\\to A=0$; $J_B=A=1,K_B=1\\to B$ toggles to $0$. Next state $00$, which is in the cycle: $1$ clock (self-correcting)."
+        }
+      ]
+    },
+    {
+      "id": "dld-025",
+      "subject": "digital-logic",
+      "section": "dld-clocked-analysis",
+      "number": 4,
+      "title": "Analyze a 3-bit Johnson counter and its unused states",
+      "difficulty": "hard",
+      "statement": "Three D flip-flops (state $A,B,C$, $A$ MSB) are wired as $D_A=C'$, $D_B=A$, $D_C=B$ — a 3-bit Johnson (twisted-ring) counter. It starts at $ABC=000$. Find the main cycle and what happens in the unused states.",
+      "given": [
+        {
+          "label": "Flip-flops",
+          "value": "3 D, state A,B,C (A MSB)"
+        },
+        {
+          "label": "Inputs",
+          "value": "DA=C', DB=A, DC=B"
+        },
+        {
+          "label": "Initial",
+          "value": "ABC=000"
+        }
+      ],
+      "assumptions": [
+        "Positive-edge triggering.",
+        "A is the most-significant state bit."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Give the main counting cycle of states $ABC$ from $000$.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "000",
+              "100",
+              "110",
+              "111",
+              "011",
+              "001"
+            ],
+            "display": "000 → 100 → 110 → 111 → 011 → 001"
+          },
+          "hint": "Shift the state and feed the complemented last bit into the first.",
+          "hint2": "Apply the Johnson next-state equations each clock.",
+          "solution": "$000\\to100\\to110\\to111\\to011\\to001\\to000$: a six-state cycle."
+        },
+        {
+          "id": "l2",
+          "question": "What is the modulus of the main cycle?",
+          "answer": {
+            "type": "integer",
+            "value": 6,
+            "display": "6"
+          },
+          "hint": "Count the states in the main cycle.",
+          "hint2": "The modulus equals the cycle length.",
+          "solution": "A 3-bit Johnson counter has $2\\times3=6$ states: modulus $6$."
+        },
+        {
+          "id": "l3",
+          "question": "How many unused states are there?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "Subtract the main-cycle states from all possible states.",
+          "hint2": "Count the states outside the main cycle.",
+          "solution": "$2^3=8$ states minus $6$ used $=2$ unused ($010$ and $101$)."
+        },
+        {
+          "id": "l4",
+          "question": "The unused states form their own cycle. Give it (either starting point).",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "010",
+              "101"
+            ],
+            "display": "010 → 101",
+            "alternatives": [
+              [
+                "101",
+                "010"
+              ]
+            ]
+          },
+          "hint": "Simulate the unused states forward.",
+          "hint2": "Trace the next-state map restricted to the unused states.",
+          "solution": "$010\\to101\\to010$: the two unused states form a separate 2-cycle, so the counter is not self-correcting."
+        }
+      ]
+    },
+    {
+      "id": "dld-026",
+      "subject": "digital-logic",
+      "section": "dld-mealy-moore",
+      "number": 1,
+      "title": "Identify and trace a Mealy machine",
+      "difficulty": "easy",
+      "statement": "A sequence detector has two states $A,B$ and input $x$. Its behaviour is: in $A$, $x=0$ stays in $A$ with output $0$, $x=1$ goes to $B$ with output $0$; in $B$, $x=0$ goes to $A$ with output $1$, $x=1$ stays in $B$ with output $0$. It starts in $A$.",
+      "given": [
+        {
+          "label": "States",
+          "value": "A (start), B"
+        },
+        {
+          "label": "Input",
+          "value": "x = 1,0,1,1,0,0"
+        }
+      ],
+      "assumptions": [
+        "Mealy outputs on transitions.",
+        "Start state A."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Is this a Mealy or a Moore machine?",
+          "answer": {
+            "type": "choice",
+            "value": "Mealy",
+            "options": [
+              "Mealy",
+              "Moore"
+            ],
+            "display": "Mealy"
+          },
+          "hint": "Check whether the output depends on the input as well as the state.",
+          "hint2": "Classify by whether the output reads the input directly.",
+          "solution": "The output is labelled on the transitions (depends on state and input), so it is a Mealy machine."
+        },
+        {
+          "id": "l2",
+          "question": "For input $x=1,0,1,1,0,0$, give the output sequence.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "0",
+              "1",
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            "display": "0 1 0 0 1 0"
+          },
+          "hint": "Step through the state table, recording the output on each transition.",
+          "hint2": "Apply the Mealy transition/output table per input bit.",
+          "solution": "$A\\xrightarrow{1/0}B\\xrightarrow{0/1}A\\xrightarrow{1/0}B\\xrightarrow{1/0}B\\xrightarrow{0/1}A\\xrightarrow{0/0}A$. Outputs: $0,1,0,0,1,0$."
+        },
+        {
+          "id": "l3",
+          "question": "How many 1s appear in the output?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "Count the high outputs in the sequence.",
+          "hint2": "Tally the asserted output bits.",
+          "solution": "The output is $1$ twice: $2$."
+        },
+        {
+          "id": "l4",
+          "question": "How many states does the machine have?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "Count the distinct states in the description.",
+          "hint2": "Tally the states of the machine.",
+          "solution": "States $A$ and $B$: $2$ states."
+        }
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "state-diagram",
+        "states": [
+          {
+            "id": "A",
+            "label": "A",
+            "x": 130,
+            "y": 120
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "x": 310,
+            "y": 120
+          }
+        ],
+        "transitions": [
+          {
+            "from": "A",
+            "to": "A",
+            "label": "0/0"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "1/0"
+          },
+          {
+            "from": "B",
+            "to": "A",
+            "label": "0/1"
+          },
+          {
+            "from": "B",
+            "to": "B",
+            "label": "1/0"
+          }
+        ],
+        "inputSequence": [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "start": "A"
+      }
+    },
+    {
+      "id": "dld-027",
+      "subject": "digital-logic",
+      "section": "dld-mealy-moore",
+      "number": 2,
+      "title": "Trace a Moore machine and compare with Mealy",
+      "difficulty": "medium",
+      "statement": "A Moore machine detects the pattern $11$. States $S_0,S_1,S_2$ have outputs $0,0,1$ respectively. Transitions: $S_0$ on $0\\to S_0$, on $1\\to S_1$; $S_1$ on $0\\to S_0$, on $1\\to S_2$; $S_2$ on $0\\to S_0$, on $1\\to S_2$. It starts in $S_0$.",
+      "given": [
+        {
+          "label": "States / outputs",
+          "value": "S0/0, S1/0, S2/1"
+        },
+        {
+          "label": "Input",
+          "value": "1,1,0,1,1,1"
+        },
+        {
+          "label": "Start",
+          "value": "S0"
+        }
+      ],
+      "assumptions": [
+        "Moore outputs depend only on state.",
+        "Start state S0."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "For input $1,1,0,1,1,1$, give the sequence of states entered (after each input bit).",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "S1",
+              "S2",
+              "S0",
+              "S1",
+              "S2",
+              "S2"
+            ],
+            "display": "S1 S2 S0 S1 S2 S2"
+          },
+          "hint": "Follow the transitions for each input bit.",
+          "hint2": "Apply the state transition function per input bit.",
+          "solution": "$S_0\\to S_1\\to S_2\\to S_0\\to S_1\\to S_2\\to S_2$."
+        },
+        {
+          "id": "l2",
+          "question": "Give the output sequence (the output of the state entered after each bit).",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "0",
+              "1",
+              "0",
+              "0",
+              "1",
+              "1"
+            ],
+            "display": "0 1 0 0 1 1"
+          },
+          "hint": "Read the output attached to each state entered.",
+          "hint2": "Map each visited state to its Moore output.",
+          "solution": "Outputs of $S_1,S_2,S_0,S_1,S_2,S_2$ are $0,1,0,0,1,1$."
+        },
+        {
+          "id": "l3",
+          "question": "What is the minimum number of states for an equivalent Mealy machine?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "A Mealy machine can output on the transition, often needing fewer states.",
+          "hint2": "Compare the state counts of the two models for this detector.",
+          "solution": "A Mealy '11' detector needs only $2$ states (no-1 and saw-1), outputting on the transition."
+        },
+        {
+          "id": "l4",
+          "question": "Relative to the Moore output, how many clocks earlier does the Mealy output assert?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "The Mealy output reacts within the current clock, the Moore output waits for the next state.",
+          "hint2": "Compare the output timing of the two models.",
+          "solution": "The Mealy output asserts one clock earlier than the Moore output."
+        }
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "state-diagram",
+        "states": [
+          {
+            "id": "S0",
+            "label": "S0/0",
+            "x": 80,
+            "y": 120
+          },
+          {
+            "id": "S1",
+            "label": "S1/0",
+            "x": 220,
+            "y": 120
+          },
+          {
+            "id": "S2",
+            "label": "S2/1",
+            "x": 360,
+            "y": 120
+          }
+        ],
+        "transitions": [
+          {
+            "from": "S0",
+            "to": "S0",
+            "label": "0"
+          },
+          {
+            "from": "S0",
+            "to": "S1",
+            "label": "1"
+          },
+          {
+            "from": "S1",
+            "to": "S0",
+            "label": "0"
+          },
+          {
+            "from": "S1",
+            "to": "S2",
+            "label": "1"
+          },
+          {
+            "from": "S2",
+            "to": "S0",
+            "label": "0"
+          },
+          {
+            "from": "S2",
+            "to": "S2",
+            "label": "1"
+          }
+        ],
+        "inputSequence": [
+          "1",
+          "1",
+          "0",
+          "1",
+          "1",
+          "1"
+        ],
+        "start": "S0"
+      }
+    },
+    {
+      "id": "dld-028",
+      "subject": "digital-logic",
+      "section": "dld-mealy-moore",
+      "number": 3,
+      "title": "Convert a Mealy detector to Moore",
+      "difficulty": "hard",
+      "statement": "Convert the two-state Mealy '10' detector (state $A$: $0\\to A/0,1\\to B/0$; state $B$: $0\\to A/1,1\\to B/0$) into an equivalent Moore machine. In a Moore machine the output belongs to the state, so states reached with different outputs must be split.",
+      "given": [
+        {
+          "label": "Mealy machine",
+          "value": "A: 0→A/0,1→B/0; B: 0→A/1,1→B/0"
+        },
+        {
+          "label": "Input",
+          "value": "1,0,1,1,0,0"
+        }
+      ],
+      "assumptions": [
+        "Moore outputs depend only on state.",
+        "Start in the reset state."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "How many states does the equivalent Moore machine need?",
+          "answer": {
+            "type": "integer",
+            "value": 3,
+            "display": "3"
+          },
+          "hint": "Split any state that is entered with different output values.",
+          "hint2": "Count the states after splitting by incoming output.",
+          "solution": "The Mealy output $1$ occurs on entering $A$ from $B$, but $A$ is also entered with output $0$. Splitting gives three Moore states: reset, saw-1, saw-10."
+        },
+        {
+          "id": "l2",
+          "question": "For input $1,0,1,1,0,0$, give the Moore output sequence.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "0",
+              "1",
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            "display": "0 1 0 0 1 0"
+          },
+          "hint": "Trace the Moore states and read their outputs.",
+          "hint2": "Apply the Moore transition table and read state outputs.",
+          "solution": "Moore states $S_0$(0), $S_1$(saw 1, 0), $S_2$(saw 10, 1): trace $S_1,S_2,S_1,S_1,S_2,S_0$, outputs $0,1,0,0,1,0$."
+        },
+        {
+          "id": "l3",
+          "question": "How many clocks later is the Moore output compared with the Mealy output?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "The Moore output waits until the state is entered.",
+          "hint2": "Compare the output timing of the two models.",
+          "solution": "The Moore output is delayed by one clock relative to the Mealy output."
+        },
+        {
+          "id": "l4",
+          "question": "Give the Moore state trace for that input (use S0 reset, S1 saw-1, S2 saw-10).",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "S1",
+              "S2",
+              "S1",
+              "S1",
+              "S2",
+              "S0"
+            ],
+            "display": "S1 S2 S1 S1 S2 S0"
+          },
+          "hint": "Follow the Moore transitions for each input bit.",
+          "hint2": "Apply the Moore state transition function per bit.",
+          "solution": "$S_0\\to S_1\\to S_2\\to S_1\\to S_1\\to S_2\\to S_0$."
+        }
+      ]
+    },
+    {
+      "id": "dld-029",
+      "subject": "digital-logic",
+      "section": "dld-state-reduction",
+      "number": 1,
+      "title": "State assignment: flip-flop counts",
+      "difficulty": "easy",
+      "statement": "A reduced sequential machine has five states. Compare binary and one-hot state assignments.",
+      "given": [
+        {
+          "label": "States",
+          "value": "5"
+        },
+        {
+          "label": "Assignments",
+          "value": "binary, one-hot, Gray"
+        }
+      ],
+      "assumptions": [
+        "Binary assignment uses the minimum number of bits."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "How many flip-flops does a binary assignment need for five states?",
+          "answer": {
+            "type": "integer",
+            "value": 3,
+            "display": "3"
+          },
+          "hint": "Use enough bits to encode all the states.",
+          "hint2": "Take the ceiling of log2 of the number of states.",
+          "solution": "$\\lceil\\log_2 5\\rceil=3$ flip-flops."
+        },
+        {
+          "id": "l2",
+          "question": "How many binary codes are left unused?",
+          "answer": {
+            "type": "integer",
+            "value": 3,
+            "display": "3"
+          },
+          "hint": "Subtract the used codes from all codes of that width.",
+          "hint2": "Count the unused combinations of the state bits.",
+          "solution": "$2^3=8$ codes minus $5$ used $=3$ unused."
+        },
+        {
+          "id": "l3",
+          "question": "How many flip-flops does a one-hot assignment need for five states?",
+          "answer": {
+            "type": "integer",
+            "value": 5,
+            "display": "5"
+          },
+          "hint": "One-hot uses one flip-flop per state.",
+          "hint2": "Count one flip-flop for each state.",
+          "solution": "One-hot needs one flip-flop per state: $5$."
+        },
+        {
+          "id": "l4",
+          "question": "In a Gray-code assignment, how many bits differ between adjacent states?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "Gray code is designed so successive values change minimally.",
+          "hint2": "Recall the defining property of Gray code.",
+          "solution": "Adjacent Gray-coded states differ in exactly $1$ bit."
+        }
+      ]
+    },
+    {
+      "id": "dld-030",
+      "subject": "digital-logic",
+      "section": "dld-state-reduction",
+      "number": 2,
+      "title": "State reduction by row matching",
+      "difficulty": "medium",
+      "statement": "Reduce this six-state Mealy machine by row matching (identical next-state/output rows). Rows are given as $x=0$ and $x=1$ transitions with outputs:\n$S_0$: $S_1/0,\\;S_2/1$\n$S_1$: $S_0/1,\\;S_2/0$\n$S_2$: $S_2/0,\\;S_0/1$\n$S_3$: $S_1/0,\\;S_2/1$\n$S_4$: $S_2/0,\\;S_0/1$\n$S_5$: $S_0/1,\\;S_2/0$",
+      "given": [
+        {
+          "label": "Machine",
+          "value": "6-state Mealy, rows in statement"
+        }
+      ],
+      "assumptions": [
+        "Row matching compares next states and outputs.",
+        "States listed S0..S5."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Which pairs of states are equivalent? Give each pair as Si-Sj (i<j).",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "S0-S3",
+              "S1-S5",
+              "S2-S4"
+            ],
+            "display": "S0-S3, S1-S5, S2-S4",
+            "alternatives": [
+              [
+                "S0-S3",
+                "S2-S4",
+                "S1-S5"
+              ],
+              [
+                "S1-S5",
+                "S0-S3",
+                "S2-S4"
+              ],
+              [
+                "S1-S5",
+                "S2-S4",
+                "S0-S3"
+              ],
+              [
+                "S2-S4",
+                "S0-S3",
+                "S1-S5"
+              ],
+              [
+                "S2-S4",
+                "S1-S5",
+                "S0-S3"
+              ]
+            ]
+          },
+          "hint": "Compare rows for identical outputs and next states.",
+          "hint2": "Match rows that have the same output and next-state entries.",
+          "solution": "$S_3$ duplicates $S_0$, $S_5$ duplicates $S_1$, $S_4$ duplicates $S_2$. Equivalent pairs: $(S_0,S_3),(S_1,S_5),(S_2,S_4)$."
+        },
+        {
+          "id": "l2",
+          "question": "How many states remain after reduction?",
+          "answer": {
+            "type": "integer",
+            "value": 3,
+            "display": "3"
+          },
+          "hint": "Merge each equivalent pair into one state.",
+          "hint2": "Count the equivalence classes.",
+          "solution": "Six states collapse into three classes: $3$ states remain."
+        },
+        {
+          "id": "l3",
+          "question": "How many state pairs must be compared in an implication table for six states?",
+          "answer": {
+            "type": "integer",
+            "value": 15,
+            "display": "15"
+          },
+          "hint": "Count the unordered pairs of distinct states.",
+          "hint2": "Use the combination count C(n,2).",
+          "solution": "$\\binom{6}{2}=15$ pairs."
+        }
+      ]
+    },
+    {
+      "id": "dld-031",
+      "subject": "digital-logic",
+      "section": "dld-state-reduction",
+      "number": 3,
+      "title": "State reduction by implication table",
+      "difficulty": "hard",
+      "statement": "Reduce this four-state Mealy machine using an implication table (row matching alone is not enough). Rows ($x=0$, $x=1$):\n$S_0$: $S_1/0,\\;S_2/0$\n$S_1$: $S_0/0,\\;S_3/0$\n$S_2$: $S_0/1,\\;S_1/1$\n$S_3$: $S_1/1,\\;S_0/1$",
+      "given": [
+        {
+          "label": "Machine",
+          "value": "4-state Mealy, rows in statement"
+        }
+      ],
+      "assumptions": [
+        "Implication table resolves mutually implied pairs.",
+        "States listed S0..S3."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Comparing $S_0$ and $S_1$, which other state pair is implied (must also be equivalent)?",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "S2-S3"
+            ],
+            "display": "S2-S3"
+          },
+          "hint": "Match outputs, then list the next-state pairs that must be equivalent.",
+          "hint2": "Read the implied pairs from the next-state entries.",
+          "solution": "$S_0$ vs $S_1$: outputs match ($0,0$). On $x=0$ next states $S_1,S_0$ (same pair); on $x=1$ next states $S_2,S_3$. So $(S_0,S_1)$ implies $(S_2,S_3)$."
+        },
+        {
+          "id": "l2",
+          "question": "Which pairs of states are equivalent? Give each as Si-Sj (i<j).",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "S0-S1",
+              "S2-S3"
+            ],
+            "display": "S0-S1, S2-S3",
+            "alternatives": [
+              [
+                "S2-S3",
+                "S0-S1"
+              ]
+            ]
+          },
+          "hint": "Resolve the mutual implications in the table.",
+          "hint2": "Find the pairs whose implications are all satisfied.",
+          "solution": "$(S_0,S_1)$ implies $(S_2,S_3)$ and vice versa; both are consistent, so both pairs are equivalent."
+        },
+        {
+          "id": "l3",
+          "question": "How many states remain after reduction?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "Merge each equivalent pair.",
+          "hint2": "Count the equivalence classes.",
+          "solution": "Four states collapse to two classes: $2$ states remain."
+        },
+        {
+          "id": "l4",
+          "question": "How many cells does an implication table for five states have?",
+          "answer": {
+            "type": "integer",
+            "value": 10,
+            "display": "10"
+          },
+          "hint": "Count the unordered pairs of distinct states.",
+          "hint2": "Use the combination count C(n,2).",
+          "solution": "$\\binom{5}{2}=10$ cells."
+        }
+      ]
+    },
+    {
+      "id": "dld-032",
+      "subject": "digital-logic",
+      "section": "dld-sequential-design",
+      "number": 1,
+      "title": "Design a non-overlapping 101 detector (Mealy)",
+      "difficulty": "medium",
+      "statement": "Design a Mealy sequence detector for the pattern $101$ that does NOT allow overlap: after a detection it returns to the reset state. Output $1$ on the input bit that completes the pattern. Use states $A$ (reset), $B$ (saw 1), $C$ (saw 10).",
+      "given": [
+        {
+          "label": "Pattern",
+          "value": "101, non-overlapping"
+        },
+        {
+          "label": "States",
+          "value": "A reset, B saw-1, C saw-10"
+        },
+        {
+          "label": "Input",
+          "value": "1,0,1,0,1,1,0,1"
+        }
+      ],
+      "assumptions": [
+        "Mealy output on the completing bit.",
+        "No overlap; reset after detection."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the minimum number of states?",
+          "answer": {
+            "type": "integer",
+            "value": 3,
+            "display": "3"
+          },
+          "hint": "Track how much of the pattern has been matched so far.",
+          "hint2": "Count the distinct prefix-progress states.",
+          "solution": "Three states suffice: reset, saw-1, saw-10."
+        },
+        {
+          "id": "l2",
+          "question": "For input $1,0,1,0,1,1,0,1$, give the output sequence.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "0",
+              "0",
+              "1"
+            ],
+            "display": "0 0 1 0 0 0 0 1"
+          },
+          "hint": "Step through the states, outputting 1 only when the pattern completes.",
+          "hint2": "Apply the Mealy detector table per input bit.",
+          "solution": "Detections complete at the 3rd and 8th bits. Outputs: $0,0,1,0,0,0,0,1$."
+        },
+        {
+          "id": "l3",
+          "question": "How many detections occur?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "Count the 1s in the output.",
+          "hint2": "Tally the completed patterns.",
+          "solution": "The output is $1$ twice: $2$ detections."
+        },
+        {
+          "id": "l4",
+          "question": "Give the state trace (A/B/C) for that input.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "B",
+              "C",
+              "A",
+              "A",
+              "B",
+              "B",
+              "C",
+              "A"
+            ],
+            "display": "B C A A B B C A"
+          },
+          "hint": "Record the state entered after each input bit.",
+          "hint2": "Apply the state transition function per bit.",
+          "solution": "$A\\to B\\to C\\to A\\to A\\to B\\to B\\to C\\to A$."
+        }
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "state-diagram",
+        "states": [
+          {
+            "id": "A",
+            "label": "A",
+            "x": 80,
+            "y": 120
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "x": 220,
+            "y": 120
+          },
+          {
+            "id": "C",
+            "label": "C",
+            "x": 360,
+            "y": 120
+          }
+        ],
+        "transitions": [
+          {
+            "from": "A",
+            "to": "A",
+            "label": "0/0"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "1/0"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "0/0"
+          },
+          {
+            "from": "B",
+            "to": "B",
+            "label": "1/0"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "0/0"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "1/1"
+          }
+        ],
+        "inputSequence": [
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        "start": "A"
+      }
+    },
+    {
+      "id": "dld-033",
+      "subject": "digital-logic",
+      "section": "dld-sequential-design",
+      "number": 2,
+      "title": "Read a Verilog sequence detector",
+      "difficulty": "medium",
+      "statement": "The lab gives this Verilog module (a registered-output '101' detector). Reset sets state A and z=0. After reset, the input sequence x = 1,0,1,0,1,1,0,1 is applied, one bit per rising clock edge.\n\nmodule seqdet(input clk, input rst, input x, output reg z);\n  reg [1:0] state;\n  localparam A=2'b00, B=2'b01, C=2'b10;\n  always @(posedge clk) begin\n    if (rst) begin state <= A; z <= 1'b0; end\n    else case (state)\n      A: begin state <= x ? B : A; z <= 1'b0; end\n      B: begin state <= x ? B : C; z <= 1'b0; end\n      C: begin state <= x ? B : A; z <= x;   end\n      default: begin state <= A; z <= 1'b0; end\n    endcase\n  end\nendmodule",
+      "given": [
+        {
+          "label": "Module",
+          "value": "seqdet (in statement)"
+        },
+        {
+          "label": "Input x",
+          "value": "1,0,1,0,1,1,0,1"
+        },
+        {
+          "label": "Reset",
+          "value": "state=A, z=0"
+        }
+      ],
+      "assumptions": [
+        "Positive-edge triggering, registered output.",
+        "Overlapping detection (C on 1 goes to B)."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "How many distinct states does the detector use?",
+          "answer": {
+            "type": "integer",
+            "value": 3,
+            "display": "3"
+          },
+          "hint": "Count the named state encodings in the case statement.",
+          "hint2": "Tally the states handled by the FSM.",
+          "solution": "States A, B and C: $3$ states."
+        },
+        {
+          "id": "l2",
+          "question": "Give the output z after each of the eight clocks.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "0",
+              "0",
+              "1",
+              "0",
+              "1",
+              "0",
+              "0",
+              "1"
+            ],
+            "display": "0 0 1 0 1 0 0 1"
+          },
+          "hint": "Trace the state register and the registered output per clock.",
+          "hint2": "Simulate the always block on each rising edge.",
+          "solution": "Simulating gives z = 0,0,1,0,1,0,0,1 (the registered output asserts on the clock that completes each '101')."
+        },
+        {
+          "id": "l3",
+          "question": "How many 1s appear in z?",
+          "answer": {
+            "type": "integer",
+            "value": 3,
+            "display": "3"
+          },
+          "hint": "Count the high outputs.",
+          "hint2": "Tally the asserted output bits.",
+          "solution": "z is 1 three times: $3$."
+        },
+        {
+          "id": "l4",
+          "question": "How many clocks after reset does z first become 1?",
+          "answer": {
+            "type": "integer",
+            "value": 3,
+            "display": "3"
+          },
+          "hint": "Find the first clock index where the output asserts.",
+          "hint2": "Locate the first asserted output after reset.",
+          "solution": "The first '101' completes on the 3rd clock, so z first becomes 1 after $3$ clocks."
+        }
+      ]
+    },
+    {
+      "id": "dld-034",
+      "subject": "digital-logic",
+      "section": "dld-sequential-design",
+      "number": 3,
+      "title": "Design an overlapping 101 detector with D flip-flops",
+      "difficulty": "hard",
+      "statement": "Design an overlapping Mealy '101' detector using D flip-flops. Assign states $A=00$ (reset), $B=01$ (saw 1), $C=10$ (saw 10), with state bits $A$ (MSB) and $B$, input $x$. Transitions: $A$: $0\\to A/0,1\\to B/0$; $B$: $0\\to C/0,1\\to B/0$; $C$: $0\\to A/0,1\\to B/1$. Derive the flip-flop input equations and the output. (State 11 is unused / don't-care.)",
+      "given": [
+        {
+          "label": "States",
+          "value": "A=00, B=01, C=10 (A MSB)"
+        },
+        {
+          "label": "Input",
+          "value": "x"
+        },
+        {
+          "label": "Unused",
+          "value": "state 11 (don't-care)"
+        }
+      ],
+      "assumptions": [
+        "Positive-edge D flip-flops.",
+        "Overlapping detection.",
+        "A is the most-significant state bit."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write the D input equation for flip-flop A (the MSB).",
+          "answer": {
+            "type": "boolean",
+            "expr": "A'Bx'",
+            "display": "A'Bx'"
+          },
+          "hint": "The MSB is set only when moving into the saw-10 state.",
+          "hint2": "Derive the next-state bit from the transition table and minimise.",
+          "solution": "$D_A=1$ only for the transition $B\\xrightarrow{0}C$, i.e. present state $01$ with $x=0$: $D_A=A'Bx'$."
+        },
+        {
+          "id": "l2",
+          "question": "Write the D input equation for flip-flop B (the LSB).",
+          "answer": {
+            "type": "boolean",
+            "expr": "A'x+B'x",
+            "display": "A'x + B'x"
+          },
+          "hint": "The LSB is set whenever the next state is saw-1.",
+          "hint2": "Derive and minimise the next-state bit for the LSB.",
+          "solution": "$D_B=1$ when the next state is $B(01)$, which happens on $x=1$ from $A,B$ or $C$: minimising gives $D_B=A'x+B'x$."
+        },
+        {
+          "id": "l3",
+          "question": "Write the output equation z.",
+          "answer": {
+            "type": "boolean",
+            "expr": "Ax",
+            "display": "A·x"
+          },
+          "hint": "The output asserts in the saw-10 state when the completing 1 arrives.",
+          "hint2": "AND the state condition with the input that completes the pattern.",
+          "solution": "$z=1$ in state $C(10)$ with $x=1$: $z=Ax$."
+        },
+        {
+          "id": "l4",
+          "question": "For input $1,0,1,0,1$, give the output sequence.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "0",
+              "0",
+              "1",
+              "0",
+              "1"
+            ],
+            "display": "0 0 1 0 1"
+          },
+          "hint": "Trace the detector, allowing the trailing 1 to start a new match.",
+          "hint2": "Apply the overlapping detector table per bit.",
+          "solution": "Overlapping detections complete at bits 3 and 5: outputs $0,0,1,0,1$."
+        }
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "state-diagram",
+        "states": [
+          {
+            "id": "A",
+            "label": "A",
+            "x": 80,
+            "y": 120
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "x": 220,
+            "y": 120
+          },
+          {
+            "id": "C",
+            "label": "C",
+            "x": 360,
+            "y": 120
+          }
+        ],
+        "transitions": [
+          {
+            "from": "A",
+            "to": "A",
+            "label": "0/0"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "1/0"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "0/0"
+          },
+          {
+            "from": "B",
+            "to": "B",
+            "label": "1/0"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "0/0"
+          },
+          {
+            "from": "C",
+            "to": "B",
+            "label": "1/1"
+          }
+        ],
+        "inputSequence": [
+          "1",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        "start": "A"
+      }
+    },
+    {
+      "id": "dld-035",
+      "subject": "digital-logic",
+      "section": "dld-sequential-design",
+      "number": 4,
+      "title": "Design an overlapping 110 detector with JK flip-flops",
+      "difficulty": "hard",
+      "statement": "Design an overlapping Mealy '110' detector using JK flip-flops. Assign states $A=00$ (reset), $B=01$ (saw 1), $C=11$ (saw 11), with state bits $A$ (MSB) and $B$, input $x$. Transitions: $A$: $0\\to A/0,1\\to B/0$; $B$: $0\\to A/0,1\\to C/0$; $C$: $0\\to A/1,1\\to C/0$. Use the JK excitation table to derive the input equations and the output. (State 10 is unused / don't-care.)",
+      "given": [
+        {
+          "label": "States",
+          "value": "A=00, B=01, C=11 (A MSB)"
+        },
+        {
+          "label": "Input",
+          "value": "x"
+        },
+        {
+          "label": "Unused",
+          "value": "state 10 (don't-care)"
+        }
+      ],
+      "assumptions": [
+        "Positive-edge JK flip-flops.",
+        "Overlapping detection.",
+        "A is the most-significant state bit."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write the $J_A$ input equation.",
+          "answer": {
+            "type": "boolean",
+            "expr": "Bx",
+            "display": "B·x"
+          },
+          "hint": "J sets the MSB when moving into the saw-11 state.",
+          "hint2": "Derive J from the excitation table and minimise with don't-cares.",
+          "solution": "$J_A=1$ for the transition $B\\xrightarrow{1}C$ (present $01$, $x=1$): $J_A=Bx$."
+        },
+        {
+          "id": "l2",
+          "question": "Write the $K_A$ input equation.",
+          "answer": {
+            "type": "boolean",
+            "expr": "x'",
+            "display": "x'"
+          },
+          "hint": "K resets the MSB when the pattern is broken by a 0.",
+          "hint2": "Derive K from the excitation table and minimise.",
+          "solution": "$K_A=1$ whenever the MSB must clear (on $x=0$): $K_A=x'$."
+        },
+        {
+          "id": "l3",
+          "question": "Write the output equation z.",
+          "answer": {
+            "type": "boolean",
+            "expr": "Ax'",
+            "display": "A·x'"
+          },
+          "hint": "The output asserts in the saw-11 state when a 0 completes the pattern.",
+          "hint2": "AND the state condition with the completing input.",
+          "solution": "$z=1$ in state $C(11)$ with $x=0$: $z=Ax'$. (The full design also gives $J_B=x,\\;K_B=x'$.)"
+        },
+        {
+          "id": "l4",
+          "question": "For input $1,1,0,1,1,0$, give the output sequence.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "0",
+              "0",
+              "1",
+              "0",
+              "0",
+              "1"
+            ],
+            "display": "0 0 1 0 0 1"
+          },
+          "hint": "Trace the detector, allowing overlap.",
+          "hint2": "Apply the overlapping detector table per bit.",
+          "solution": "Detections complete at bits 3 and 6: outputs $0,0,1,0,0,1$."
+        }
+      ]
+    },
+    {
+      "id": "dld-036",
+      "subject": "digital-logic",
+      "section": "dld-registers",
+      "number": 1,
+      "title": "Serial-in shift register loading",
+      "difficulty": "easy",
+      "statement": "A 4-bit shift register shifts right on each clock, with the serial input entering $Q_3$ (the MSB). It starts at $Q_3Q_2Q_1Q_0=0000$. The serial input sequence $1,0,1,1$ is applied, one bit per clock.",
+      "given": [
+        {
+          "label": "Register",
+          "value": "4-bit, shift right, serial into Q3"
+        },
+        {
+          "label": "Initial",
+          "value": "0000"
+        },
+        {
+          "label": "Serial input",
+          "value": "1,0,1,1"
+        }
+      ],
+      "assumptions": [
+        "Q3 is the most-significant bit.",
+        "One bit shifted per clock."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Give the register contents $Q_3Q_2Q_1Q_0$ after each of the four clocks.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "1000",
+              "0100",
+              "1010",
+              "1101"
+            ],
+            "display": "1000 0100 1010 1101"
+          },
+          "hint": "Each clock shifts the bits right and inserts the new bit at the MSB.",
+          "hint2": "Apply the shift-right operation with serial input per clock.",
+          "solution": "Clk1 $1\\to1000$; Clk2 $0\\to0100$; Clk3 $1\\to1010$; Clk4 $1\\to1101$."
+        },
+        {
+          "id": "l2",
+          "question": "How many clocks are needed to load all four bits?",
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
+          "hint": "One bit enters per clock.",
+          "hint2": "Count one clock per stored bit.",
+          "solution": "Four bits need $4$ clocks."
+        },
+        {
+          "id": "l3",
+          "question": "What decimal value is stored after the four clocks?",
+          "answer": {
+            "type": "integer",
+            "value": 13,
+            "display": "13"
+          },
+          "hint": "Read the final contents as a binary number.",
+          "hint2": "Convert the final register contents to decimal.",
+          "solution": "$1101_2=13$."
+        },
+        {
+          "id": "l4",
+          "question": "How many flip-flops does the register contain?",
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
+          "hint": "One flip-flop per stored bit.",
+          "hint2": "Count one flip-flop per register bit.",
+          "solution": "A 4-bit register uses $4$ flip-flops."
+        }
+      ]
+    },
+    {
+      "id": "dld-037",
+      "subject": "digital-logic",
+      "section": "dld-registers",
+      "number": 2,
+      "title": "Serial adder",
+      "difficulty": "medium",
+      "statement": "A serial adder adds two 4-bit numbers LSB-first using a full adder and a carry flip-flop (initially 0). The operands are $A=1011$ and $B=0110$. Let the full-adder inputs be $X,Y$ and the carry-in $C$.",
+      "given": [
+        {
+          "label": "Operands",
+          "value": "A=1011, B=0110"
+        },
+        {
+          "label": "Order",
+          "value": "LSB first"
+        },
+        {
+          "label": "Carry FF",
+          "value": "initial 0"
+        }
+      ],
+      "assumptions": [
+        "LSB-first serial addition.",
+        "Carry flip-flop starts at 0."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write the full-adder sum output $S$.",
+          "answer": {
+            "type": "boolean",
+            "expr": "X^Y^C",
+            "display": "X ⊕ Y ⊕ C"
+          },
+          "hint": "The sum is the parity of the three inputs.",
+          "hint2": "XOR the three full-adder inputs.",
+          "solution": "$S=X\\oplus Y\\oplus C$."
+        },
+        {
+          "id": "l2",
+          "question": "Write the full-adder carry-out.",
+          "answer": {
+            "type": "boolean",
+            "expr": "XY+XC+YC",
+            "display": "XY + XC + YC"
+          },
+          "hint": "A carry is generated when at least two inputs are high.",
+          "hint2": "OR the pairwise ANDs of the three inputs.",
+          "solution": "$C_{out}=XY+XC+YC$."
+        },
+        {
+          "id": "l3",
+          "question": "Give the sum bits LSB-first, followed by the final carry-out.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "1",
+              "0",
+              "0",
+              "0",
+              "1"
+            ],
+            "display": "1 0 0 0 (carry 1)"
+          },
+          "hint": "Add bit by bit from the LSB, propagating the carry.",
+          "hint2": "Apply the full adder at each bit position with the running carry.",
+          "solution": "Bits (LSB first): $1+0\\to1$; $1+1\\to0$ carry $1$; $0+1+1\\to0$ carry $1$; $1+0+1\\to0$ carry $1$. Sum bits $1,0,0,0$, final carry $1$."
+        },
+        {
+          "id": "l4",
+          "question": "What decimal sum is produced?",
+          "answer": {
+            "type": "integer",
+            "value": 17,
+            "display": "17"
+          },
+          "hint": "Combine the sum bits and the final carry into one number.",
+          "hint2": "Add the two operand values.",
+          "solution": "$A=1011_2=11$, $B=0110_2=6$; sum $=17=10001_2$ (the final carry is the fifth bit)."
+        }
+      ]
+    },
+    {
+      "id": "dld-038",
+      "subject": "digital-logic",
+      "section": "dld-registers",
+      "number": 3,
+      "title": "Universal shift register (74194-style)",
+      "difficulty": "medium",
+      "statement": "A 4-bit universal shift register has mode controls $S_1S_0$: $00$ hold, $01$ shift right (serial into $Q_3$), $10$ shift left (serial into $Q_0$), $11$ parallel load. It starts at $Q_3Q_2Q_1Q_0=1010$. Apply, in order: shift right with serial input 1; parallel load 0110; shift left with serial input 1; hold.",
+      "given": [
+        {
+          "label": "Modes",
+          "value": "00 hold, 01 shift right, 10 shift left, 11 load"
+        },
+        {
+          "label": "Initial",
+          "value": "1010"
+        },
+        {
+          "label": "Operations",
+          "value": "SR(1), load 0110, SL(1), hold"
+        }
+      ],
+      "assumptions": [
+        "Q3 is the most-significant bit.",
+        "Shift right inserts at Q3; shift left inserts at Q0."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "How many operating modes does the register have?",
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
+          "hint": "Count the distinct mode-control combinations.",
+          "hint2": "Tally the functions selected by the mode bits.",
+          "solution": "Hold, shift right, shift left, parallel load: $4$ modes."
+        },
+        {
+          "id": "l2",
+          "question": "Give the register contents after each of the four operations.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "1101",
+              "0110",
+              "1101",
+              "1101"
+            ],
+            "display": "1101 0110 1101 1101"
+          },
+          "hint": "Apply each mode's operation to the current contents.",
+          "hint2": "Execute hold/shift/load per the mode controls.",
+          "solution": "Start $1010$. Shift right (in 1): $1101$. Load $0110$: $0110$. Shift left (in 1): $1101$. Hold: $1101$."
+        },
+        {
+          "id": "l3",
+          "question": "How many mode-select lines are there?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "The mode is encoded on the control lines.",
+          "hint2": "Count the bits that select the mode.",
+          "solution": "$S_1S_0$: $2$ select lines."
+        },
+        {
+          "id": "l4",
+          "question": "In shift-right mode, how many clocks shift out all four stored bits?",
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
+          "hint": "One bit leaves per clock.",
+          "hint2": "Count one clock per bit shifted out.",
+          "solution": "Four bits need $4$ clocks to shift out."
+        }
+      ]
+    },
+    {
+      "id": "dld-039",
+      "subject": "digital-logic",
+      "section": "dld-counters",
+      "number": 1,
+      "title": "Ripple (asynchronous) counter",
+      "difficulty": "easy",
+      "statement": "A 4-bit ripple (asynchronous) up counter starts at $0000$. Each flip-flop clocks the next, so carries ripple through the stages.",
+      "given": [
+        {
+          "label": "Counter",
+          "value": "4-bit ripple up, start 0000"
+        }
+      ],
+      "assumptions": [
+        "Asynchronous (ripple) clocking.",
+        "Up counting."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the modulus of this counter?",
+          "answer": {
+            "type": "integer",
+            "value": 16,
+            "display": "16"
+          },
+          "hint": "Count all the states a 4-bit counter visits.",
+          "hint2": "The modulus is two to the number of flip-flops.",
+          "solution": "$2^4=16$: modulus $16$."
+        },
+        {
+          "id": "l2",
+          "question": "Give the state after 11 pulses as a 4-bit binary number.",
+          "answer": {
+            "type": "integer",
+            "value": 1011,
+            "display": "1011",
+            "width": 4
+          },
+          "hint": "The counter holds the pulse count in binary.",
+          "hint2": "Convert the pulse count to a 4-bit binary word.",
+          "solution": "$11=1011_2$."
+        },
+        {
+          "id": "l3",
+          "question": "On the transition $0111\\to1000$, how many flip-flops toggle?",
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
+          "hint": "A carry ripples through every lower stage.",
+          "hint2": "Count the bits that change on this transition.",
+          "solution": "All four bits change ($0111\\to1000$), so $4$ flip-flops toggle."
+        },
+        {
+          "id": "l4",
+          "question": "What is the maximum count before the counter wraps to zero?",
+          "answer": {
+            "type": "integer",
+            "value": 15,
+            "display": "15"
+          },
+          "hint": "The largest value a 4-bit word can hold.",
+          "hint2": "Evaluate 2^n - 1 for the counter width.",
+          "solution": "$2^4-1=15$."
+        }
+      ]
+    },
+    {
+      "id": "dld-040",
+      "subject": "digital-logic",
+      "section": "dld-counters",
+      "number": 2,
+      "title": "Ring counter",
+      "difficulty": "easy",
+      "statement": "A 4-bit ring counter circulates a single 1. It starts at $Q_3Q_2Q_1Q_0=1000$ and shifts right each clock, feeding the last bit back to the first.",
+      "given": [
+        {
+          "label": "Counter",
+          "value": "4-bit ring, start 1000"
+        }
+      ],
+      "assumptions": [
+        "Single circulating 1.",
+        "Shift right with feedback."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "List the four states of the counting cycle, starting from 1000.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "1000",
+              "0100",
+              "0010",
+              "0001"
+            ],
+            "display": "1000 → 0100 → 0010 → 0001"
+          },
+          "hint": "The single 1 moves one position each clock.",
+          "hint2": "Shift the circulating bit around the ring.",
+          "solution": "$1000\\to0100\\to0010\\to0001\\to1000$."
+        },
+        {
+          "id": "l2",
+          "question": "What is the modulus?",
+          "answer": {
+            "type": "integer",
+            "value": 4,
+            "display": "4"
+          },
+          "hint": "Count the states in the cycle.",
+          "hint2": "The modulus equals the number of flip-flops for a ring counter.",
+          "solution": "A 4-bit ring counter has modulus $4$."
+        },
+        {
+          "id": "l3",
+          "question": "How many unused states are there?",
+          "answer": {
+            "type": "integer",
+            "value": 12,
+            "display": "12"
+          },
+          "hint": "Subtract the cycle states from all possible states.",
+          "hint2": "Count the states outside the ring cycle.",
+          "solution": "$2^4=16$ states minus $4$ used $=12$ unused."
+        },
+        {
+          "id": "l4",
+          "question": "How many 1s are present in any valid state?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "A ring counter circulates a single asserted bit.",
+          "hint2": "Count the asserted bits in a valid state.",
+          "solution": "Exactly one 1 circulates: $1$."
+        }
+      ]
+    },
+    {
+      "id": "dld-041",
+      "subject": "digital-logic",
+      "section": "dld-counters",
+      "number": 3,
+      "title": "Read a Verilog counter with enable",
+      "difficulty": "easy",
+      "statement": "The lab gives this Verilog counter. After reset, the enable sequence en = 1,1,0,1,1,1,0,1 is applied over eight rising clock edges.\n\nmodule cnt(input clk, input rst, input en, output reg [3:0] q);\n  always @(posedge clk)\n    if (rst) q <= 4'd0;\n    else if (en) q <= q + 4'd1;\nendmodule",
+      "given": [
+        {
+          "label": "Module",
+          "value": "cnt (in statement)"
+        },
+        {
+          "label": "en",
+          "value": "1,1,0,1,1,1,0,1"
+        },
+        {
+          "label": "Reset",
+          "value": "q=0"
+        }
+      ],
+      "assumptions": [
+        "Positive-edge triggering.",
+        "Synchronous reset, count only when en=1."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is q after the eight clocks?",
+          "answer": {
+            "type": "integer",
+            "value": 6,
+            "display": "6"
+          },
+          "hint": "The counter increments only when enabled.",
+          "hint2": "Count the enabled clock edges.",
+          "solution": "en is high on six of the eight clocks, so q increments six times: $q=6$."
+        },
+        {
+          "id": "l2",
+          "question": "What is the modulus of this 4-bit counter?",
+          "answer": {
+            "type": "integer",
+            "value": 16,
+            "display": "16"
+          },
+          "hint": "A 4-bit word wraps after its full range.",
+          "hint2": "The modulus is two to the counter width.",
+          "solution": "$2^4=16$."
+        },
+        {
+          "id": "l3",
+          "question": "How many of the eight clocks have en=0?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "Count the disabled clocks in the sequence.",
+          "hint2": "Tally the zero entries of the enable sequence.",
+          "solution": "en is low twice: $2$ clocks."
+        },
+        {
+          "id": "l4",
+          "question": "Starting from reset, what is q after 25 enabled clocks?",
+          "answer": {
+            "type": "integer",
+            "value": 9,
+            "display": "9"
+          },
+          "hint": "The counter wraps at its modulus.",
+          "hint2": "Reduce the enabled-clock count modulo the counter range.",
+          "solution": "$25\\bmod16=9$, so $q=9$."
+        }
+      ]
+    },
+    {
+      "id": "dld-042",
+      "subject": "digital-logic",
+      "section": "dld-counters",
+      "number": 4,
+      "title": "BCD (decade) counter and unused states",
+      "difficulty": "hard",
+      "statement": "A synchronous BCD counter counts $0000$ through $1001$ and then returns to $0000$. Its six unused states ($1010$–$1111$) are forced to $0000$ on the next clock (self-correcting). Analyse it.",
+      "given": [
+        {
+          "label": "Counter",
+          "value": "synchronous BCD, 0000..1001"
+        },
+        {
+          "label": "Unused states",
+          "value": "1010..1111 forced to 0000"
+        }
+      ],
+      "assumptions": [
+        "Synchronous counting.",
+        "Self-correcting unused states."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the modulus?",
+          "answer": {
+            "type": "integer",
+            "value": 10,
+            "display": "10"
+          },
+          "hint": "Count the valid BCD states in the cycle.",
+          "hint2": "The modulus equals the number of counted digits.",
+          "solution": "Digits $0$–$9$: modulus $10$."
+        },
+        {
+          "id": "l2",
+          "question": "Starting from 0000, give the states after pulses 9, 10 and 11.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "1001",
+              "0000",
+              "0001"
+            ],
+            "display": "1001 0000 0001"
+          },
+          "hint": "Follow the decade count and its wrap to zero.",
+          "hint2": "Apply the BCD next-state map per pulse.",
+          "solution": "Pulse 9 reaches $1001$ (9); pulse 10 wraps to $0000$; pulse 11 gives $0001$."
+        },
+        {
+          "id": "l3",
+          "question": "How many unused states are there?",
+          "answer": {
+            "type": "integer",
+            "value": 6,
+            "display": "6"
+          },
+          "hint": "Subtract the valid BCD codes from all 4-bit codes.",
+          "hint2": "Count the codes outside the decade cycle.",
+          "solution": "$16-10=6$ unused states."
+        },
+        {
+          "id": "l4",
+          "question": "From the unused state 1101, how many clocks to reach the valid cycle?",
+          "answer": {
+            "type": "integer",
+            "value": 1,
+            "display": "1"
+          },
+          "hint": "Unused states are forced straight to zero.",
+          "hint2": "Count the transitions from the unused state into the cycle.",
+          "solution": "The unused state $1101$ is forced to $0000$ on the next clock: $1$ clock (self-correcting)."
+        }
+      ]
+    },
+    {
+      "id": "dld-043",
+      "subject": "digital-logic",
+      "section": "dld-counters",
+      "number": 5,
+      "title": "4-bit Johnson counter: unused-state cycle",
+      "difficulty": "hard",
+      "statement": "A 4-bit Johnson (twisted-ring) counter shifts toward the MSB and feeds the complemented MSB into the LSB: $Q_3\\leftarrow Q_2,\\;Q_2\\leftarrow Q_1,\\;Q_1\\leftarrow Q_0,\\;Q_0\\leftarrow Q_3'$. It starts at $0000$. Analyse the main cycle and the unused states.",
+      "given": [
+        {
+          "label": "Counter",
+          "value": "4-bit Johnson, start 0000"
+        },
+        {
+          "label": "Next state",
+          "value": "Q3←Q2, Q2←Q1, Q1←Q0, Q0←Q3'"
+        }
+      ],
+      "assumptions": [
+        "Synchronous shifting.",
+        "Q3 is the most-significant bit."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the modulus (length of the main cycle)?",
+          "answer": {
+            "type": "integer",
+            "value": 8,
+            "display": "8"
+          },
+          "hint": "A Johnson counter visits twice as many states as it has bits.",
+          "hint2": "The main cycle length is twice the number of flip-flops.",
+          "solution": "$2\\times4=8$: modulus $8$."
+        },
+        {
+          "id": "l2",
+          "question": "Give the first four states starting from 0000.",
+          "answer": {
+            "type": "sequence",
+            "values": [
+              "0000",
+              "0001",
+              "0011",
+              "0111"
+            ],
+            "display": "0000 → 0001 → 0011 → 0111"
+          },
+          "hint": "Shift the state and insert the complemented MSB at the LSB.",
+          "hint2": "Apply the Johnson next-state map per clock.",
+          "solution": "$0000\\to0001\\to0011\\to0111$."
+        },
+        {
+          "id": "l3",
+          "question": "How many unused states are there?",
+          "answer": {
+            "type": "integer",
+            "value": 8,
+            "display": "8"
+          },
+          "hint": "Subtract the main-cycle states from all possible states.",
+          "hint2": "Count the states outside the main cycle.",
+          "solution": "$2^4=16$ minus $8$ used $=8$ unused."
+        },
+        {
+          "id": "l4",
+          "question": "The unused states form a single cycle. What is its length?",
+          "answer": {
+            "type": "integer",
+            "value": 8,
+            "display": "8"
+          },
+          "hint": "Trace the unused states under the next-state map.",
+          "hint2": "Find the cycle length among the unused states.",
+          "solution": "The eight unused states form one 8-cycle ($0010\\to0101\\to1011\\to0110\\to1101\\to1010\\to0100\\to1001\\to0010$), so the counter is not self-correcting."
+        }
+      ]
+    },
+    {
+      "id": "dld-044",
+      "subject": "digital-logic",
+      "section": "dld-alu-fpga",
+      "number": 1,
+      "title": "FPGA look-up tables",
+      "difficulty": "easy",
+      "statement": "An SRAM-based FPGA implements combinational logic with look-up tables (LUTs): a LUT stores the truth table of the function it implements.",
+      "given": [
+        {
+          "label": "Technology",
+          "value": "SRAM-based FPGA, LUT logic"
+        }
+      ],
+      "assumptions": [
+        "A k-input LUT stores 2^k bits."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "How many bits does a 3-input LUT store?",
+          "answer": {
+            "type": "integer",
+            "value": 8,
+            "display": "8"
+          },
+          "hint": "A LUT stores one output bit per input combination.",
+          "hint2": "The LUT size is two to the number of inputs.",
+          "solution": "$2^3=8$ bits."
+        },
+        {
+          "id": "l2",
+          "question": "How many bits does a 4-input LUT store?",
+          "answer": {
+            "type": "integer",
+            "value": 16,
+            "display": "16"
+          },
+          "hint": "Count the input combinations of four variables.",
+          "hint2": "The LUT size is two to the number of inputs.",
+          "solution": "$2^4=16$ bits."
+        },
+        {
+          "id": "l3",
+          "question": "Because the configuration is held in SRAM, it is...",
+          "answer": {
+            "type": "choice",
+            "value": "Volatile",
+            "options": [
+              "Volatile",
+              "Non-volatile",
+              "One-time programmable",
+              "Magnetic"
+            ],
+            "display": "Volatile"
+          },
+          "hint": "SRAM loses its contents when power is removed.",
+          "hint2": "Classify the storage by whether it survives power-off.",
+          "solution": "SRAM-based configuration is volatile: it must be reloaded at power-up."
+        },
+        {
+          "id": "l4",
+          "question": "How many distinct Boolean functions of three variables exist?",
+          "answer": {
+            "type": "integer",
+            "value": 256,
+            "display": "256"
+          },
+          "hint": "Each truth-table row can independently be 0 or 1.",
+          "hint2": "Count the assignments of outputs over all input rows.",
+          "solution": "A 3-variable truth table has $8$ rows, each freely 0 or 1: $2^8=256$ functions."
+        }
+      ]
+    },
+    {
+      "id": "dld-045",
+      "subject": "digital-logic",
+      "section": "dld-alu-fpga",
+      "number": 2,
+      "title": "1-bit ALU slice",
+      "difficulty": "medium",
+      "statement": "A 1-bit ALU slice computes one of AND, OR, XOR, ADD on inputs $A,B$, selected by $S_1S_0$. The ADD operation uses a carry-in $C$ and produces a sum and a carry-out.",
+      "given": [
+        {
+          "label": "Operations",
+          "value": "AND, OR, XOR, ADD (S1S0)"
+        },
+        {
+          "label": "ADD",
+          "value": "full adder with carry-in C"
+        }
+      ],
+      "assumptions": [
+        "Active-high logic.",
+        "ADD is a full-adder operation."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write the output when the XOR operation is selected.",
+          "answer": {
+            "type": "boolean",
+            "expr": "A^B",
+            "display": "A ⊕ B"
+          },
+          "hint": "The XOR operation outputs the parity of the two inputs.",
+          "hint2": "XOR the two data inputs.",
+          "solution": "$F=A\\oplus B$."
+        },
+        {
+          "id": "l2",
+          "question": "For ADD with $A=1,B=1,C=1$, give the sum and carry-out.",
+          "answer": {
+            "type": "multi",
+            "parts": [
+              {
+                "type": "integer",
+                "value": 1,
+                "display": "1",
+                "key": "sum",
+                "label": "Sum"
+              },
+              {
+                "type": "integer",
+                "value": 1,
+                "display": "1",
+                "key": "carry",
+                "label": "Carry-out"
+              }
+            ],
+            "display": "sum=1, carry=1"
+          },
+          "hint": "Add the three bits as a full adder.",
+          "hint2": "Evaluate the full-adder sum and carry for the given inputs.",
+          "solution": "$1+1+1=3=11_2$: sum $=1$, carry-out $=1$."
+        },
+        {
+          "id": "l3",
+          "question": "How many select lines are needed to choose among four operations?",
+          "answer": {
+            "type": "integer",
+            "value": 2,
+            "display": "2"
+          },
+          "hint": "The number of operations is two to the number of selects.",
+          "hint2": "Solve for the select width whose power of two equals the operation count.",
+          "solution": "$4=2^2$: $2$ select lines."
+        },
+        {
+          "id": "l4",
+          "question": "Write the carry-out of the adder in terms of $A,B,C$.",
+          "answer": {
+            "type": "boolean",
+            "expr": "AB+AC+BC",
+            "display": "AB + AC + BC"
+          },
+          "hint": "A carry is generated when at least two of the three inputs are high.",
+          "hint2": "OR the pairwise ANDs of the three adder inputs.",
+          "solution": "$C_{out}=AB+AC+BC$."
         }
       ]
     }

@@ -2,9 +2,20 @@
 
 Honest counts. **Never claim 500 until all 500 exist and are verified.**
 
-## Current state: Round 1 (platform + one reference per subject)
+## Current state: Round 2 (full platform + first content wave)
 
-- Total verified problems: **5 / 500** (one per subject)
+- Total verified problems: **152 / 500**
+  - Microelectronics **32**, Digital Logic **45**, Calculus **28**, DSA **25**, AI/ML **22**
+- Every problem has an independent verifier in `scripts/verify/` (Python; ngspice
+  for circuits, Icarus Verilog for Verilog, real algorithm runs for DSA,
+  finite-difference gradient checks for AI, both-sides checks for integral
+  theorems). All pass. 58 answer-checker unit tests pass.
+- Content authored by five parallel subject agents, then re-verified centrally.
+- Still far from 100/subject — more rounds needed. Counts below are honest.
+
+## Round 1 baseline (platform + one reference per subject)
+
+- Total at round 1: **5 / 500** (one per subject)
 - App shell, hash routing, lazy subject loading, offline PWA, export/import: **done**
 - Answer checker: decimal, integer, choice, multi, **boolean (truth tables),
   expression (sample points), sequence, complexity, vector** — **58 unit tests**
@@ -25,26 +36,26 @@ Honest counts. **Never claim 500 until all 500 exist and are verified.**
 
 ## Verified counts per section
 
-### Microelectronics — 1 / 100
+### Microelectronics — 32 / 100
 | Section | Verified / Target |
 |---|---|
-| BJT small-signal model, Early effect, saturation | 0 / 12 |
-| Input/output impedance, DC analysis, operating point design | 0 / 12 |
-| Common-emitter stage | 0 / 8 |
-| CE with emitter degeneration, CE with biasing | 0 / 12 |
-| Common-base stage | 0 / 8 |
-| Emitter follower | 0 / 8 |
-| Bipolar vs MOS, MOS biasing, current sources | **1 / 10** |
-| CS core, current-source load, diode-connected load | 0 / 10 |
-| CS with source degeneration, CS with biasing | 0 / 8 |
-| Source follower | 0 / 5 |
-| Common-gate stage, comparison of CMOS topologies | 0 / 4 |
-| Op-amp as a black box: general considerations | 0 / 3 |
+| BJT small-signal model, Early effect, saturation | 4 / 12 |
+| Input/output impedance, DC analysis, operating point design | 3 / 12 |
+| Common-emitter stage | 3 / 8 |
+| CE with emitter degeneration, CE with biasing | 3 / 12 |
+| Common-base stage | 2 / 8 |
+| Emitter follower | 2 / 8 |
+| Bipolar vs MOS, MOS biasing, current sources | 4 / 10 |
+| CS core, current-source load, diode-connected load | 3 / 10 |
+| CS with source degeneration, CS with biasing | 2 / 8 |
+| Source follower | 2 / 5 |
+| Common-gate stage, comparison of CMOS topologies | 2 / 4 |
+| Op-amp as a black box: general considerations | 2 / 3 |
 
-### Digital Logic Design — 1 / 100 (dld-adders 1/10; rest 0)
-### Multivariable Calculus — 1 / 100 (calc-fourier-series 1/14; rest 0)
-### Data Structures & Algorithms — 1 / 100 (dsa-graphs-intro 1/12; rest 0)
-### AI & Machine Learning — 1 / 100 (aim-neural-nets 1/18; rest 0)
+### Digital Logic Design — 45 / 100 (all 13 sections covered)
+### Multivariable Calculus — 28 / 100 (all 9 sections covered)
+### Data Structures & Algorithms — 25 / 100 (3 per section, all 8)
+### AI & Machine Learning — 22 / 100 (all 6 sections covered)
 
 ## What to do next (per the build prompt's order of work)
 

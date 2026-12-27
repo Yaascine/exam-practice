@@ -67,6 +67,1145 @@
           "solution": "$\\frac{\\partial L}{\\partial v_2}=\\frac{\\partial L}{\\partial y}\\frac{\\partial y}{\\partial v_2}=(y-t)\\,a_2=1.5\\times1=1.5$."
         }
       ]
+    },
+    {
+      "id": "aim-002",
+      "subject": "ai-ml",
+      "section": "aim-ensembles",
+      "number": 1,
+      "title": "Majority vote in a small random forest",
+      "difficulty": "easy",
+      "statement": "A random forest of five trees outputs a class label (0 or 1) for each test point. The predictions are given in the table. The forest predicts by simple majority vote. Work out the votes, the predictions, and how robust one prediction is.",
+      "given": [
+        { "label": "Point A", "value": "T1=1, T2=1, T3=1, T4=0, T5=0" },
+        { "label": "Point B", "value": "T1=1, T2=0, T3=0, T4=0, T5=1" },
+        { "label": "Point C", "value": "T1=1, T2=1, T3=1, T4=1, T5=0" }
+      ],
+      "assumptions": ["Simple majority vote (no weights).", "Five trees, so no ties are possible.", "Classes are encoded 0 and 1."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "How many trees vote for class 1 on point A?",
+          "answer": { "type": "integer", "value": 3, "display": "3" },
+          "hint": "Tally the trees that output the positive class for point A.",
+          "hint2": "Each tree casts a single vote; count the positive votes.",
+          "solution": "Point A: T1=1, T2=1, T3=1, T4=0, T5=0. Three trees output class 1, so the count is 3."
+        },
+        {
+          "id": "l2",
+          "question": "What class does the forest predict for point A?",
+          "answer": { "type": "integer", "value": 1, "display": "1" },
+          "hint": "Use the majority of the votes you just counted.",
+          "hint2": "The forest predicts whichever class receives more votes.",
+          "solution": "Class 1 gets 3 votes and class 0 gets 2, so the majority label is 1."
+        },
+        {
+          "id": "l3",
+          "question": "What class does the forest predict for point B?",
+          "answer": { "type": "integer", "value": 0, "display": "0" },
+          "hint": "Count the positive votes for point B and compare with the negative votes.",
+          "hint2": "Majority rule decides the label.",
+          "solution": "Point B: T1=1, T2=0, T3=0, T4=0, T5=1. Class 1 gets 2 votes, class 0 gets 3, so the prediction is 0."
+        },
+        {
+          "id": "l4",
+          "question": "What is the minimum number of individual tree predictions on point C that must flip to change the forest's prediction?",
+          "answer": { "type": "integer", "value": 2, "display": "2" },
+          "hint": "Point C has a stronger majority; count how many majority-side votes must switch to overturn it.",
+          "hint2": "Find the smallest number of flips that changes which class holds the majority.",
+          "solution": "Point C is 4 votes for class 1 and 1 for class 0. To make class 0 win we need at least 3 votes for it, so 2 of the class-1 trees must flip to class 0 (giving 3 vs 2). One flip only makes it 3 vs 2, still class 1. Minimum is 2."
+        },
+        {
+          "id": "l5",
+          "question": "On how many of the three points does tree T4 disagree with the forest's prediction?",
+          "answer": { "type": "integer", "value": 1, "display": "1" },
+          "hint": "Compare this tree's label with the forest's label on each point.",
+          "hint2": "Count the points where the two labels differ.",
+          "solution": "Forest predictions: A=1, B=0, C=1. T4 outputs A=0, B=0, C=1. T4 disagrees only on A, so the count is 1."
+        }
+      ]
+    },
+    {
+      "id": "aim-003",
+      "subject": "ai-ml",
+      "section": "aim-ensembles",
+      "number": 2,
+      "title": "Out-of-bag probability in bagging",
+      "difficulty": "medium",
+      "statement": "Bagging builds each bootstrap sample by drawing $n$ examples uniformly with replacement from a dataset of size $n$. A sample is 'out-of-bag' (OOB) for a given tree if it is never drawn into that tree's bootstrap sample. Take $n=5$ and explore the OOB probability.",
+      "given": [
+        { "label": "Dataset size", "value": "n=5" },
+        { "label": "Bootstrap size", "value": "n draws, with replacement" }
+      ],
+      "assumptions": ["Each draw is independent and uniform over the n samples.", "OOB means the sample is missed in every draw."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the probability that a particular sample is NOT picked in a single bootstrap draw?",
+          "answer": { "type": "decimal", "value": 0.8, "display": "0.8" },
+          "hint": "A single draw picks uniformly among the n samples; what is the chance it skips this one?",
+          "hint2": "Probability of not being chosen in one uniform draw.",
+          "solution": "The chance of being picked in one draw is $1/n=1/5$. The chance of being missed is $1-1/5=4/5=0.8$."
+        },
+        {
+          "id": "l2",
+          "question": "What is the probability that the sample is out-of-bag for a bootstrap sample of size n=5?",
+          "answer": { "type": "decimal", "value": 0.32768, "display": "0.32768" },
+          "hint": "The sample must be missed in every independent draw.",
+          "hint2": "OOB probability is $(1-1/n)^n$.",
+          "solution": "The sample must be missed in all 5 independent draws: $(4/5)^5 = 0.8^5 = 0.32768$."
+        },
+        {
+          "id": "l3",
+          "question": "What is the probability that the sample IS included (in-bag) in the bootstrap sample?",
+          "answer": { "type": "decimal", "value": 0.67232, "display": "0.67232" },
+          "hint": "This is the complement of being out-of-bag.",
+          "hint2": "In-bag probability is one minus the out-of-bag probability.",
+          "solution": "$1-(4/5)^5 = 1-0.32768 = 0.67232$."
+        },
+        {
+          "id": "l4",
+          "question": "What is the expected number of out-of-bag samples in a dataset of size n=5?",
+          "answer": { "type": "decimal", "value": 1.6384, "display": "1.6384" },
+          "hint": "Use linearity of expectation over the samples.",
+          "hint2": "Expected OOB count is the sample size times the OOB probability.",
+          "solution": "Each of the 5 samples is OOB with probability 0.32768, so the expected count is $5\\times0.32768=1.6384$."
+        },
+        {
+          "id": "l5",
+          "question": "As $n\\to\\infty$, what value does the OOB probability approach?",
+          "answer": { "type": "decimal", "value": 0.3678794412, "display": "1/e ≈ 0.368" },
+          "hint": "Let the sample size grow without bound.",
+          "hint2": "A classic limit of the miss probability.",
+          "solution": "$\\lim_{n\\to\\infty}(1-1/n)^n = e^{-1} \\approx 0.3679$. So about 36.8% of samples are out-of-bag for large datasets."
+        }
+      ]
+    },
+    {
+      "id": "aim-004",
+      "subject": "ai-ml",
+      "section": "aim-ensembles",
+      "number": 3,
+      "title": "One round of AdaBoost: error, alpha and weight update",
+      "difficulty": "hard",
+      "statement": "AdaBoost trains a weak stump on four points, each with initial weight $0.25$. The stump misclassifies only point 3. Using the standard AdaBoost update, compute the weighted error, the classifier weight $\\alpha$, and the new (normalized) weight of the misclassified point.",
+      "given": [
+        { "label": "Initial weights", "value": "w_i=0.25 for i=1..4" },
+        { "label": "Errors", "value": "only point 3 misclassified" }
+      ],
+      "assumptions": ["Weighted error ε = sum of weights of misclassified points.", "α = ½ ln((1−ε)/ε).", "Correct-point weights scale by e^(−α), misclassified by e^(+α), then normalize to sum to 1."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute the weighted error $\\varepsilon$ of the stump.",
+          "answer": { "type": "decimal", "value": 0.25, "display": "0.25" },
+          "hint": "Sum the weights of the points the stump gets wrong.",
+          "hint2": "Weighted error is the total weight on misclassified points.",
+          "solution": "Only point 3 is wrong and its weight is 0.25, so $\\varepsilon=0.25$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute the classifier weight $\\alpha$.",
+          "answer": { "type": "decimal", "value": 0.5493061443, "display": "½ ln 3 ≈ 0.549" },
+          "hint": "Plug the weighted error into the AdaBoost alpha formula.",
+          "hint2": "$\\alpha=\\tfrac12\\ln\\frac{1-\\varepsilon}{\\varepsilon}$.",
+          "solution": "$\\alpha=\\tfrac12\\ln\\frac{1-0.25}{0.25}=\\tfrac12\\ln 3\\approx0.5493$."
+        },
+        {
+          "id": "l3",
+          "question": "What is the unnormalized new weight of the misclassified point (before dividing by the normalization constant)?",
+          "answer": { "type": "decimal", "value": 0.4330127019, "display": "√3/4 ≈ 0.433" },
+          "hint": "Misclassified points are up-weighted by a factor involving alpha.",
+          "hint2": "Multiply the misclassified weight by $e^{\\alpha}$.",
+          "solution": "$e^{\\alpha}=e^{\\frac12\\ln3}=\\sqrt3$. New unnormalized weight $=0.25\\sqrt3=\\sqrt3/4\\approx0.4330$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute the normalization constant $Z$ (the sum of all unnormalized weights).",
+          "answer": { "type": "decimal", "value": 0.8660254038, "display": "√3/2 ≈ 0.866" },
+          "hint": "Add up all the unnormalized weights.",
+          "hint2": "Z is the total weight before normalization.",
+          "solution": "Three correct points each become $0.25/\\sqrt3$ and the wrong point becomes $0.25\\sqrt3$. $Z=3(0.25/\\sqrt3)+0.25\\sqrt3=0.25\\sqrt3+0.25\\sqrt3=0.5\\sqrt3=\\sqrt3/2\\approx0.8660$."
+        },
+        {
+          "id": "l5",
+          "question": "What is the new normalized weight of the misclassified point?",
+          "answer": { "type": "decimal", "value": 0.5, "display": "0.5" },
+          "hint": "Divide by the normalization constant.",
+          "hint2": "Normalize so the weights sum to one.",
+          "solution": "$\\frac{0.25\\sqrt3}{0.5\\sqrt3}=0.5$. The misclassified point now carries half the total weight."
+        }
+      ]
+    },
+    {
+      "id": "aim-005",
+      "subject": "ai-ml",
+      "section": "aim-neural-nets",
+      "number": 2,
+      "title": "A single sigmoid neuron with cross-entropy loss",
+      "difficulty": "medium",
+      "statement": "A single neuron computes $z=w\\cdot x+b$ and $a=\\sigma(z)$ with the sigmoid activation. Inputs are $x=(1,2)$, weights $w=(1,-1)$, bias $b=1$. The target is $t=1$ and the loss is binary cross-entropy $L=-\\ln a$. Compute the forward pass, the loss, and the gradient at the logit.",
+      "given": [
+        { "label": "Inputs / weights", "value": "x=(1,2), w=(1,−1), b=1" },
+        { "label": "Target / loss", "value": "t=1, L=−ln a" }
+      ],
+      "assumptions": ["σ(z)=1/(1+e^(−z)).", "Target is the positive class, so L=−ln a.", "Gradient requested is ∂L/∂z."],
+      "visual": {
+        "type": "ai",
+        "kind": "network",
+        "layers": [2, 1],
+        "weights": [[[1], [-1]]],
+        "values": [[1, 2], [0.5]],
+        "labels": ["input", "sigmoid output"],
+        "revealLevel": "l2"
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute the pre-activation $z$.",
+          "answer": { "type": "decimal", "value": 0, "abs": 0.001, "display": "0" },
+          "hint": "Combine the inputs with the weights and bias.",
+          "hint2": "$z=w\\cdot x+b$.",
+          "solution": "$z=1(1)+(-1)(2)+1=1-2+1=0$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute the activation $a=\\sigma(z)$.",
+          "answer": { "type": "decimal", "value": 0.5, "display": "0.5" },
+          "hint": "Apply the sigmoid to the pre-activation.",
+          "hint2": "$a=1/(1+e^{-z})$.",
+          "solution": "$\\sigma(0)=1/(1+e^0)=1/2=0.5$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute the loss $L$.",
+          "answer": { "type": "decimal", "value": 0.6931471806, "display": "ln 2 ≈ 0.693" },
+          "hint": "Use binary cross-entropy with the target.",
+          "hint2": "$L=-\\ln a$ for the positive class.",
+          "solution": "$L=-\\ln(0.5)=\\ln2\\approx0.6931$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute $\\partial L/\\partial z$.",
+          "answer": { "type": "decimal", "value": -0.5, "display": "−0.5" },
+          "hint": "For sigmoid plus cross-entropy, the gradient at the logit simplifies nicely.",
+          "hint2": "$\\partial L/\\partial z = a - t$.",
+          "solution": "For sigmoid with cross-entropy, $\\partial L/\\partial z=a-t=0.5-1=-0.5$."
+        }
+      ]
+    },
+    {
+      "id": "aim-006",
+      "subject": "ai-ml",
+      "section": "aim-neural-nets",
+      "number": 3,
+      "title": "Softmax probabilities and cross-entropy gradient",
+      "difficulty": "hard",
+      "statement": "A classifier outputs logits $z=(2,1,0)$ for three classes. The true class is class 0. Softmax gives $p_i=e^{z_i}/\\sum_j e^{z_j}$ and the loss is cross-entropy $L=-\\ln p_0$. Compute the normalizer, the top-class probability, the loss, and one logit gradient.",
+      "given": [
+        { "label": "Logits", "value": "z=(2,1,0)" },
+        { "label": "True class", "value": "class 0" }
+      ],
+      "assumptions": ["Softmax over the three logits.", "Cross-entropy uses the true-class probability.", "Gradient requested is ∂L/∂z_1 (the second logit)."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute $\\sum_j e^{z_j}$ (the softmax normalizer).",
+          "answer": { "type": "decimal", "value": 11.1073379274, "display": "e²+e+1 ≈ 11.107" },
+          "hint": "Exponentiate each logit.",
+          "hint2": "Softmax normalizes exponentiated logits.",
+          "solution": "$e^2+e^1+e^0\\approx7.3891+2.7183+1=11.1073$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute $p_0$, the probability of the true class.",
+          "answer": { "type": "decimal", "value": 0.6652409558, "display": "0.665" },
+          "hint": "Divide the top class's exponential by the total.",
+          "hint2": "$p_i=e^{z_i}/\\sum_j e^{z_j}$.",
+          "solution": "$p_0=e^2/(e^2+e+1)\\approx7.3891/11.1073=0.6652$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute the cross-entropy loss $L$.",
+          "answer": { "type": "decimal", "value": 0.4076059644, "display": "0.408" },
+          "hint": "Cross-entropy uses the true-class probability.",
+          "hint2": "$L=-\\ln p_{\\text{true}}$.",
+          "solution": "$L=-\\ln(0.6652)\\approx0.4076$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute $\\partial L/\\partial z_1$ (the gradient at the second logit).",
+          "answer": { "type": "decimal", "value": 0.2447284711, "display": "0.245" },
+          "hint": "The softmax cross-entropy gradient is the predicted probability minus the target indicator.",
+          "hint2": "$\\partial L/\\partial z_j=p_j-\\mathbf{1}[j=\\text{true}]$.",
+          "solution": "Class 1 is not the true class, so $\\partial L/\\partial z_1=p_1=e/(e^2+e+1)\\approx2.7183/11.1073=0.2447$."
+        }
+      ]
+    },
+    {
+      "id": "aim-007",
+      "subject": "ai-ml",
+      "section": "aim-neural-nets",
+      "number": 4,
+      "title": "Derivatives of common activation functions",
+      "difficulty": "hard",
+      "statement": "Backpropagation multiplies by the derivative of each activation. Evaluate the derivatives of ReLU, sigmoid and tanh at the specified points. Recall $\\sigma(z)=1/(1+e^{-z})$ and $\\tanh(z)=(e^z-e^{-z})/(e^z+e^{-z})$.",
+      "given": [
+        { "label": "Points", "value": "ReLU at z=−2; σ at z=0; tanh at z=0; σ at z=ln 3" }
+      ],
+      "assumptions": ["ReLU derivative is 0 for z<0 and 1 for z>0 (use 0 at the negative point).", "σ'(z)=σ(z)(1−σ(z)).", "tanh'(z)=1−tanh²(z)."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the derivative of ReLU at $z=-2$?",
+          "answer": { "type": "decimal", "value": 0, "abs": 0.001, "display": "0" },
+          "hint": "ReLU is flat on the negative side.",
+          "hint2": "The derivative of ReLU is its slope on each piece.",
+          "solution": "For $z<0$, ReLU is constant 0, so its derivative is 0."
+        },
+        {
+          "id": "l2",
+          "question": "What is $\\sigma'(0)$?",
+          "answer": { "type": "decimal", "value": 0.25, "display": "0.25" },
+          "hint": "The sigmoid slope is largest at the origin.",
+          "hint2": "$\\sigma'(z)=\\sigma(z)(1-\\sigma(z))$.",
+          "solution": "$\\sigma(0)=0.5$, so $\\sigma'(0)=0.5(1-0.5)=0.25$."
+        },
+        {
+          "id": "l3",
+          "question": "What is $\\tanh'(0)$?",
+          "answer": { "type": "decimal", "value": 1, "display": "1" },
+          "hint": "Evaluate the tanh slope at the origin.",
+          "hint2": "The tanh derivative is one minus the square of its output.",
+          "solution": "$\\tanh(0)=0$, so $\\tanh'(0)=1-0^2=1$."
+        },
+        {
+          "id": "l4",
+          "question": "What is $\\sigma'(\\ln 3)$?",
+          "answer": { "type": "decimal", "value": 0.1875, "display": "0.1875" },
+          "hint": "First find the sigmoid value at that point, then apply the slope formula.",
+          "hint2": "Use the sigmoid derivative formula at the given point.",
+          "solution": "$\\sigma(\\ln3)=1/(1+e^{-\\ln3})=1/(1+1/3)=3/4=0.75$. Then $\\sigma'=0.75(1-0.75)=0.75\\times0.25=0.1875$."
+        }
+      ]
+    },
+    {
+      "id": "aim-008",
+      "subject": "ai-ml",
+      "section": "aim-clustering-pca",
+      "number": 1,
+      "title": "One iteration of k-means (Lloyd's algorithm)",
+      "difficulty": "easy",
+      "statement": "Run one full iteration of k-means with $k=2$ on the six 2-D points below, using Euclidean distance. Initial centroids are $c_1=(0,0)$ and $c_2=(4,4)$. Assign each point to the nearer centroid, then recompute each centroid as the mean of its assigned points.",
+      "given": [
+        { "label": "Points", "value": "P1(0,0), P2(1,0), P3(0,1), P4(4,4), P5(5,4), P6(4,5)" },
+        { "label": "Initial centroids", "value": "c₁=(0,0), c₂=(4,4)" }
+      ],
+      "assumptions": ["Euclidean distance (compare squared distances).", "Assign to the nearer centroid; no ties occur here.", "New centroid = mean of assigned points."],
+      "visual": {
+        "type": "ai",
+        "kind": "scatter",
+        "points": [
+          { "x": 0, "y": 0, "c": 0 },
+          { "x": 1, "y": 0, "c": 0 },
+          { "x": 0, "y": 1, "c": 0 },
+          { "x": 4, "y": 4, "c": 1 },
+          { "x": 5, "y": 4, "c": 1 },
+          { "x": 4, "y": 5, "c": 1 }
+        ],
+        "centroids": [
+          { "x": 0.3333333333, "y": 0.3333333333 },
+          { "x": 4.3333333333, "y": 4.3333333333 }
+        ],
+        "revealLevel": "l4"
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Which cluster (1 or 2) is point P2=(1,0) assigned to?",
+          "answer": { "type": "integer", "value": 1, "display": "1" },
+          "hint": "Compare squared distances to the two centroids.",
+          "hint2": "Assign to the nearer centroid (Euclidean).",
+          "solution": "Distance to $c_1=(0,0)$ is $1$; to $c_2=(4,4)$ is $\\sqrt{9+16}=5$. Nearer to $c_1$, so cluster 1."
+        },
+        {
+          "id": "l2",
+          "question": "How many points are assigned to cluster 1?",
+          "answer": { "type": "integer", "value": 3, "display": "3" },
+          "hint": "Count the points assigned to the first centroid.",
+          "hint2": "Cluster size is the number of assigned points.",
+          "solution": "P1, P2, P3 are all nearer to $c_1$; P4, P5, P6 are nearer to $c_2$. Cluster 1 has 3 points."
+        },
+        {
+          "id": "l3",
+          "question": "What is the x-coordinate of the updated centroid $c_1$?",
+          "answer": { "type": "decimal", "value": 0.3333333333, "display": "1/3 ≈ 0.333" },
+          "hint": "Average the coordinates of the points in the first cluster.",
+          "hint2": "The new centroid is the mean of its assigned points.",
+          "solution": "Cluster 1 x-values are 0, 1, 0. Mean $=(0+1+0)/3=1/3\\approx0.333$."
+        },
+        {
+          "id": "l4",
+          "question": "What is the x-coordinate of the updated centroid $c_2$?",
+          "answer": { "type": "decimal", "value": 4.3333333333, "display": "13/3 ≈ 4.333" },
+          "hint": "Average the second cluster's coordinates.",
+          "hint2": "Update each centroid to its cluster mean.",
+          "solution": "Cluster 2 x-values are 4, 5, 4. Mean $=(4+5+4)/3=13/3\\approx4.333$."
+        },
+        {
+          "id": "l5",
+          "question": "What is the total within-cluster sum of squared errors (SSE) after the update?",
+          "answer": { "type": "decimal", "value": 2.6666666667, "display": "8/3 ≈ 2.667" },
+          "hint": "Sum squared distances of each point to its own new centroid.",
+          "hint2": "Within-cluster SSE adds squared deviations over both clusters.",
+          "solution": "Cluster 1 about $(1/3,1/3)$: squared distances $2/9,5/9,5/9$ sum to $12/9=4/3$. Cluster 2 is symmetric, also $4/3$. Total $=8/3\\approx2.667$."
+        }
+      ]
+    },
+    {
+      "id": "aim-009",
+      "subject": "ai-ml",
+      "section": "aim-clustering-pca",
+      "number": 2,
+      "title": "Single-linkage hierarchical clustering",
+      "difficulty": "medium",
+      "statement": "Four points lie on a line: A=(0,0), B=(1,0), C=(4,0), D=(6,0). Agglomerative clustering with single linkage repeatedly merges the two clusters whose closest pair of points has the smallest distance. Give the merge distances and the order of merges.",
+      "given": [
+        { "label": "Points", "value": "A(0,0), B(1,0), C(4,0), D(6,0)" }
+      ],
+      "assumptions": ["Euclidean distance.", "Single linkage: cluster distance = minimum pairwise distance between members.", "Merge the closest pair first; break any tie alphabetically."],
+      "visual": {
+        "type": "ai",
+        "kind": "scatter",
+        "points": [
+          { "x": 0, "y": 0 },
+          { "x": 1, "y": 0 },
+          { "x": 4, "y": 0 },
+          { "x": 6, "y": 0 }
+        ]
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the distance between A and B?",
+          "answer": { "type": "decimal", "value": 1, "display": "1" },
+          "hint": "These points lie on a line.",
+          "hint2": "Distance is the absolute difference of coordinates.",
+          "solution": "$|1-0|=1$."
+        },
+        {
+          "id": "l2",
+          "question": "What is the distance between C and D?",
+          "answer": { "type": "decimal", "value": 2, "display": "2" },
+          "hint": "Same idea for the other close pair.",
+          "hint2": "Use the same distance rule.",
+          "solution": "$|6-4|=2$."
+        },
+        {
+          "id": "l3",
+          "question": "Give the order of merges (use AB, CD, and ABCD for the merged clusters).",
+          "answer": { "type": "sequence", "values": ["AB", "CD", "ABCD"], "display": "AB, CD, ABCD" },
+          "hint": "Merge the closest pair first, then repeat.",
+          "hint2": "Single linkage merges the two clusters with the smallest pairwise distance.",
+          "solution": "Smallest distance is AB=1, so merge AB first. Next smallest is CD=2, merge CD. Finally merge {A,B} with {C,D} into ABCD. Order: AB, CD, ABCD."
+        },
+        {
+          "id": "l4",
+          "question": "At what distance does the final merge (joining {A,B} with {C,D}) occur?",
+          "answer": { "type": "decimal", "value": 3, "display": "3" },
+          "hint": "After the first two merges, measure between the two clusters.",
+          "hint2": "Single-linkage cluster distance is the minimum over cross pairs.",
+          "solution": "Cross distances: A–C=4, A–D=6, B–C=3, B–D=5. Minimum is B–C=3, so the final merge occurs at distance 3."
+        }
+      ]
+    },
+    {
+      "id": "aim-010",
+      "subject": "ai-ml",
+      "section": "aim-clustering-pca",
+      "number": 3,
+      "title": "PCA on a tiny 2-D dataset",
+      "difficulty": "hard",
+      "statement": "Apply PCA to the four points (1,2), (2,1), (3,4), (4,3). Center the data, compute the population covariance matrix (divide by $n$), then find the leading eigenvalue and the fraction of variance explained by the first principal component.",
+      "given": [
+        { "label": "Points", "value": "(1,2), (2,1), (3,4), (4,3)" }
+      ],
+      "assumptions": ["Population covariance: divide by n (not n−1).", "Center each feature by its mean.", "Explained-variance ratio = eigenvalue / sum of eigenvalues."],
+      "visual": {
+        "type": "ai",
+        "kind": "scatter",
+        "points": [
+          { "x": 1, "y": 2 },
+          { "x": 2, "y": 1 },
+          { "x": 3, "y": 4 },
+          { "x": 4, "y": 3 }
+        ]
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute the mean of the dataset (both coordinates).",
+          "answer": {
+            "type": "multi",
+            "display": "(2.5, 2.5)",
+            "parts": [
+              { "key": "mx", "label": "mean x", "type": "decimal", "value": 2.5, "display": "2.5" },
+              { "key": "my", "label": "mean y", "type": "decimal", "value": 2.5, "display": "2.5" }
+            ]
+          },
+          "hint": "Average each coordinate over the four points.",
+          "hint2": "The mean is the coordinate-wise average.",
+          "solution": "x-values 1,2,3,4 average to 2.5; y-values 2,1,4,3 average to 2.5. Mean = (2.5, 2.5)."
+        },
+        {
+          "id": "l2",
+          "question": "What is the population variance of the x-coordinate after centering?",
+          "answer": { "type": "decimal", "value": 1.25, "display": "1.25" },
+          "hint": "Use the centered x values.",
+          "hint2": "Population variance averages squared deviations.",
+          "solution": "Centered x: −1.5, −0.5, 0.5, 1.5. Squared: 2.25, 0.25, 0.25, 2.25. Mean $=5/4=1.25$."
+        },
+        {
+          "id": "l3",
+          "question": "What is the population covariance between x and y?",
+          "answer": { "type": "decimal", "value": 0.75, "display": "0.75" },
+          "hint": "Average the product of the centered coordinates.",
+          "hint2": "Covariance is the mean of the cross-products of centered variables.",
+          "solution": "Centered pairs: (−1.5,−0.5),(−0.5,−1.5),(0.5,1.5),(1.5,0.5). Products all 0.75. Mean $=0.75$."
+        },
+        {
+          "id": "l4",
+          "question": "What is the largest eigenvalue of the covariance matrix?",
+          "answer": { "type": "decimal", "value": 2, "display": "2" },
+          "hint": "Use the trace and determinant of the covariance matrix.",
+          "hint2": "For a two-by-two matrix, eigenvalues come from the characteristic equation.",
+          "solution": "Covariance $\\begin{pmatrix}1.25&0.75\\\\0.75&1.25\\end{pmatrix}$. Eigenvalues are $1.25\\pm0.75$, i.e. 2 and 0.5. Largest is 2."
+        },
+        {
+          "id": "l5",
+          "question": "What fraction of the total variance is explained by the first principal component?",
+          "answer": { "type": "decimal", "value": 0.8, "display": "0.8" },
+          "hint": "Compare the top eigenvalue to the total variance.",
+          "hint2": "Explained-variance ratio is the eigenvalue over the sum of eigenvalues.",
+          "solution": "Total variance $=2+0.5=2.5$. Ratio $=2/2.5=0.8$ (80%)."
+        }
+      ]
+    },
+    {
+      "id": "aim-011",
+      "subject": "ai-ml",
+      "section": "aim-backprop",
+      "number": 1,
+      "title": "Two gradient-descent steps on a quadratic",
+      "difficulty": "easy",
+      "statement": "Minimize $f(w)=(w-3)^2$ by gradient descent with learning rate $\\eta=0.25$, starting from $w_0=1$. Compute the gradients and the iterates.",
+      "given": [
+        { "label": "Objective", "value": "f(w)=(w−3)²" },
+        { "label": "Start / rate", "value": "w₀=1, η=0.25" }
+      ],
+      "assumptions": ["Update rule w ← w − η f'(w).", "f'(w)=2(w−3)."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the gradient $f'(w_0)$ at the starting point?",
+          "answer": { "type": "decimal", "value": -4, "display": "−4" },
+          "hint": "Differentiate the quadratic and evaluate at the start.",
+          "hint2": "Apply the power rule and chain rule to the squared term.",
+          "solution": "$f'(1)=2(1-3)=2(-2)=-4$."
+        },
+        {
+          "id": "l2",
+          "question": "What is $w_1$ after one gradient step?",
+          "answer": { "type": "decimal", "value": 2, "display": "2" },
+          "hint": "Take one gradient step.",
+          "hint2": "$w\\leftarrow w-\\eta f'(w)$.",
+          "solution": "$w_1=1-0.25(-4)=1+1=2$."
+        },
+        {
+          "id": "l3",
+          "question": "What is $w_2$ after the second gradient step?",
+          "answer": { "type": "decimal", "value": 2.5, "display": "2.5" },
+          "hint": "Repeat from the new point.",
+          "hint2": "Apply the same update rule again.",
+          "solution": "$f'(2)=2(2-3)=-2$. $w_2=2-0.25(-2)=2+0.5=2.5$."
+        },
+        {
+          "id": "l4",
+          "question": "What is $f(w_2)$?",
+          "answer": { "type": "decimal", "value": 0.25, "display": "0.25" },
+          "hint": "Evaluate the objective at the latest point.",
+          "hint2": "Plug the current weight into f.",
+          "solution": "$f(2.5)=(2.5-3)^2=(-0.5)^2=0.25$."
+        }
+      ]
+    },
+    {
+      "id": "aim-012",
+      "subject": "ai-ml",
+      "section": "aim-backprop",
+      "number": 2,
+      "title": "Backpropagation through a two-weight chain",
+      "difficulty": "medium",
+      "statement": "A scalar network computes $z=w_1 x$, $a=\\sigma(z)$, $y=w_2 a$, with loss $L=\\tfrac12(y-t)^2$. Take $x=2$, $w_1=0$, $w_2=3$, $t=0.5$. Compute the forward pass and the gradients with respect to both weights.",
+      "given": [
+        { "label": "Inputs / weights", "value": "x=2, w₁=0, w₂=3" },
+        { "label": "Target / loss", "value": "t=0.5, L=½(y−t)²" }
+      ],
+      "assumptions": ["σ is the sigmoid; σ'(0)=0.25.", "Gradients requested: ∂L/∂w₂ and ∂L/∂w₁."],
+      "visual": {
+        "type": "ai",
+        "kind": "network",
+        "layers": [1, 1, 1],
+        "weights": [[[0]], [[3]]],
+        "values": [[2], [0.5], [1.5]],
+        "labels": ["input x", "sigmoid a", "output y"],
+        "revealLevel": "l2"
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute the hidden activation $a$.",
+          "answer": { "type": "decimal", "value": 0.5, "display": "0.5" },
+          "hint": "Push the input through the sigmoid.",
+          "hint2": "$a=\\sigma(w_1 x)$.",
+          "solution": "$z=w_1 x=0\\times2=0$, so $a=\\sigma(0)=0.5$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute the loss $L$.",
+          "answer": { "type": "decimal", "value": 0.5, "display": "0.5" },
+          "hint": "Compare the output with the target using squared error.",
+          "hint2": "$L=\\tfrac12(y-t)^2$.",
+          "solution": "$y=w_2 a=3\\times0.5=1.5$. $L=\\tfrac12(1.5-0.5)^2=\\tfrac12(1)^2=0.5$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute $\\partial L/\\partial w_2$.",
+          "answer": { "type": "decimal", "value": 0.5, "display": "0.5" },
+          "hint": "Chain rule through the output weight.",
+          "hint2": "$\\partial L/\\partial w_2=(y-t)\\,a$.",
+          "solution": "$\\partial L/\\partial w_2=(y-t)a=(1.5-0.5)(0.5)=0.5$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute $\\partial L/\\partial w_1$.",
+          "answer": { "type": "decimal", "value": 1.5, "display": "1.5" },
+          "hint": "Keep chaining back through the sigmoid and the input weight.",
+          "hint2": "Multiply the upstream error by the sigmoid slope and the input.",
+          "solution": "$\\partial L/\\partial w_1=(y-t)\\,w_2\\,\\sigma'(z)\\,x=(1)(3)(0.25)(2)=1.5$."
+        }
+      ]
+    },
+    {
+      "id": "aim-013",
+      "subject": "ai-ml",
+      "section": "aim-backprop",
+      "number": 3,
+      "title": "Vanishing gradients through a sigmoid chain",
+      "difficulty": "medium",
+      "statement": "A deep network stacks sigmoid layers, each operating near $z=0$ where the local slope is $\\sigma'(0)=0.25$, with unit weights. The gradient reaching an early layer is the product of the local slopes along the chain. Quantify how quickly the signal shrinks.",
+      "given": [
+        { "label": "Local slope", "value": "σ'(0)=0.25 per layer" },
+        { "label": "Weights", "value": "unit (×1) between layers" }
+      ],
+      "assumptions": ["Each layer multiplies the gradient by σ'(0)=0.25.", "Upstream gradient magnitude starts at 1."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the maximum value of the sigmoid derivative $\\sigma'(z)$?",
+          "answer": { "type": "decimal", "value": 0.25, "display": "0.25" },
+          "hint": "Where is the sigmoid steepest?",
+          "hint2": "The sigmoid slope peaks at the origin.",
+          "solution": "$\\sigma'(z)=\\sigma(z)(1-\\sigma(z))$ is maximized at $\\sigma=0.5$, giving $0.25$."
+        },
+        {
+          "id": "l2",
+          "question": "What gradient magnitude reaches the input through 3 such layers (upstream gradient 1)?",
+          "answer": { "type": "decimal", "value": 0.015625, "display": "0.015625" },
+          "hint": "Multiply the local slopes along the chain.",
+          "hint2": "Gradients multiply through layers.",
+          "solution": "$0.25^3=0.015625$."
+        },
+        {
+          "id": "l3",
+          "question": "What gradient magnitude reaches the input through 6 such layers?",
+          "answer": { "type": "decimal", "value": 0.000244140625, "display": "≈ 0.000244" },
+          "hint": "Extend the product to more layers.",
+          "hint2": "Each extra layer multiplies by the same factor.",
+          "solution": "$0.25^6=0.000244140625$."
+        },
+        {
+          "id": "l4",
+          "question": "What is the smallest number of layers after which the gradient drops below 1% of the upstream gradient?",
+          "answer": { "type": "integer", "value": 4, "display": "4" },
+          "hint": "Find when the product first drops below one percent.",
+          "hint2": "Solve the inequality for the number of layers.",
+          "solution": "$0.25^3=0.015625>0.01$ but $0.25^4=0.00390625<0.01$. So 4 layers are needed."
+        }
+      ]
+    },
+    {
+      "id": "aim-014",
+      "subject": "ai-ml",
+      "section": "aim-backprop",
+      "number": 4,
+      "title": "Checking a gradient by finite differences",
+      "difficulty": "medium",
+      "statement": "Gradient checking compares an analytic gradient with a numerical approximation. For $f(w)=w^3$ at $w=2$ with step $h=0.01$, compute the two function evaluations, the central-difference estimate, and the exact derivative.",
+      "given": [
+        { "label": "Function / point", "value": "f(w)=w³, w=2" },
+        { "label": "Step", "value": "h=0.01" }
+      ],
+      "assumptions": ["Central difference: (f(w+h)−f(w−h))/(2h).", "Exact derivative by the power rule."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute $f(w+h)$.",
+          "answer": { "type": "decimal", "value": 8.120601, "display": "8.120601" },
+          "hint": "Evaluate the cubic slightly above the point.",
+          "hint2": "Add the step to the input, then cube.",
+          "solution": "$f(2.01)=2.01^3=8.120601$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute $f(w-h)$.",
+          "answer": { "type": "decimal", "value": 7.880599, "display": "7.880599" },
+          "hint": "Evaluate slightly below.",
+          "hint2": "Subtract the step, then cube.",
+          "solution": "$f(1.99)=1.99^3=7.880599$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute the central-difference estimate of the gradient.",
+          "answer": { "type": "decimal", "value": 12.0001, "display": "12.0001" },
+          "hint": "Combine the two evaluations.",
+          "hint2": "Central difference divides the difference by twice the step.",
+          "solution": "$(8.120601-7.880599)/(2\\times0.01)=0.240002/0.02=12.0001$."
+        },
+        {
+          "id": "l4",
+          "question": "Give the exact derivative $f'(w)$ as an expression in $w$.",
+          "answer": { "type": "expression", "expr": "3*w^2", "variables": ["w"], "display": "3w²" },
+          "hint": "Differentiate the cubic exactly.",
+          "hint2": "Power rule for differentiation.",
+          "solution": "$f'(w)=3w^2$. At $w=2$ this is $3(4)=12$, matching the finite-difference estimate 12.0001 (small truncation error)."
+        }
+      ]
+    },
+    {
+      "id": "aim-015",
+      "subject": "ai-ml",
+      "section": "aim-backprop",
+      "number": 5,
+      "title": "Two steps of gradient descent with momentum",
+      "difficulty": "hard",
+      "statement": "Minimize $f(w)=\\tfrac12(w-2)^2$ using classical momentum: $v\\leftarrow\\beta v+g$ and $w\\leftarrow w-\\eta v$, where $g=f'(w)$. Start at $w_0=0$, $v_0=0$ with $\\eta=0.1$, $\\beta=0.9$. Track the velocity and the weight for two steps.",
+      "given": [
+        { "label": "Objective", "value": "f(w)=½(w−2)², f'(w)=w−2" },
+        { "label": "Hyperparameters", "value": "w₀=0, v₀=0, η=0.1, β=0.9" }
+      ],
+      "assumptions": ["Classical momentum: v ← βv + g, then w ← w − ηv.", "Gradient evaluated at the current w before each update."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the velocity $v$ after the first update?",
+          "answer": { "type": "decimal", "value": -2, "display": "−2" },
+          "hint": "Start the velocity from rest and add the first gradient.",
+          "hint2": "$v\\leftarrow\\beta v+g$.",
+          "solution": "$g_0=f'(0)=0-2=-2$. $v_1=0.9(0)+(-2)=-2$."
+        },
+        {
+          "id": "l2",
+          "question": "What is $w_1$ after the first weight update?",
+          "answer": { "type": "decimal", "value": 0.2, "display": "0.2" },
+          "hint": "Move the weight using the velocity.",
+          "hint2": "$w\\leftarrow w-\\eta v$.",
+          "solution": "$w_1=0-0.1(-2)=0.2$."
+        },
+        {
+          "id": "l3",
+          "question": "What is the velocity after the second update?",
+          "answer": { "type": "decimal", "value": -3.6, "display": "−3.6" },
+          "hint": "Accumulate momentum with the new gradient.",
+          "hint2": "Blend the old velocity with the fresh gradient.",
+          "solution": "$g_1=f'(0.2)=0.2-2=-1.8$. $v_2=0.9(-2)+(-1.8)=-1.8-1.8=-3.6$."
+        },
+        {
+          "id": "l4",
+          "question": "What is $w_2$ after the second weight update?",
+          "answer": { "type": "decimal", "value": 0.56, "display": "0.56" },
+          "hint": "Take the second weight step.",
+          "hint2": "Apply the weight update with the new velocity.",
+          "solution": "$w_2=0.2-0.1(-3.6)=0.2+0.36=0.56$."
+        }
+      ]
+    },
+    {
+      "id": "aim-016",
+      "subject": "ai-ml",
+      "section": "aim-deep-genai",
+      "number": 1,
+      "title": "CNN feature-map sizes and parameter count",
+      "difficulty": "easy",
+      "statement": "An 8×8 grayscale image (1 channel) passes through a convolution with 4 filters of size 3×3, stride 1, no padding, then a 2×2 max-pool with stride 2. Compute the feature-map sizes, the flattened length, and the number of trainable parameters in the convolution.",
+      "given": [
+        { "label": "Input", "value": "8×8×1" },
+        { "label": "Conv", "value": "4 filters, 3×3, stride 1, no padding" },
+        { "label": "Pool", "value": "2×2 max-pool, stride 2" }
+      ],
+      "assumptions": ["Conv output size = floor((n−k)/s)+1.", "Each filter has a bias.", "Pooling halves the spatial size here."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the spatial size (height/width) of the convolution output?",
+          "answer": { "type": "integer", "value": 6, "display": "6" },
+          "hint": "Apply the kernel across the input without padding.",
+          "hint2": "Output size depends on kernel, stride and padding.",
+          "solution": "$(8-3)/1+1=6$. The conv output is 6×6."
+        },
+        {
+          "id": "l2",
+          "question": "What is the depth (number of channels) of the convolution output?",
+          "answer": { "type": "integer", "value": 4, "display": "4" },
+          "hint": "Each filter produces one feature map.",
+          "hint2": "Depth equals the number of filters.",
+          "solution": "There are 4 filters, so the output depth is 4 (6×6×4)."
+        },
+        {
+          "id": "l3",
+          "question": "What is the spatial size after the max-pool?",
+          "answer": { "type": "integer", "value": 3, "display": "3" },
+          "hint": "Pooling downsamples the spatial dimensions.",
+          "hint2": "Divide the spatial size by the pool stride.",
+          "solution": "$6/2=3$. The pooled output is 3×3×4."
+        },
+        {
+          "id": "l4",
+          "question": "What is the length of the flattened vector fed to the next layer?",
+          "answer": { "type": "integer", "value": 36, "display": "36" },
+          "hint": "Flatten concatenates all feature maps.",
+          "hint2": "Multiply spatial size by depth.",
+          "solution": "$3\\times3\\times4=36$."
+        },
+        {
+          "id": "l5",
+          "question": "How many trainable parameters (weights + biases) does the convolution have?",
+          "answer": { "type": "integer", "value": 40, "display": "40" },
+          "hint": "Count weights and biases per filter, then total.",
+          "hint2": "Each filter has kernel weights plus one bias.",
+          "solution": "Each filter: $3\\times3\\times1+1=10$ parameters. With 4 filters: $4\\times10=40$."
+        }
+      ]
+    },
+    {
+      "id": "aim-017",
+      "subject": "ai-ml",
+      "section": "aim-deep-genai",
+      "number": 2,
+      "title": "Temperature scaling in LLM sampling",
+      "difficulty": "medium",
+      "statement": "An LLM produces logits $z=(2,1,0)$ over three tokens. Before sampling, logits are divided by a temperature $T$ and passed through softmax. With $T=2$, compute the scaled logits, the normalizer, the top-token probability, and the low-temperature limit.",
+      "given": [
+        { "label": "Logits", "value": "z=(2,1,0)" },
+        { "label": "Temperature", "value": "T=2" }
+      ],
+      "assumptions": ["Scaled logits = z/T.", "Softmax over the scaled logits.", "Top token = the one with the largest logit."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the scaled value of the largest logit?",
+          "answer": { "type": "decimal", "value": 1, "display": "1" },
+          "hint": "Scale the largest logit by the temperature.",
+          "hint2": "Divide each logit by the temperature.",
+          "solution": "Largest logit is 2; scaled value $=2/2=1$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute $\\sum_j e^{z_j/T}$ (the softmax normalizer at T=2).",
+          "answer": { "type": "decimal", "value": 5.3670026884, "display": "≈ 5.367" },
+          "hint": "Exponentiate the scaled logits.",
+          "hint2": "Sum the exponentials of the scaled logits.",
+          "solution": "Scaled logits are (1, 0.5, 0). $e^1+e^{0.5}+e^0\\approx2.7183+1.6487+1=5.3670$."
+        },
+        {
+          "id": "l3",
+          "question": "What is the probability of the top token at T=2?",
+          "answer": { "type": "decimal", "value": 0.5064803904, "display": "≈ 0.506" },
+          "hint": "Normalize the top exponential.",
+          "hint2": "Softmax over the scaled logits.",
+          "solution": "$p_{\\text{top}}=e^1/(e^1+e^{0.5}+1)\\approx2.7183/5.3670=0.5065$."
+        },
+        {
+          "id": "l4",
+          "question": "As $T\\to0$, what does the top-token probability approach?",
+          "answer": { "type": "decimal", "value": 1, "display": "1" },
+          "hint": "Think about very small temperature.",
+          "hint2": "As temperature shrinks, mass concentrates on the largest logit.",
+          "solution": "As $T\\to0$ the softmax becomes argmax: all probability mass goes to the largest logit, so the top-token probability approaches 1 (greedy decoding)."
+        }
+      ]
+    },
+    {
+      "id": "aim-018",
+      "subject": "ai-ml",
+      "section": "aim-deep-genai",
+      "number": 3,
+      "title": "A single-query attention computation",
+      "difficulty": "hard",
+      "statement": "Compute one step of scaled-dot-product attention WITHOUT the $\\sqrt{d}$ scaling. Query $q=(1,0)$, keys $k_1=(1,1)$, $k_2=(0,2)$, values $v_1=(2,0)$, $v_2=(0,4)$. Scores are $q\\cdot k_i$, weights are softmax of the scores, and the context is the weighted sum of the values.",
+      "given": [
+        { "label": "Query", "value": "q=(1,0)" },
+        { "label": "Keys", "value": "k₁=(1,1), k₂=(0,2)" },
+        { "label": "Values", "value": "v₁=(2,0), v₂=(0,4)" }
+      ],
+      "assumptions": ["Score = q·k (no √d scaling).", "Attention weights = softmax(scores).", "Context = Σ weight_i · v_i."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute the attention score $q\\cdot k_1$.",
+          "answer": { "type": "decimal", "value": 1, "display": "1" },
+          "hint": "Dot the query with the first key.",
+          "hint2": "Score is the query-key dot product.",
+          "solution": "$q\\cdot k_1=1(1)+0(1)=1$."
+        },
+        {
+          "id": "l2",
+          "question": "What attention weight is assigned to key 1?",
+          "answer": { "type": "decimal", "value": 0.7310585786, "display": "≈ 0.731" },
+          "hint": "Turn the scores into weights.",
+          "hint2": "Softmax over the scores.",
+          "solution": "Scores are (1,0). Weight on key 1 $=e^1/(e^1+e^0)=e/(e+1)\\approx0.7311$."
+        },
+        {
+          "id": "l3",
+          "question": "What is the x-coordinate of the context vector?",
+          "answer": { "type": "decimal", "value": 1.4621171573, "display": "≈ 1.462" },
+          "hint": "Weight the value vectors by the attention weights.",
+          "hint2": "Context is the weighted sum of values.",
+          "solution": "Only $v_1$ has an x-component: $0.7311\\times2+0.2689\\times0=1.4621$."
+        },
+        {
+          "id": "l4",
+          "question": "What is the y-coordinate of the context vector?",
+          "answer": { "type": "decimal", "value": 1.0757656854, "display": "≈ 1.076" },
+          "hint": "Read off the other coordinate of the context.",
+          "hint2": "Use the same weighted sum for the second coordinate.",
+          "solution": "Only $v_2$ has a y-component: $0.7311\\times0+0.2689\\times4=1.0758$."
+        }
+      ]
+    },
+    {
+      "id": "aim-019",
+      "subject": "ai-ml",
+      "section": "aim-responsible",
+      "number": 1,
+      "title": "Fairness metrics from confusion matrices",
+      "difficulty": "easy",
+      "statement": "A classifier is evaluated on two groups of 100 applicants each. Group A: TP=30, FP=10, FN=10, TN=50. Group B: TP=20, FP=5, FN=20, TN=55. Compute selection rates, the disparate-impact ratio, true-positive rates, and the equal-opportunity difference.",
+      "given": [
+        { "label": "Group A", "value": "TP=30, FP=10, FN=10, TN=50" },
+        { "label": "Group B", "value": "TP=20, FP=5, FN=20, TN=55" }
+      ],
+      "assumptions": ["Selection rate = (TP+FP)/total.", "Disparate impact = lower selection rate / higher selection rate.", "TPR = TP/(TP+FN); equal-opportunity difference = TPR_A − TPR_B."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the selection rate for group A?",
+          "answer": { "type": "decimal", "value": 0.4, "display": "0.4" },
+          "hint": "Selection rate is the fraction approved.",
+          "hint2": "Add true and false positives, divide by the group total.",
+          "solution": "$(TP+FP)/100=(30+10)/100=0.4$."
+        },
+        {
+          "id": "l2",
+          "question": "What is the selection rate for group B?",
+          "answer": { "type": "decimal", "value": 0.25, "display": "0.25" },
+          "hint": "Same for the other group.",
+          "hint2": "Approved divided by total.",
+          "solution": "$(20+5)/100=0.25$."
+        },
+        {
+          "id": "l3",
+          "question": "What is the disparate-impact ratio (group B relative to group A)?",
+          "answer": { "type": "decimal", "value": 0.625, "display": "0.625" },
+          "hint": "Compare the two selection rates.",
+          "hint2": "Disparate impact is the lower rate over the higher rate.",
+          "solution": "$0.25/0.4=0.625$. (Below the common 0.8 threshold, indicating adverse impact.)"
+        },
+        {
+          "id": "l4",
+          "question": "What is the true-positive rate for group A?",
+          "answer": { "type": "decimal", "value": 0.75, "display": "0.75" },
+          "hint": "True positive rate among actual positives.",
+          "hint2": "TPR is true positives over all actual positives.",
+          "solution": "$TP/(TP+FN)=30/(30+10)=0.75$."
+        },
+        {
+          "id": "l5",
+          "question": "What is the true-positive rate for group B?",
+          "answer": { "type": "decimal", "value": 0.5, "display": "0.5" },
+          "hint": "Same for group B.",
+          "hint2": "Use the same TPR definition.",
+          "solution": "$20/(20+20)=0.5$."
+        },
+        {
+          "id": "l6",
+          "question": "What is the equal-opportunity difference (TPR_A − TPR_B)?",
+          "answer": { "type": "decimal", "value": 0.25, "display": "0.25" },
+          "hint": "Compare the two true positive rates.",
+          "hint2": "Equal-opportunity difference is the gap between group TPRs.",
+          "solution": "$0.75-0.5=0.25$. A nonzero gap means unequal true-positive rates across groups."
+        }
+      ]
+    },
+    {
+      "id": "aim-020",
+      "subject": "ai-ml",
+      "section": "aim-responsible",
+      "number": 2,
+      "title": "Bias, documentation and proxy variables",
+      "difficulty": "easy",
+      "statement": "Conceptual questions about responsible AI: sources of bias, model documentation, and proxy variables. Choose the best answer for each.",
+      "assumptions": ["Pick the single best option."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "A hiring model is trained mostly on résumés from one demographic and performs poorly on others. What is the primary issue?",
+          "answer": {
+            "type": "choice",
+            "value": "Sampling bias in the training data",
+            "options": ["Sampling bias in the training data", "Vanishing gradients", "A learning rate that is too high", "Too many hidden layers"],
+            "display": "Sampling bias in the training data"
+          },
+          "hint": "Think about who is represented in the training set.",
+          "hint2": "Consider whether the data reflects the population the model will serve.",
+          "solution": "The training data under-represents some groups, so the model learns a skewed picture — this is sampling (representation) bias, not an optimisation issue."
+        },
+        {
+          "id": "l2",
+          "question": "Which document records a model's intended use, training data, and known limitations?",
+          "answer": {
+            "type": "choice",
+            "value": "Model card",
+            "options": ["Model card", "Confusion matrix", "Learning curve", "Gradient histogram"],
+            "display": "Model card"
+          },
+          "hint": "It is a short standardized disclosure about the model.",
+          "hint2": "Think of a nutrition-label-style summary for a model.",
+          "solution": "A model card is a short document describing intended use, training data, evaluation and limitations. The other options are evaluation/training artefacts, not documentation."
+        },
+        {
+          "id": "l3",
+          "question": "A model uses zip code as a feature, which strongly correlates with a protected attribute. What is this an example of?",
+          "answer": {
+            "type": "choice",
+            "value": "A proxy variable",
+            "options": ["A proxy variable", "Dropout", "Batch normalization", "Data augmentation"],
+            "display": "A proxy variable"
+          },
+          "hint": "The feature stands in for something it should not.",
+          "hint2": "Consider indirect encoding of a protected attribute.",
+          "solution": "Zip code acts as a proxy for the protected attribute, so removing the attribute alone does not remove its influence. Dropout, batch norm and augmentation are unrelated training techniques."
+        }
+      ]
+    },
+    {
+      "id": "aim-021",
+      "subject": "ai-ml",
+      "section": "aim-responsible",
+      "number": 3,
+      "title": "Explainability: counterfactuals, permutation importance, LIME",
+      "difficulty": "medium",
+      "statement": "Conceptual questions about explainable AI. Choose the best answer for each.",
+      "assumptions": ["Pick the single best option."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "A loan is denied. You want the smallest change to the applicant's features that would flip the decision. Which technique provides this?",
+          "answer": {
+            "type": "choice",
+            "value": "Counterfactual explanation",
+            "options": ["Counterfactual explanation", "Global feature importance", "Principal component analysis", "K-means clustering"],
+            "display": "Counterfactual explanation"
+          },
+          "hint": "Think 'what would need to be different for a different outcome?'",
+          "hint2": "Focus on the minimal change that reverses the prediction.",
+          "solution": "A counterfactual explanation gives the smallest feature change that flips the model's decision. PCA and k-means are unsupervised; global importance is not instance-specific."
+        },
+        {
+          "id": "l2",
+          "question": "Which method gives a single global ranking of features by measuring prediction degradation when each feature is randomly shuffled?",
+          "answer": {
+            "type": "choice",
+            "value": "Permutation importance",
+            "options": ["Permutation importance", "LIME", "A single counterfactual", "Weight initialization"],
+            "display": "Permutation importance"
+          },
+          "hint": "It scrambles one feature at a time and watches performance drop.",
+          "hint2": "A model-agnostic global importance measure based on shuffling.",
+          "solution": "Permutation importance shuffles a feature and measures the drop in performance, giving a global ranking. LIME and counterfactuals are local, instance-level explanations."
+        },
+        {
+          "id": "l3",
+          "question": "LIME explains one prediction by fitting a simple surrogate model around that instance. Is LIME a local or global explanation method?",
+          "answer": {
+            "type": "choice",
+            "value": "Local",
+            "options": ["Local", "Global", "Neither", "Both equally"],
+            "display": "Local"
+          },
+          "hint": "It focuses on the neighborhood of a single instance.",
+          "hint2": "Consider the scope of the surrogate model.",
+          "solution": "LIME fits a surrogate in the neighborhood of one instance, so it is a local explanation method, not a global one."
+        }
+      ]
+    },
+    {
+      "id": "aim-022",
+      "subject": "ai-ml",
+      "section": "aim-responsible",
+      "number": 4,
+      "title": "Precision, recall, F1 and accuracy",
+      "difficulty": "medium",
+      "statement": "A classifier's confusion matrix on 20 examples is TP=6, FP=3, FN=1, TN=10. Compute precision, recall, F1 and accuracy — the basic metrics used when auditing model performance.",
+      "given": [
+        { "label": "Confusion matrix", "value": "TP=6, FP=3, FN=1, TN=10" }
+      ],
+      "assumptions": ["Precision=TP/(TP+FP); recall=TP/(TP+FN).", "F1 is the harmonic mean of precision and recall.", "Accuracy=(TP+TN)/total."],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute the precision.",
+          "answer": { "type": "decimal", "value": 0.6666666667, "display": "2/3 ≈ 0.667" },
+          "hint": "Of the predicted positives, how many are correct?",
+          "hint2": "Precision is true positives over all predicted positives.",
+          "solution": "$TP/(TP+FP)=6/(6+3)=6/9=2/3\\approx0.667$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute the recall.",
+          "answer": { "type": "decimal", "value": 0.8571428571, "display": "6/7 ≈ 0.857" },
+          "hint": "Of the actual positives, how many were found?",
+          "hint2": "Recall is true positives over all actual positives.",
+          "solution": "$TP/(TP+FN)=6/(6+1)=6/7\\approx0.857$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute the F1 score.",
+          "answer": { "type": "decimal", "value": 0.75, "display": "0.75" },
+          "hint": "Combine precision and recall harmonically.",
+          "hint2": "F1 is the harmonic mean of precision and recall.",
+          "solution": "$F1=2\\cdot\\frac{(2/3)(6/7)}{(2/3)+(6/7)}=2\\cdot\\frac{12/21}{32/21}=2\\cdot\\frac{12}{32}=0.75$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute the accuracy.",
+          "answer": { "type": "decimal", "value": 0.8, "display": "0.8" },
+          "hint": "Count all correct predictions over the total.",
+          "hint2": "Accuracy is (TP+TN) over the total.",
+          "solution": "$(TP+TN)/20=(6+10)/20=16/20=0.8$."
+        }
+      ]
     }
   ]
 }

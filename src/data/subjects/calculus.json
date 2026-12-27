@@ -67,6 +67,1468 @@
           "solution": "$S_2(x)=b_1\\sin x+b_2\\sin 2x=2\\sin x-\\sin 2x$. Adding more terms makes the solid curve hug the dashed line $f(x)=x$ (try the slider)."
         }
       ]
+    },
+    {
+      "id": "calc-002",
+      "subject": "calculus",
+      "section": "calc-gradient-curves",
+      "number": 1,
+      "title": "Gradient, directional derivative and steepest ascent",
+      "difficulty": "easy",
+      "statement": "Let $f(x,y,z)=x^2y+yz^2$. At the point $P=(1,2,1)$, find the gradient, the rate of change in the direction $\\mathbf u=\\frac13(2,-1,2)$, and the direction and rate of fastest increase.",
+      "given": [
+        { "label": "$f$", "value": "x²y + yz²" },
+        { "label": "$P$", "value": "(1, 2, 1)" },
+        { "label": "$\\mathbf u$", "value": "(2, −1, 2)/3" }
+      ],
+      "assumptions": [
+        "$\\mathbf u$ is a unit vector: $\\|(2,-1,2)\\|=3$, so dividing by $3$ normalises it.",
+        "Directional derivative convention: $D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute $\\nabla f$ at $P$.",
+          "answer": {
+            "type": "vector",
+            "components": [
+              { "key": "x", "label": "$x$-component", "type": "decimal", "value": 4, "display": "4" },
+              { "key": "y", "label": "$y$-component", "type": "decimal", "value": 2, "display": "2" },
+              { "key": "z", "label": "$z$-component", "type": "decimal", "value": 4, "display": "4" }
+            ],
+            "display": "(4, 2, 4)"
+          },
+          "hint": "Differentiate with respect to each variable in turn, treating the others as constants, then evaluate at the point.",
+          "hint2": "$\\nabla f=(f_x,f_y,f_z)$.",
+          "solution": "$f_x=2xy$, $f_y=x^2+z^2$, $f_z=2yz$. At $(1,2,1)$: $f_x=2(1)(2)=4$, $f_y=1+1=2$, $f_z=2(2)(1)=4$. So $\\nabla f(P)=(4,2,4)$."
+        },
+        {
+          "id": "l2",
+          "question": "Find the directional derivative $D_{\\mathbf u}f(P)$.",
+          "answer": { "type": "decimal", "value": 4.666666666666667, "display": "14/3 ≈ 4.66667" },
+          "hint": "Dot the gradient you found with the given unit direction.",
+          "hint2": "$D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u$.",
+          "solution": "$D_{\\mathbf u}f=(4,2,4)\\cdot\\frac13(2,-1,2)=\\frac{8-2+8}{3}=\\frac{14}{3}\\approx4.66667$."
+        },
+        {
+          "id": "l3",
+          "question": "What is the maximum rate of increase of $f$ at $P$?",
+          "answer": { "type": "decimal", "value": 6, "display": "6" },
+          "hint": "The fastest increase happens along the gradient; its size gives the rate.",
+          "hint2": "Maximum rate $=\\|\\nabla f(P)\\|$.",
+          "solution": "The maximum of $\\nabla f\\cdot\\mathbf u$ over unit $\\mathbf u$ is $\\|\\nabla f\\|=\\sqrt{4^2+2^2+4^2}=\\sqrt{36}=6$."
+        },
+        {
+          "id": "l4",
+          "question": "Give the unit vector pointing in the direction of steepest ascent at $P$.",
+          "answer": {
+            "type": "vector",
+            "components": [
+              { "key": "x", "label": "$x$-component", "type": "decimal", "value": 0.6666666666666666, "display": "2/3" },
+              { "key": "y", "label": "$y$-component", "type": "decimal", "value": 0.3333333333333333, "display": "1/3" },
+              { "key": "z", "label": "$z$-component", "type": "decimal", "value": 0.6666666666666666, "display": "2/3" }
+            ],
+            "display": "(2/3, 1/3, 2/3)"
+          },
+          "hint": "Normalise the gradient.",
+          "hint2": "Steepest direction $=\\nabla f/\\|\\nabla f\\|$.",
+          "solution": "$\\frac{(4,2,4)}{6}=(2/3,1/3,2/3)$."
+        }
+      ]
+    },
+    {
+      "id": "calc-003",
+      "subject": "calculus",
+      "section": "calc-gradient-curves",
+      "number": 2,
+      "title": "Arc length, tangent and curvature of a helix",
+      "difficulty": "easy",
+      "statement": "The helix $\\mathbf r(t)=(3\\cos t,\\,3\\sin t,\\,4t)$, $0\\le t\\le2\\pi$, winds around a cylinder. Find its speed, total arc length, the unit tangent at $t=0$, and its curvature.",
+      "given": [
+        { "label": "$\\mathbf r(t)$", "value": "(3cos t, 3sin t, 4t)" },
+        { "label": "Interval", "value": "0 ≤ t ≤ 2π" }
+      ],
+      "assumptions": [
+        "Arc length $L=\\int_a^b\\|\\mathbf r'(t)\\|\\,dt$.",
+        "Curvature $\\kappa=\\|\\mathbf r'\\times\\mathbf r''\\|/\\|\\mathbf r'\\|^3$."
+      ],
+      "visual": {
+        "type": "calculus",
+        "kind": "curve3d",
+        "rx": "3*cos(t)",
+        "ry": "3*sin(t)",
+        "rz": "4*t",
+        "tRange": [0, 6.283185307]
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Show the speed $\\|\\mathbf r'(t)\\|$ is constant, and give its value.",
+          "answer": { "type": "decimal", "value": 5, "display": "5" },
+          "hint": "Differentiate each component and add the squares; a trig identity collapses the sum.",
+          "hint2": "$\\|\\mathbf r'(t)\\|=\\sqrt{x'(t)^2+y'(t)^2+z'(t)^2}$.",
+          "solution": "$\\mathbf r'(t)=(-3\\sin t,3\\cos t,4)$, so $\\|\\mathbf r'\\|=\\sqrt{9\\sin^2t+9\\cos^2t+16}=\\sqrt{25}=5$, constant."
+        },
+        {
+          "id": "l2",
+          "question": "Compute the total arc length.",
+          "answer": { "type": "decimal", "value": 31.41592653589793, "display": "10π ≈ 31.41593" },
+          "hint": "Integrate the constant speed over the given parameter interval.",
+          "hint2": "$L=\\int_a^b\\|\\mathbf r'(t)\\|\\,dt$.",
+          "solution": "$L=\\int_0^{2\\pi}5\\,dt=10\\pi\\approx31.41593$."
+        },
+        {
+          "id": "l3",
+          "question": "Find the unit tangent vector $\\mathbf T(0)$.",
+          "answer": {
+            "type": "vector",
+            "components": [
+              { "key": "x", "label": "$x$-component", "type": "decimal", "value": 0, "abs": 1e-9, "display": "0" },
+              { "key": "y", "label": "$y$-component", "type": "decimal", "value": 0.6, "display": "3/5" },
+              { "key": "z", "label": "$z$-component", "type": "decimal", "value": 0.8, "display": "4/5" }
+            ],
+            "display": "(0, 3/5, 4/5)"
+          },
+          "hint": "Evaluate the velocity at the start of the interval and divide by the speed.",
+          "hint2": "$\\mathbf T(t)=\\mathbf r'(t)/\\|\\mathbf r'(t)\\|$.",
+          "solution": "$\\mathbf r'(0)=(0,3,4)$; dividing by the speed $5$ gives $\\mathbf T(0)=(0,3/5,4/5)=(0,0.6,0.8)$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute the curvature $\\kappa$ (it is constant along the helix).",
+          "answer": { "type": "decimal", "value": 0.12, "display": "3/25 = 0.12" },
+          "hint": "Use the cross-product formula; the second derivative is easy for a helix.",
+          "hint2": "Curvature = magnitude of (velocity $\\times$ acceleration) divided by speed cubed.",
+          "solution": "$\\mathbf r''(t)=(-3\\cos t,-3\\sin t,0)$. $\\mathbf r'\\times\\mathbf r''=(12\\sin t,-12\\cos t,9)$, with norm $\\sqrt{144+81}=15$. Hence $\\kappa=15/5^3=15/125=3/25=0.12$."
+        }
+      ]
+    },
+    {
+      "id": "calc-004",
+      "subject": "calculus",
+      "section": "calc-gradient-curves",
+      "number": 3,
+      "title": "Curvature of the plane curve y = x³",
+      "difficulty": "medium",
+      "statement": "For the curve $y=x^3$, compute the curvature and the radius of the osculating circle at the point where $x=1$.",
+      "given": [
+        { "label": "Curve", "value": "y = x³" },
+        { "label": "Point", "value": "x = 1" }
+      ],
+      "assumptions": [
+        "Curvature of a graph: $\\kappa=\\dfrac{|y''|}{(1+(y')^2)^{3/2}}$.",
+        "Radius of curvature $R=1/\\kappa$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find $y'$ at $x=1$.",
+          "answer": { "type": "decimal", "value": 3, "display": "3" },
+          "hint": "Power rule, then evaluate.",
+          "hint2": "$\\frac{d}{dx}x^n=nx^{n-1}$.",
+          "solution": "$y'=3x^2$, so $y'(1)=3$."
+        },
+        {
+          "id": "l2",
+          "question": "Find $y''$ at $x=1$.",
+          "answer": { "type": "decimal", "value": 6, "display": "6" },
+          "hint": "Differentiate the slope function once more.",
+          "hint2": "$y''=\\frac{d}{dx}y'$.",
+          "solution": "$y''=6x$, so $y''(1)=6$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute the curvature $\\kappa$ at $x=1$.",
+          "answer": { "type": "decimal", "value": 0.18973665961010275, "display": "6/(10√10) ≈ 0.18974" },
+          "hint": "Substitute the slope and second derivative into the graph-curvature formula.",
+          "hint2": "$\\kappa=\\dfrac{|y''|}{(1+(y')^2)^{3/2}}$.",
+          "solution": "$\\kappa=\\frac{6}{(1+9)^{3/2}}=\\frac{6}{10\\sqrt{10}}\\approx0.18974$."
+        },
+        {
+          "id": "l4",
+          "question": "Find the radius of the osculating circle there.",
+          "answer": { "type": "decimal", "value": 5.270462766947299, "display": "10√10/6 ≈ 5.27046" },
+          "hint": "The osculating circle matches the curve's bending; its radius is the reciprocal of curvature.",
+          "hint2": "$R=1/\\kappa$.",
+          "solution": "$R=\\frac{10\\sqrt{10}}{6}\\approx5.27046$."
+        }
+      ]
+    },
+    {
+      "id": "calc-005",
+      "subject": "calculus",
+      "section": "calc-gradient-curves",
+      "number": 4,
+      "title": "The Frenet frame of a twisted cubic",
+      "difficulty": "hard",
+      "statement": "For $\\mathbf r(t)=(t,\\,t^2,\\,\\tfrac23t^3)$ at $t=1$, compute the unit tangent $\\mathbf T$, principal normal $\\mathbf N$, binormal $\\mathbf B$, curvature $\\kappa$ and torsion $\\tau$.",
+      "given": [
+        { "label": "$\\mathbf r(t)$", "value": "(t, t², (2/3)t³)" },
+        { "label": "Point", "value": "t = 1" }
+      ],
+      "assumptions": [
+        "$\\mathbf T=\\mathbf r'/\\|\\mathbf r'\\|$, $\\mathbf B=(\\mathbf r'\\times\\mathbf r'')/\\|\\mathbf r'\\times\\mathbf r''\\|$, $\\mathbf N=\\mathbf B\\times\\mathbf T$.",
+        "$\\kappa=\\|\\mathbf r'\\times\\mathbf r''\\|/\\|\\mathbf r'\\|^3$, $\\tau=(\\mathbf r'\\times\\mathbf r'')\\cdot\\mathbf r'''/\\|\\mathbf r'\\times\\mathbf r''\\|^2$."
+      ],
+      "visual": {
+        "type": "calculus",
+        "kind": "curve3d",
+        "rx": "t",
+        "ry": "t^2",
+        "rz": "(2/3)*t^3",
+        "tRange": [-0.5, 1.5]
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute the unit tangent $\\mathbf T(1)$.",
+          "answer": {
+            "type": "vector",
+            "components": [
+              { "key": "x", "label": "$x$-component", "type": "decimal", "value": 0.3333333333333333, "display": "1/3" },
+              { "key": "y", "label": "$y$-component", "type": "decimal", "value": 0.6666666666666666, "display": "2/3" },
+              { "key": "z", "label": "$z$-component", "type": "decimal", "value": 0.6666666666666666, "display": "2/3" }
+            ],
+            "display": "(1/3, 2/3, 2/3)"
+          },
+          "hint": "Differentiate once, evaluate at the given parameter, and normalise.",
+          "hint2": "$\\mathbf T=\\mathbf r'/\\|\\mathbf r'\\|$.",
+          "solution": "$\\mathbf r'(t)=(1,2t,2t^2)$; at $t=1$, $(1,2,2)$ with norm $3$. $\\mathbf T=(1/3,2/3,2/3)$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute the binormal $\\mathbf B(1)$.",
+          "answer": {
+            "type": "vector",
+            "components": [
+              { "key": "x", "label": "$x$-component", "type": "decimal", "value": 0.6666666666666666, "display": "2/3" },
+              { "key": "y", "label": "$y$-component", "type": "decimal", "value": -0.6666666666666666, "display": "−2/3" },
+              { "key": "z", "label": "$z$-component", "type": "decimal", "value": 0.3333333333333333, "display": "1/3" }
+            ],
+            "display": "(2/3, −2/3, 1/3)"
+          },
+          "hint": "The binormal is perpendicular to both velocity and acceleration.",
+          "hint2": "$\\mathbf B=\\dfrac{\\mathbf r'\\times\\mathbf r''}{\\|\\mathbf r'\\times\\mathbf r''\\|}$.",
+          "solution": "$\\mathbf r''(1)=(0,2,4)$; $\\mathbf r'\\times\\mathbf r''=(4,-4,2)$, norm $6$. $\\mathbf B=(2/3,-2/3,1/3)$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute the principal normal $\\mathbf N(1)$.",
+          "answer": {
+            "type": "vector",
+            "components": [
+              { "key": "x", "label": "$x$-component", "type": "decimal", "value": -0.6666666666666666, "display": "−2/3" },
+              { "key": "y", "label": "$y$-component", "type": "decimal", "value": -0.3333333333333333, "display": "−1/3" },
+              { "key": "z", "label": "$z$-component", "type": "decimal", "value": 0.6666666666666666, "display": "2/3" }
+            ],
+            "display": "(−2/3, −1/3, 2/3)"
+          },
+          "hint": "Complete the right-handed orthonormal frame from the other two vectors.",
+          "hint2": "$\\mathbf N=\\mathbf B\\times\\mathbf T$.",
+          "solution": "$\\mathbf N=\\mathbf B\\times\\mathbf T=(-2/3,-1/3,2/3)$. Equivalently, normalise $d\\mathbf T/dt$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute the curvature $\\kappa$ at $t=1$.",
+          "answer": { "type": "decimal", "value": 0.2222222222222222, "display": "2/9 ≈ 0.22222" },
+          "hint": "Use the cross-product magnitude divided by the speed cubed.",
+          "hint2": "$\\kappa=\\dfrac{\\|\\mathbf r'\\times\\mathbf r''\\|}{\\|\\mathbf r'\\|^3}$.",
+          "solution": "$\\kappa=6/3^3=6/27=2/9\\approx0.22222$."
+        },
+        {
+          "id": "l5",
+          "question": "Compute the torsion $\\tau$ at $t=1$.",
+          "answer": { "type": "decimal", "value": 0.2222222222222222, "display": "2/9 ≈ 0.22222" },
+          "hint": "Torsion measures how the osculating plane twists; it involves the third derivative.",
+          "hint2": "Torsion = (velocity $\\times$ acceleration) $\\cdot$ jerk, divided by the squared cross-product magnitude.",
+          "solution": "$\\mathbf r'''=(0,0,4)$, so $(4,-4,2)\\cdot(0,0,4)=8$ and $\\tau=8/36=2/9$. For this curve $\\kappa=\\tau$ at $t=1$ — a special property of $(t,t^2,\\tfrac23t^3)$."
+        }
+      ]
+    },
+    {
+      "id": "calc-006",
+      "subject": "calculus",
+      "section": "calc-div-curl",
+      "number": 1,
+      "title": "Divergence and curl of a polynomial field",
+      "difficulty": "easy",
+      "statement": "Let $\\mathbf F=(x^2y,\\;y^2z,\\;z^2x)$. Find its divergence as a function, evaluate it at $(1,2,3)$, find the curl, and check the identity $\\nabla\\cdot(\\nabla\\times\\mathbf F)=0$.",
+      "given": [
+        { "label": "$\\mathbf F$", "value": "(x²y, y²z, z²x)" },
+        { "label": "Point", "value": "(1, 2, 3)" }
+      ],
+      "assumptions": [
+        "$\\mathbf F=(P,Q,R)$ with $\\nabla\\cdot\\mathbf F=P_x+Q_y+R_z$ and $\\nabla\\times\\mathbf F=(R_y-Q_z,\\;P_z-R_x,\\;Q_x-P_y)$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find $\\nabla\\cdot\\mathbf F$ as an expression in $x,y,z$.",
+          "answer": { "type": "expression", "expr": "2*x*y+2*y*z+2*z*x", "variables": ["x", "y", "z"], "display": "2xy + 2yz + 2zx" },
+          "hint": "Add the three 'own-variable' partial derivatives.",
+          "hint2": "$\\nabla\\cdot\\mathbf F=\\partial_xP+\\partial_yQ+\\partial_zR$.",
+          "solution": "$\\partial_x(x^2y)=2xy$, $\\partial_y(y^2z)=2yz$, $\\partial_z(z^2x)=2zx$; sum $2xy+2yz+2zx$."
+        },
+        {
+          "id": "l2",
+          "question": "Evaluate $\\nabla\\cdot\\mathbf F$ at $(1,2,3)$.",
+          "answer": { "type": "decimal", "value": 22, "display": "22" },
+          "hint": "Substitute the coordinates into the divergence you found.",
+          "hint2": "Evaluate $\\nabla\\cdot\\mathbf F$ at the given point.",
+          "solution": "$2(1)(2)+2(2)(3)+2(3)(1)=4+12+6=22$."
+        },
+        {
+          "id": "l3",
+          "question": "Find $\\nabla\\times\\mathbf F$ (give each component as an expression).",
+          "answer": {
+            "type": "vector",
+            "components": [
+              { "key": "x", "label": "$x$-component", "type": "expression", "expr": "-y^2", "variables": ["x", "y", "z"], "display": "−y²" },
+              { "key": "y", "label": "$y$-component", "type": "expression", "expr": "-z^2", "variables": ["x", "y", "z"], "display": "−z²" },
+              { "key": "z", "label": "$z$-component", "type": "expression", "expr": "-x^2", "variables": ["x", "y", "z"], "display": "−x²" }
+            ],
+            "display": "(−y², −z², −x²)"
+          },
+          "hint": "Use the determinant mnemonic; each component mixes two cross partials.",
+          "hint2": "$\\nabla\\times\\mathbf F=(R_y-Q_z,\\;P_z-R_x,\\;Q_x-P_y)$.",
+          "solution": "$R_y-Q_z=0-y^2=-y^2$; $P_z-R_x=0-z^2=-z^2$; $Q_x-P_y=0-x^2=-x^2$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute $\\nabla\\cdot(\\nabla\\times\\mathbf F)$.",
+          "answer": { "type": "decimal", "value": 0, "abs": 1e-9, "display": "0" },
+          "hint": "Differentiate each curl component with respect to its own variable and add; terms cancel in pairs.",
+          "hint2": "$\\nabla\\cdot(\\nabla\\times\\mathbf F)=\\partial_x(R_y-Q_z)+\\partial_y(P_z-R_x)+\\partial_z(Q_x-P_y)$.",
+          "solution": "$\\partial_x(-y^2)+\\partial_y(-z^2)+\\partial_z(-x^2)=0+0+0=0$, as the identity guarantees for any smooth field."
+        }
+      ]
+    },
+    {
+      "id": "calc-007",
+      "subject": "calculus",
+      "section": "calc-div-curl",
+      "number": 2,
+      "title": "A harmonic polynomial",
+      "difficulty": "medium",
+      "statement": "Let $f(x,y)=x^3-3xy^2$. Compute the pure second partials, verify $f$ is harmonic by evaluating the Laplacian at $(2,5)$, and find $\\nabla f$ at $(1,2)$.",
+      "given": [
+        { "label": "$f$", "value": "x³ − 3xy²" }
+      ],
+      "assumptions": [
+        "$f$ is harmonic when $\\nabla^2f=f_{xx}+f_{yy}=0$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find $f_{xx}$ as an expression in $x,y$.",
+          "answer": { "type": "expression", "expr": "6*x", "variables": ["x", "y"], "display": "6x" },
+          "hint": "Differentiate twice with respect to the first variable.",
+          "hint2": "$f_{xx}=\\partial_x(\\partial_xf)$.",
+          "solution": "$f_x=3x^2-3y^2$, so $f_{xx}=6x$."
+        },
+        {
+          "id": "l2",
+          "question": "Find $f_{yy}$ as an expression in $x,y$.",
+          "answer": { "type": "expression", "expr": "-6*x", "variables": ["x", "y"], "display": "−6x" },
+          "hint": "Differentiate twice with respect to the second variable; watch the sign.",
+          "hint2": "$f_{yy}=\\partial_y(\\partial_yf)$.",
+          "solution": "$f_y=-6xy$, so $f_{yy}=-6x$."
+        },
+        {
+          "id": "l3",
+          "question": "Evaluate $\\nabla^2f$ at $(2,5)$. Is $f$ harmonic?",
+          "answer": { "type": "decimal", "value": 0, "abs": 1e-9, "display": "0" },
+          "hint": "Add the two pure second partials and evaluate.",
+          "hint2": "$\\nabla^2f=f_{xx}+f_{yy}$.",
+          "solution": "$\\nabla^2f=6x-6x=0$ everywhere, in particular at $(2,5)$. So $f$ is harmonic (it is the real part of $(x+iy)^3$)."
+        },
+        {
+          "id": "l4",
+          "question": "Find $\\nabla f$ at $(1,2)$.",
+          "answer": {
+            "type": "vector",
+            "components": [
+              { "key": "x", "label": "$x$-component", "type": "decimal", "value": -9, "display": "−9" },
+              { "key": "y", "label": "$y$-component", "type": "decimal", "value": -12, "display": "−12" }
+            ],
+            "display": "(−9, −12)"
+          },
+          "hint": "Use the first partials you already computed.",
+          "hint2": "$\\nabla f=(f_x,f_y)$.",
+          "solution": "$f_x(1,2)=3-12=-9$, $f_y(1,2)=-6(1)(2)=-12$."
+        }
+      ]
+    },
+    {
+      "id": "calc-008",
+      "subject": "calculus",
+      "section": "calc-line-integrals",
+      "number": 1,
+      "title": "A scalar line integral over a segment",
+      "difficulty": "easy",
+      "statement": "Compute $\\int_C(x+y)\\,ds$ where $C$ is the straight segment from $(0,0)$ to $(3,4)$, and the average value of $x+y$ along $C$.",
+      "given": [
+        { "label": "$C$", "value": "segment (0,0) → (3,4)" },
+        { "label": "Integrand", "value": "x + y" }
+      ],
+      "assumptions": [
+        "Parametrise $C$ by $\\mathbf r(t)=(3t,4t)$, $0\\le t\\le1$.",
+        "$\\int_Cg\\,ds=\\int_a^bg(\\mathbf r(t))\\|\\mathbf r'(t)\\|\\,dt$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the speed $\\|\\mathbf r'(t)\\|$ of the parametrisation.",
+          "answer": { "type": "decimal", "value": 5, "display": "5" },
+          "hint": "The parametrisation is linear, so the velocity is constant.",
+          "hint2": "$ds=\\|\\mathbf r'(t)\\|\\,dt$.",
+          "solution": "$\\mathbf r'(t)=(3,4)$, $\\|\\mathbf r'\\|=5$."
+        },
+        {
+          "id": "l2",
+          "question": "Write the integrand $x(t)+y(t)$ as an expression in $t$.",
+          "answer": { "type": "expression", "expr": "7*t", "variables": ["t"], "display": "7t" },
+          "hint": "Add the two coordinates of the parametrisation.",
+          "hint2": "Substitute $\\mathbf r(t)$ into $g(x,y)=x+y$.",
+          "solution": "$x(t)+y(t)=3t+4t=7t$."
+        },
+        {
+          "id": "l3",
+          "question": "Evaluate $\\int_C(x+y)\\,ds$.",
+          "answer": { "type": "decimal", "value": 17.5, "display": "35/2 = 17.5" },
+          "hint": "Integrate the linear integrand against the constant speed element.",
+          "hint2": "$\\int_Cg\\,ds=\\int_a^bg(\\mathbf r(t))\\|\\mathbf r'(t)\\|\\,dt$.",
+          "solution": "$\\int_0^1 7t\\cdot5\\,dt=35\\cdot\\frac12=17.5$."
+        },
+        {
+          "id": "l4",
+          "question": "Find the average value of $x+y$ along $C$.",
+          "answer": { "type": "decimal", "value": 3.5, "display": "7/2 = 3.5" },
+          "hint": "Divide the integral by the length of the curve.",
+          "hint2": "Average $=\\frac{1}{L}\\int_Cg\\,ds$.",
+          "solution": "$L=5$, average $=17.5/5=3.5$."
+        }
+      ]
+    },
+    {
+      "id": "calc-009",
+      "subject": "calculus",
+      "section": "calc-line-integrals",
+      "number": 2,
+      "title": "Work, a potential, and path independence",
+      "difficulty": "medium",
+      "statement": "The field $\\mathbf F=(y,x)$ moves a particle from $(0,0)$ to $(2,4)$. Compute the work along the parabola $y=x^2$, find a potential for $\\mathbf F$, and check that the work along the straight segment gives the same result.",
+      "given": [
+        { "label": "$\\mathbf F$", "value": "(y, x)" },
+        { "label": "Path", "value": "y = x², (0,0) → (2,4)" }
+      ],
+      "assumptions": [
+        "Parametrise the parabola by $\\mathbf r(t)=(t,t^2)$, $0\\le t\\le2$.",
+        "Work $W=\\int_C\\mathbf F\\cdot d\\mathbf r$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write $\\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)$ as an expression in $t$.",
+          "answer": { "type": "expression", "expr": "3*t^2", "variables": ["t"], "display": "3t²" },
+          "hint": "Evaluate the field on the parabola and dot with the velocity.",
+          "hint2": "$\\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)$.",
+          "solution": "$\\mathbf r(t)=(t,t^2)$, $\\mathbf r'=(1,2t)$, $\\mathbf F(\\mathbf r(t))=(t^2,t)$. Dot: $t^2+2t^2=3t^2$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute the work along the parabola.",
+          "answer": { "type": "decimal", "value": 8, "display": "8" },
+          "hint": "Integrate the dot product over the parameter interval.",
+          "hint2": "$W=\\int_a^b\\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)\\,dt$.",
+          "solution": "$W=\\int_0^2 3t^2\\,dt=[t^3]_0^2=8$."
+        },
+        {
+          "id": "l3",
+          "question": "Find a potential $\\varphi$ with $\\nabla\\varphi=\\mathbf F$ (as an expression in $x,y$).",
+          "answer": { "type": "expression", "expr": "x*y", "variables": ["x", "y"], "display": "xy" },
+          "hint": "Find a scalar whose gradient reproduces the field.",
+          "hint2": "$\\nabla\\varphi=\\mathbf F$.",
+          "solution": "$\\varphi_x=y\\Rightarrow\\varphi=xy+g(y)$; then $\\varphi_y=x+g'(y)=x\\Rightarrow g'=0$. Take $\\varphi=xy$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute the work along the straight segment from $(0,0)$ to $(2,4)$.",
+          "answer": { "type": "decimal", "value": 8, "display": "8" },
+          "hint": "Use the fundamental theorem for line integrals, or parametrise the segment directly.",
+          "hint2": "$W=\\varphi(B)-\\varphi(A)$ for a conservative field.",
+          "solution": "$W=\\varphi(2,4)-\\varphi(0,0)=8-0=8$. Direct check: $\\mathbf r(t)=(2t,4t)$, $\\mathbf F\\cdot\\mathbf r'=16t$, $\\int_0^1 16t\\,dt=8$. Same work — path independence."
+        }
+      ]
+    },
+    {
+      "id": "calc-010",
+      "subject": "calculus",
+      "section": "calc-line-integrals",
+      "number": 3,
+      "title": "Circulation: swirl versus radial flow",
+      "difficulty": "hard",
+      "statement": "Let $\\mathbf F=(-y,x)$ and let $C$ be the unit circle traversed once counterclockwise. Compute the circulation $\\oint_C\\mathbf F\\cdot d\\mathbf r$. Then repeat for the radial field $\\mathbf G=(x,y)$.",
+      "given": [
+        { "label": "$\\mathbf F$", "value": "(−y, x)" },
+        { "label": "$C$", "value": "unit circle, counterclockwise" }
+      ],
+      "assumptions": [
+        "Parametrise $C$ by $\\mathbf r(t)=(\\cos t,\\sin t)$, $0\\le t\\le2\\pi$ (counterclockwise)."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write $\\mathbf F(\\mathbf r(t))$ (give each component as an expression in $t$).",
+          "answer": {
+            "type": "vector",
+            "components": [
+              { "key": "x", "label": "$x$-component", "type": "expression", "expr": "-sin(t)", "variables": ["t"], "display": "−sin t" },
+              { "key": "y", "label": "$y$-component", "type": "expression", "expr": "cos(t)", "variables": ["t"], "display": "cos t" }
+            ],
+            "display": "(−sin t, cos t)"
+          },
+          "hint": "Substitute the parametrisation into the field components.",
+          "hint2": "Evaluate $\\mathbf F=(-y,x)$ on the curve.",
+          "solution": "$x=\\cos t$, $y=\\sin t$, so $\\mathbf F(\\mathbf r(t))=(-\\sin t,\\cos t)$."
+        },
+        {
+          "id": "l2",
+          "question": "Write $\\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)$ as an expression in $t$ (before simplifying).",
+          "answer": { "type": "expression", "expr": "sin(t)^2+cos(t)^2", "variables": ["t"], "display": "sin²t + cos²t (= 1)" },
+          "hint": "Dot the field on the curve with the velocity; a Pythagorean identity simplifies it.",
+          "hint2": "$\\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)$.",
+          "solution": "$\\mathbf r'(t)=(-\\sin t,\\cos t)$, so the dot product is $\\sin^2t+\\cos^2t=1$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute the circulation $\\oint_C\\mathbf F\\cdot d\\mathbf r$.",
+          "answer": { "type": "decimal", "value": 6.283185307179586, "display": "2π ≈ 6.28319" },
+          "hint": "The integrand is constant; integrate over one full turn.",
+          "hint2": "$\\oint_C\\mathbf F\\cdot d\\mathbf r=\\int_a^b\\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)\\,dt$.",
+          "solution": "$\\int_0^{2\\pi}1\\,dt=2\\pi\\approx6.28319$. The swirl field circulates."
+        },
+        {
+          "id": "l4",
+          "question": "Compute the circulation of the radial field $\\mathbf G=(x,y)$ around the same circle.",
+          "answer": { "type": "decimal", "value": 0, "abs": 1e-9, "display": "0" },
+          "hint": "A radial field is perpendicular to the circle's velocity at every point.",
+          "hint2": "$\\mathbf G(\\mathbf r(t))\\cdot\\mathbf r'(t)$.",
+          "solution": "$\\mathbf G(\\mathbf r(t))=(\\cos t,\\sin t)$; dot with $(-\\sin t,\\cos t)$ gives $-\\cos t\\sin t+\\sin t\\cos t=0$. Circulation $0$: radial flow does no work around the circle."
+        }
+      ]
+    },
+    {
+      "id": "calc-011",
+      "subject": "calculus",
+      "section": "calc-double-integrals",
+      "number": 1,
+      "title": "A double integral over a rectangle",
+      "difficulty": "easy",
+      "statement": "Evaluate $\\iint_R xy\\,dA$ over $R=[0,2]\\times[0,3]$, and the average value of $xy$ on $R$.",
+      "given": [
+        { "label": "$R$", "value": "[0,2] × [0,3]" },
+        { "label": "Integrand", "value": "xy" }
+      ],
+      "assumptions": [
+        "Iterate in the order $dy\\,dx$; Fubini applies since the integrand is continuous."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute the inner integral $\\int_0^3 xy\\,dy$ as an expression in $x$.",
+          "answer": { "type": "expression", "expr": "9*x/2", "variables": ["x"], "display": "(9/2)x" },
+          "hint": "Integrate in the second variable first, treating the first as a constant.",
+          "hint2": "$\\int_c^d xy\\,dy$.",
+          "solution": "$\\int_0^3xy\\,dy=x[y^2/2]_0^3=\\frac92x$."
+        },
+        {
+          "id": "l2",
+          "question": "Evaluate the full double integral.",
+          "answer": { "type": "decimal", "value": 9, "display": "9" },
+          "hint": "Integrate the result of the inner integral over the remaining variable.",
+          "hint2": "$\\iint_Rxy\\,dA=\\int_a^b\\left(\\int_c^dxy\\,dy\\right)dx$.",
+          "solution": "$\\int_0^2\\frac92x\\,dx=\\frac92\\cdot\\frac{x^2}{2}\\Big|_0^2=\\frac92\\cdot2=9$."
+        },
+        {
+          "id": "l3",
+          "question": "Find the average value of $xy$ on $R$.",
+          "answer": { "type": "decimal", "value": 1.5, "display": "3/2 = 1.5" },
+          "hint": "Divide by the area of the rectangle.",
+          "hint2": "Average $=\\frac{1}{\\text{area}(R)}\\iint_Rxy\\,dA$.",
+          "solution": "Area $=6$; average $=9/6=1.5$."
+        }
+      ]
+    },
+    {
+      "id": "calc-012",
+      "subject": "calculus",
+      "section": "calc-double-integrals",
+      "number": 2,
+      "title": "Polar coordinates over a disk",
+      "difficulty": "medium",
+      "statement": "Evaluate $\\iint_D(x^2+y^2)\\,dA$ where $D$ is the disk $x^2+y^2\\le4$, by converting to polar coordinates.",
+      "given": [
+        { "label": "$D$", "value": "disk of radius 2" },
+        { "label": "Integrand", "value": "x² + y²" }
+      ],
+      "assumptions": [
+        "Polar substitution: $x=r\\cos\\theta$, $y=r\\sin\\theta$, $dA=r\\,dr\\,d\\theta$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write the full polar integrand (including the area element) as an expression in $r$.",
+          "answer": { "type": "expression", "expr": "r^3", "variables": ["r"], "display": "r³" },
+          "hint": "The integrand becomes a pure power of the radius; don't forget the area element's extra factor.",
+          "hint2": "$dA=r\\,dr\\,d\\theta$ and $x^2+y^2=r^2$.",
+          "solution": "$x^2+y^2=r^2$ and $dA=r\\,dr\\,d\\theta$, so the integrand is $r^3$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute the radial integral $\\int_0^2 r^3\\,dr$.",
+          "answer": { "type": "decimal", "value": 4, "display": "4" },
+          "hint": "Integrate the radial power from the centre to the rim.",
+          "hint2": "$\\int_0^R r^3\\,dr$.",
+          "solution": "$\\int_0^2r^3\\,dr=[r^4/4]_0^2=4$."
+        },
+        {
+          "id": "l3",
+          "question": "Evaluate the full double integral.",
+          "answer": { "type": "decimal", "value": 25.132741228718345, "display": "8π ≈ 25.13274" },
+          "hint": "The angular integral contributes a full turn.",
+          "hint2": "$\\int_0^{2\\pi}\\!\\!\\int_0^R r^3\\,dr\\,d\\theta$.",
+          "solution": "$\\int_0^{2\\pi}4\\,d\\theta=8\\pi\\approx25.13274$."
+        }
+      ]
+    },
+    {
+      "id": "calc-013",
+      "subject": "calculus",
+      "section": "calc-double-integrals",
+      "number": 3,
+      "title": "Moment of inertia of a triangular lamina",
+      "difficulty": "hard",
+      "statement": "A lamina occupies the triangle $x\\ge0$, $y\\ge0$, $x+y\\le1$ with density $\\rho(x,y)=x+y$. Find its mass, the moments of inertia $I_x$ and $I_0$ about the $x$-axis and the origin, and the radius of gyration about the $x$-axis.",
+      "given": [
+        { "label": "Region", "value": "x ≥ 0, y ≥ 0, x + y ≤ 1" },
+        { "label": "$\\rho$", "value": "x + y" }
+      ],
+      "assumptions": [
+        "$I_x=\\iint y^2\\rho\\,dA$, $I_y=\\iint x^2\\rho\\,dA$, $I_0=I_x+I_y$ (perpendicular-axis theorem for a lamina).",
+        "Radius of gyration $k_x=\\sqrt{I_x/m}$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute the mass $m$.",
+          "answer": { "type": "decimal", "value": 0.3333333333333333, "display": "1/3 ≈ 0.33333" },
+          "hint": "Integrate the density over the triangle, slicing vertically.",
+          "hint2": "$m=\\iint_T\\rho\\,dA$.",
+          "solution": "$m=\\int_0^1\\int_0^{1-x}(x+y)\\,dy\\,dx=\\int_0^1\\frac{1-x^2}{2}\\,dx=\\frac13$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute $I_x=\\iint_T y^2\\rho\\,dA$.",
+          "answer": { "type": "decimal", "value": 0.06666666666666667, "display": "1/15 ≈ 0.06667" },
+          "hint": "Weight the squared distance to the axis by the density.",
+          "hint2": "$I_x=\\iint_Ty^2\\rho\\,dA$.",
+          "solution": "$I_x=\\int_0^1\\left[\\frac{x(1-x)^3}{3}+\\frac{(1-x)^4}{4}\\right]dx$. With $u=1-x$: $\\frac13(\\frac14-\\frac15)+\\frac1{20}=\\frac1{60}+\\frac3{60}=\\frac1{15}$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute the polar moment $I_0$.",
+          "answer": { "type": "decimal", "value": 0.13333333333333333, "display": "2/15 ≈ 0.13333" },
+          "hint": "The density and region are symmetric under swapping the coordinates.",
+          "hint2": "$I_0=I_x+I_y$.",
+          "solution": "By symmetry $I_y=I_x=1/15$, so $I_0=2/15\\approx0.13333$."
+        },
+        {
+          "id": "l4",
+          "question": "Find the radius of gyration $k_x$ about the $x$-axis.",
+          "answer": { "type": "decimal", "value": 0.4472135954999579, "display": "1/√5 ≈ 0.44721" },
+          "hint": "It is the distance from the axis at which a point mass of the same total mass would have the same inertia.",
+          "hint2": "$k_x=\\sqrt{I_x/m}$.",
+          "solution": "$k_x=\\sqrt{(1/15)/(1/3)}=\\sqrt{1/5}=1/\\sqrt5\\approx0.44721$."
+        }
+      ]
+    },
+    {
+      "id": "calc-014",
+      "subject": "calculus",
+      "section": "calc-greens",
+      "number": 1,
+      "title": "Green's theorem on the unit square",
+      "difficulty": "medium",
+      "statement": "Let $\\mathbf F=(x^2-y,\\;x+y^2)$ and let $C$ be the boundary of the unit square $[0,1]^2$, counterclockwise. Use Green's theorem to compute $\\oint_C\\mathbf F\\cdot d\\mathbf r$, verify by summing all four edge integrals directly, and isolate the bottom edge's contribution.",
+      "given": [
+        { "label": "$\\mathbf F$", "value": "(x² − y, x + y²)" },
+        { "label": "$C$", "value": "boundary of [0,1]², counterclockwise" }
+      ],
+      "assumptions": [
+        "Green: $\\oint_C P\\,dx+Q\\,dy=\\iint_R(Q_x-P_y)\\,dA$ for counterclockwise $C$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute $Q_x-P_y$.",
+          "answer": { "type": "decimal", "value": 2, "display": "2" },
+          "hint": "Take the cross partials of the two components and subtract.",
+          "hint2": "$\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}$.",
+          "solution": "$Q_x=1$, $P_y=-1$, difference $2$."
+        },
+        {
+          "id": "l2",
+          "question": "Use Green's theorem to compute the circulation.",
+          "answer": { "type": "decimal", "value": 2, "display": "2" },
+          "hint": "The integrand is constant, so the double integral is that constant times the area.",
+          "hint2": "$\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_R(Q_x-P_y)\\,dA$.",
+          "solution": "$\\iint_R2\\,dA=2\\cdot1=2$."
+        },
+        {
+          "id": "l3",
+          "question": "Verify by direct integration: sum the four edge integrals.",
+          "answer": { "type": "decimal", "value": 2, "display": "2" },
+          "hint": "Add the four edge integrals with the correct directions.",
+          "hint2": "$\\oint_C=\\int_{\\text{bottom}}+\\int_{\\text{right}}+\\int_{\\text{top}}+\\int_{\\text{left}}$.",
+          "solution": "Bottom: $\\int_0^1x^2dx=1/3$. Right: $\\int_0^1(1+y^2)dy=4/3$. Top: $\\int_1^0(x^2-1)dx=2/3$. Left: $\\int_1^0y^2dy=-1/3$. Sum $=2$, matching Green."
+        },
+        {
+          "id": "l4",
+          "question": "What does the bottom edge alone contribute?",
+          "answer": { "type": "decimal", "value": 0.3333333333333333, "display": "1/3 ≈ 0.33333" },
+          "hint": "On that edge the second coordinate is fixed at zero, and only the first component contributes.",
+          "hint2": "$\\int_{\\text{bottom}}P\\,dx$.",
+          "solution": "On the bottom edge $y=0$, $dy=0$: $\\int_0^1x^2\\,dx=1/3$."
+        }
+      ]
+    },
+    {
+      "id": "calc-015",
+      "subject": "calculus",
+      "section": "calc-greens",
+      "number": 2,
+      "title": "Area of an astroid via Green's theorem",
+      "difficulty": "hard",
+      "statement": "The astroid $x=\\cos^3t$, $y=\\sin^3t$, $0\\le t\\le2\\pi$, encloses a region. Use the area formula $A=\\frac12\\oint_C(x\\,dy-y\\,dx)$ to find its area.",
+      "given": [
+        { "label": "Curve", "value": "x = cos³t, y = sin³t" },
+        { "label": "Interval", "value": "0 ≤ t ≤ 2π" }
+      ],
+      "assumptions": [
+        "The parametrisation runs counterclockwise.",
+        "$A=\\frac12\\oint_C(x\\,dy-y\\,dx)=\\frac12\\int_a^b(xy'-yx')\\,dt$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write $x(t)y'(t)-y(t)x'(t)$ as an expression in $t$.",
+          "answer": { "type": "expression", "expr": "3*cos(t)^2*sin(t)^2", "variables": ["t"], "display": "3cos²t sin²t" },
+          "hint": "Differentiate both components, form the combination, and factor using a Pythagorean identity.",
+          "hint2": "$x(t)y'(t)-y(t)x'(t)$.",
+          "solution": "$x'=-3\\cos^2t\\sin t$, $y'=3\\sin^2t\\cos t$. $xy'-yx'=3\\cos^4t\\sin^2t+3\\sin^4t\\cos^2t=3\\cos^2t\\sin^2t(\\cos^2t+\\sin^2t)=3\\cos^2t\\sin^2t$."
+        },
+        {
+          "id": "l2",
+          "question": "Evaluate $\\oint_C(x\\,dy-y\\,dx)$.",
+          "answer": { "type": "decimal", "value": 2.356194490192345, "display": "3π/4 ≈ 2.35619" },
+          "hint": "Rewrite the product of squares as a single squared sine of a double angle, then average over a period.",
+          "hint2": "$\\int_a^b(xy'-yx')\\,dt$; a double-angle identity turns the product into a squared sine.",
+          "solution": "$3\\cos^2t\\sin^2t=\\frac34\\sin^2(2t)$, whose average over a period is $\\frac38$. Integral $=\\frac38\\cdot2\\pi=\\frac{3\\pi}{4}$."
+        },
+        {
+          "id": "l3",
+          "question": "Find the enclosed area.",
+          "answer": { "type": "decimal", "value": 1.1780972450961724, "display": "3π/8 ≈ 1.17810" },
+          "hint": "Apply the prefactor in the area formula.",
+          "hint2": "$A=\\frac12\\oint_C(x\\,dy-y\\,dx)$.",
+          "solution": "$A=\\frac12\\cdot\\frac{3\\pi}{4}=\\frac{3\\pi}{8}\\approx1.17810$. (Check: the astroid with 'radius' $a$ has area $\\frac{3\\pi a^2}{8}$; here $a=1$.)"
+        }
+      ]
+    },
+    {
+      "id": "calc-016",
+      "subject": "calculus",
+      "section": "calc-surfaces-stokes",
+      "number": 1,
+      "title": "Surface area of a cone",
+      "difficulty": "medium",
+      "statement": "Find the area of the cone $z=\\sqrt{x^2+y^2}$ lying over the unit disk $x^2+y^2\\le1$ (the lateral surface, not including any base).",
+      "given": [
+        { "label": "Surface", "value": "z = √(x² + y²)" },
+        { "label": "Domain", "value": "unit disk" }
+      ],
+      "assumptions": [
+        "Graph area: $A=\\iint_D\\sqrt{1+z_x^2+z_y^2}\\,dA$.",
+        "The apex is a single point (measure zero) and does not affect the integral."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find $z_x$ as an expression in $x,y$.",
+          "answer": { "type": "expression", "expr": "x/sqrt(x^2+y^2)", "variables": ["x", "y"], "display": "x/√(x²+y²)" },
+          "hint": "Chain rule on the square root.",
+          "hint2": "$z_x=\\partial_x\\sqrt{x^2+y^2}$.",
+          "solution": "$z_x=\\frac{x}{\\sqrt{x^2+y^2}}$ (and $z_y=\\frac{y}{\\sqrt{x^2+y^2}}$ by symmetry)."
+        },
+        {
+          "id": "l2",
+          "question": "Simplify the area factor $\\sqrt{1+z_x^2+z_y^2}$ (as an expression).",
+          "answer": { "type": "expression", "expr": "sqrt(2)", "variables": [], "display": "√2" },
+          "hint": "Add the squared partials; they sum to a constant away from the apex.",
+          "hint2": "$\\sqrt{1+z_x^2+z_y^2}$.",
+          "solution": "$z_x^2+z_y^2=\\frac{x^2+y^2}{x^2+y^2}=1$, so the factor is $\\sqrt2$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute the surface area.",
+          "answer": { "type": "decimal", "value": 4.442882938158366, "display": "√2·π ≈ 4.44288" },
+          "hint": "The area element is constant, so the integral is that constant times the disk's area.",
+          "hint2": "$A=\\iint_D(\\text{area factor})\\,dA$.",
+          "solution": "$A=\\sqrt2\\cdot\\pi(1)^2=\\sqrt2\\pi\\approx4.44288$. Check: lateral area $\\pi r\\ell$ with slant height $\\ell=\\sqrt{r^2+h^2}=\\sqrt2$ gives the same."
+        }
+      ]
+    },
+    {
+      "id": "calc-017",
+      "subject": "calculus",
+      "section": "calc-surfaces-stokes",
+      "number": 2,
+      "title": "Flux through a paraboloid cap",
+      "difficulty": "medium",
+      "statement": "Let $\\mathbf F=(0,0,z)$. Compute the upward flux through the paraboloid $z=x^2+y^2$ for $z\\le1$. Then compute the flux through the flat lid $z=1$ over the same disk, and the volume enclosed between them — and check Gauss's theorem.",
+      "given": [
+        { "label": "$\\mathbf F$", "value": "(0, 0, z)" },
+        { "label": "Surface", "value": "z = x² + y², z ≤ 1" }
+      ],
+      "assumptions": [
+        "Upward normal on a graph $z=g(x,y)$: $(-g_x,-g_y,1)\\,dA$.",
+        "The solid lies above the paraboloid and below the lid; its boundary's outward normal is upward on the lid and downward on the paraboloid."
+      ],
+      "visual": {
+        "type": "calculus",
+        "kind": "surface3d",
+        "fn": "x^2+y^2",
+        "xRange": [-1, 1],
+        "yRange": [-1, 1]
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write the upward-flux integrand in polar coordinates (including the area element) as an expression in $r$.",
+          "answer": { "type": "expression", "expr": "r^3", "variables": ["r"], "display": "r³" },
+          "hint": "On the surface, the field's vertical component equals the height; include the polar area element.",
+          "hint2": "$\\mathbf F\\cdot(-g_x,-g_y,1)\\,dA$ in polar coordinates.",
+          "solution": "$\\mathbf F\\cdot\\mathbf n\\,dA=z\\,dA=(x^2+y^2)\\,dA=r^2\\cdot r\\,dr\\,d\\theta=r^3\\,dr\\,d\\theta$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute the upward flux through the paraboloid.",
+          "answer": { "type": "decimal", "value": 1.5707963267948966, "display": "π/2 ≈ 1.57080" },
+          "hint": "Integrate the radial power over the unit disk and the full angle.",
+          "hint2": "$\\iint_D\\mathbf F\\cdot\\mathbf n\\,dA$ in polar coordinates.",
+          "solution": "$\\int_0^1r^3dr=\\frac14$; times $2\\pi$ gives $\\pi/2\\approx1.57080$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute the upward flux through the flat lid $z=1$.",
+          "answer": { "type": "decimal", "value": 3.141592653589793, "display": "π ≈ 3.14159" },
+          "hint": "On the lid the field is constant and the normal is vertical.",
+          "hint2": "$\\iint_{\\text{lid}}\\mathbf F\\cdot\\mathbf k\\,dA$.",
+          "solution": "On $z=1$, $\\mathbf F=(0,0,1)$, upward normal $\\mathbf k$: flux $=\\iint_D1\\,dA=\\pi$."
+        },
+        {
+          "id": "l4",
+          "question": "Use Gauss's theorem to find the enclosed volume.",
+          "answer": { "type": "decimal", "value": 1.5707963267948966, "display": "π/2 ≈ 1.57080" },
+          "hint": "Gauss relates the net outward flux to the integral of the divergence, which is constant here.",
+          "hint2": "$\\oiint_{\\partial V}\\mathbf F\\cdot\\mathbf n\\,dS=\\iiint_V\\nabla\\cdot\\mathbf F\\,dV$.",
+          "solution": "$\\nabla\\cdot\\mathbf F=1$. Outward flux $=$ lid $-$ paraboloid(upward) $=\\pi-\\pi/2=\\pi/2$, so volume $=\\pi/2$. Direct: $\\int_0^{2\\pi}\\int_0^1(1-r^2)r\\,dr\\,d\\theta=2\\pi(\\frac12-\\frac14)=\\pi/2$ ✓."
+        }
+      ]
+    },
+    {
+      "id": "calc-018",
+      "subject": "calculus",
+      "section": "calc-surfaces-stokes",
+      "number": 3,
+      "title": "Stokes' theorem on a triangle",
+      "difficulty": "hard",
+      "statement": "Let $\\mathbf F=(z,x,y)$ and let $C$ be the triangle with vertices $(1,0,0)\\to(0,1,0)\\to(0,0,1)\\to(1,0,0)$, bounding the planar region $S$ in $x+y+z=1$. Verify Stokes' theorem by computing both sides.",
+      "given": [
+        { "label": "$\\mathbf F$", "value": "(z, x, y)" },
+        { "label": "$C$", "value": "(1,0,0) → (0,1,0) → (0,0,1) → (1,0,0)" }
+      ],
+      "assumptions": [
+        "Orientation: the vertex order matches the normal $\\mathbf n=(1,1,1)/\\sqrt3$ by the right-hand rule.",
+        "Stokes: $\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute $\\nabla\\times\\mathbf F$.",
+          "answer": {
+            "type": "vector",
+            "components": [
+              { "key": "x", "label": "$x$-component", "type": "decimal", "value": 1, "display": "1" },
+              { "key": "y", "label": "$y$-component", "type": "decimal", "value": 1, "display": "1" },
+              { "key": "z", "label": "$z$-component", "type": "decimal", "value": 1, "display": "1" }
+            ],
+            "display": "(1, 1, 1)"
+          },
+          "hint": "Apply the curl determinant to the three components.",
+          "hint2": "$\\nabla\\times\\mathbf F=(R_y-Q_z,\\;P_z-R_x,\\;Q_x-P_y)$.",
+          "solution": "$R_y-Q_z=1-0=1$; $P_z-R_x=1-0=1$; $Q_x-P_y=1-0=1$. Curl $=(1,1,1)$, constant."
+        },
+        {
+          "id": "l2",
+          "question": "Compute $(\\nabla\\times\\mathbf F)\\cdot\\mathbf n$ with the unit normal of the plane.",
+          "answer": { "type": "decimal", "value": 1.7320508075688772, "display": "√3 ≈ 1.73205" },
+          "hint": "The plane's normal has equal components; normalise it and dot.",
+          "hint2": "$(\\nabla\\times\\mathbf F)\\cdot\\mathbf n$.",
+          "solution": "$\\mathbf n=(1,1,1)/\\sqrt3$, so $(1,1,1)\\cdot\\mathbf n=3/\\sqrt3=\\sqrt3\\approx1.73205$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute the surface side $\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS$.",
+          "answer": { "type": "decimal", "value": 1.5, "display": "3/2 = 1.5" },
+          "hint": "The curl is constant, so the flux is the normal component times the triangle's area.",
+          "hint2": "$\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS$; area from a cross product of two edge vectors.",
+          "solution": "Edges $(-1,1,0)$ and $(-1,0,1)$: cross $(1,1,1)$, area $\\frac12\\sqrt3$. Flux $=\\sqrt3\\cdot\\frac{\\sqrt3}{2}=\\frac32$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute the line side $\\oint_C\\mathbf F\\cdot d\\mathbf r$ directly.",
+          "answer": { "type": "decimal", "value": 1.5, "display": "3/2 = 1.5" },
+          "hint": "Parametrise each edge linearly and add the three work integrals.",
+          "hint2": "$\\oint_C\\mathbf F\\cdot d\\mathbf r=\\sum_{\\text{edges}}\\int_a^b\\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)\\,dt$.",
+          "solution": "Each edge contributes $\\int_0^1(1-t)\\,dt=\\frac12$ (e.g. edge $(1-t,t,0)$: $\\mathbf F=(0,1-t,t)$, $\\mathbf r'=(-1,1,0)$, dot $=1-t$). Total $\\frac32$ — equals the surface side ✓."
+        }
+      ]
+    },
+    {
+      "id": "calc-019",
+      "subject": "calculus",
+      "section": "calc-triple-gauss",
+      "number": 1,
+      "title": "A triple integral over a box",
+      "difficulty": "easy",
+      "statement": "Evaluate $\\iiint_B z\\,dV$ over the box $B=[0,1]\\times[0,2]\\times[0,3]$, and the average value of $z$ in $B$.",
+      "given": [
+        { "label": "$B$", "value": "[0,1] × [0,2] × [0,3]" },
+        { "label": "Integrand", "value": "z" }
+      ],
+      "assumptions": [
+        "The integrand depends only on $z$, so the integral factors."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute $\\int_0^3 z\\,dz$.",
+          "answer": { "type": "decimal", "value": 4.5, "display": "9/2 = 4.5" },
+          "hint": "Integrate in the vertical variable first.",
+          "hint2": "$\\int_c^d z\\,dz$.",
+          "solution": "$\\int_0^3z\\,dz=\\frac92=4.5$."
+        },
+        {
+          "id": "l2",
+          "question": "Evaluate the full triple integral.",
+          "answer": { "type": "decimal", "value": 9, "display": "9" },
+          "hint": "The other two integrations just contribute the side lengths.",
+          "hint2": "$\\iiint_Bz\\,dV=\\left(\\int_a^bdx\\right)\\left(\\int_c^ddy\\right)\\left(\\int_e^fz\\,dz\\right)$.",
+          "solution": "$1\\cdot2\\cdot\\frac92=9$."
+        },
+        {
+          "id": "l3",
+          "question": "Find the average value of $z$ in $B$.",
+          "answer": { "type": "decimal", "value": 1.5, "display": "3/2 = 1.5" },
+          "hint": "Divide by the box's volume; by symmetry it is the midpoint height.",
+          "hint2": "Average $=\\frac{1}{\\text{vol}(B)}\\iiint_Bz\\,dV$.",
+          "solution": "Volume $=6$; average $=9/6=1.5$, the midpoint of the vertical range."
+        }
+      ]
+    },
+    {
+      "id": "calc-020",
+      "subject": "calculus",
+      "section": "calc-triple-gauss",
+      "number": 2,
+      "title": "Volume of a ball in spherical coordinates",
+      "difficulty": "easy",
+      "statement": "Set up and evaluate the volume of the ball $\\rho\\le2$ using spherical coordinates $(\\rho,\\phi,\\theta)$ with $\\phi$ the polar angle from the positive $z$-axis.",
+      "given": [
+        { "label": "Region", "value": "ball ρ ≤ 2" }
+      ],
+      "assumptions": [
+        "$dV=\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$; $\\phi\\in[0,\\pi]$, $\\theta\\in[0,2\\pi]$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Write the spherical volume element (the Jacobian factor) as an expression in $\\rho,\\phi$.",
+          "answer": { "type": "expression", "expr": "rho^2*sin(phi)", "variables": ["rho", "phi"], "display": "ρ² sin φ" },
+          "hint": "The Jacobian of the spherical change of variables.",
+          "hint2": "$dV=\\left|\\frac{\\partial(x,y,z)}{\\partial(\\rho,\\phi,\\theta)}\\right|d\\rho\\,d\\phi\\,d\\theta$.",
+          "solution": "The Jacobian is $\\rho^2\\sin\\phi$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute the radial integral $\\int_0^2\\rho^2\\,d\\rho$.",
+          "answer": { "type": "decimal", "value": 2.6666666666666665, "display": "8/3 ≈ 2.66667" },
+          "hint": "Integrate the squared radius out to the boundary.",
+          "hint2": "$\\int_0^R\\rho^2\\,d\\rho$.",
+          "solution": "$\\int_0^2\\rho^2d\\rho=\\frac83$."
+        },
+        {
+          "id": "l3",
+          "question": "Evaluate the volume.",
+          "answer": { "type": "decimal", "value": 33.510321638291124, "display": "32π/3 ≈ 33.51032" },
+          "hint": "The angular integrals give a familiar solid-angle factor.",
+          "hint2": "$V=\\int_0^{2\\pi}\\!\\!\\int_0^{\\pi}\\!\\!\\int_0^R\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$.",
+          "solution": "$\\int_0^\\pi\\sin\\phi\\,d\\phi=2$, $\\int_0^{2\\pi}d\\theta=2\\pi$; $V=\\frac83\\cdot2\\cdot2\\pi=\\frac{32\\pi}{3}$. Check: $\\frac43\\pi R^3=\\frac{32\\pi}{3}$ ✓."
+        }
+      ]
+    },
+    {
+      "id": "calc-021",
+      "subject": "calculus",
+      "section": "calc-triple-gauss",
+      "number": 3,
+      "title": "Gauss's theorem for a cubic field",
+      "difficulty": "hard",
+      "statement": "Let $\\mathbf F=(x^3,y^3,z^3)$ and let $S$ be the unit sphere, outward. Compute the flux both ways: as a triple integral of the divergence over the ball, and as a direct surface integral.",
+      "given": [
+        { "label": "$\\mathbf F$", "value": "(x³, y³, z³)" },
+        { "label": "$S$", "value": "unit sphere, outward" }
+      ],
+      "assumptions": [
+        "Gauss: $\\oiint_S\\mathbf F\\cdot\\mathbf n\\,dS=\\iiint_B\\nabla\\cdot\\mathbf F\\,dV$.",
+        "On the unit sphere the outward unit normal is $(x,y,z)$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find $\\nabla\\cdot\\mathbf F$ as an expression in $x,y,z$.",
+          "answer": { "type": "expression", "expr": "3*x^2+3*y^2+3*z^2", "variables": ["x", "y", "z"], "display": "3x² + 3y² + 3z²" },
+          "hint": "Differentiate each component with respect to its own variable.",
+          "hint2": "$\\nabla\\cdot\\mathbf F=\\partial_xP+\\partial_yQ+\\partial_zR$.",
+          "solution": "$3x^2+3y^2+3z^2=3\\rho^2$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute the volume side $\\iiint_B\\nabla\\cdot\\mathbf F\\,dV$.",
+          "answer": { "type": "decimal", "value": 7.5398223686155035, "display": "12π/5 ≈ 7.53982" },
+          "hint": "In spherical coordinates the divergence depends only on radius; the angular part gives the full solid angle.",
+          "hint2": "$\\iiint_B3\\rho^2\\,dV$ with $dV=\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$.",
+          "solution": "$\\int_0^1 3\\rho^2\\cdot4\\pi\\rho^2\\,d\\rho=12\\pi\\int_0^1\\rho^4d\\rho=\\frac{12\\pi}{5}$."
+        },
+        {
+          "id": "l3",
+          "question": "Write $\\mathbf F\\cdot\\mathbf n$ on the unit sphere as an expression in $x,y,z$.",
+          "answer": { "type": "expression", "expr": "x^4+y^4+z^4", "variables": ["x", "y", "z"], "display": "x⁴ + y⁴ + z⁴" },
+          "hint": "On the unit sphere the normal equals the position vector.",
+          "hint2": "$\\mathbf F\\cdot\\mathbf n$ with $\\mathbf n=(x,y,z)$.",
+          "solution": "$(x^3,y^3,z^3)\\cdot(x,y,z)=x^4+y^4+z^4$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute the surface side $\\oiint_S\\mathbf F\\cdot\\mathbf n\\,dS$ directly.",
+          "answer": { "type": "decimal", "value": 7.5398223686155035, "display": "12π/5 ≈ 7.53982" },
+          "hint": "By symmetry the three fourth-power terms contribute equally; integrate one over the sphere.",
+          "hint2": "$\\oiint_S(x^4+y^4+z^4)\\,dS$; use spherical parametrisation.",
+          "solution": "$\\iint_Sx^4dS=\\int_0^{2\\pi}\\cos^4\\theta\\,d\\theta\\int_0^\\pi\\sin^5\\phi\\,d\\phi=\\frac{3\\pi}{4}\\cdot\\frac{16}{15}=\\frac{4\\pi}{5}$. Times $3$: $\\frac{12\\pi}{5}$ — matches the volume side ✓."
+        }
+      ]
+    },
+    {
+      "id": "calc-022",
+      "subject": "calculus",
+      "section": "calc-fourier-series",
+      "number": 2,
+      "title": "Fourier series of |x|",
+      "difficulty": "medium",
+      "statement": "Let $f(x)=|x|$ on $(-\\pi,\\pi)$, extended with period $2\\pi$. Use symmetry to find the Fourier series, and write the partial sum through the first cosine term. The plot shows the target (dashed) and the partial sum (solid).",
+      "given": [
+        { "label": "$f(x)$", "value": "|x| on (−π, π)" },
+        { "label": "Period", "value": "2π" }
+      ],
+      "assumptions": [
+        "Convention: $f\\sim\\frac{a_0}{2}+\\sum_{n\\ge1}(a_n\\cos nx+b_n\\sin nx)$, $a_n=\\frac1\\pi\\int_{-\\pi}^{\\pi}f\\cos nx\\,dx$, $b_n=\\frac1\\pi\\int_{-\\pi}^{\\pi}f\\sin nx\\,dx$."
+      ],
+      "visual": {
+        "type": "calculus",
+        "kind": "fourier",
+        "period": 6.283185307,
+        "a0": 3.141592654,
+        "an": [-1.273239545, 0, -0.141471061, 0, -0.050929582, 0, -0.025984481, 0],
+        "bn": [],
+        "fn": "abs(x)",
+        "xRange": [-3.14159265, 3.14159265]
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Is $f$ even, odd, or neither on $(-\\pi,\\pi)$?",
+          "answer": { "type": "choice", "value": "even", "options": ["even", "odd", "neither"], "display": "even" },
+          "hint": "Compare $f(-x)$ with $f(x)$.",
+          "hint2": "$|-x|=|x|$.",
+          "solution": "$f(-x)=|-x|=|x|=f(x)$: the function is even, so all $b_n=0$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute $a_0$.",
+          "answer": { "type": "decimal", "value": 3.141592653589793, "display": "π ≈ 3.14159" },
+          "hint": "Integrate the absolute value over the symmetric interval; symmetry doubles the half-interval.",
+          "hint2": "$a_0=\\frac1\\pi\\int_{-\\pi}^{\\pi}f(x)\\,dx$.",
+          "solution": "$a_0=\\frac2\\pi\\int_0^\\pi x\\,dx=\\frac2\\pi\\cdot\\frac{\\pi^2}{2}=\\pi$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute $a_1$.",
+          "answer": { "type": "decimal", "value": -1.2732395447351628, "display": "−4/π ≈ −1.27324" },
+          "hint": "Integrate by parts on the half-interval; only the boundary cosine survives.",
+          "hint2": "$a_n=\\frac2\\pi\\int_0^\\pi x\\cos(nx)\\,dx$.",
+          "solution": "$\\int_0^\\pi x\\cos nx\\,dx=\\left[\\frac{x\\sin nx}{n}+\\frac{\\cos nx}{n^2}\\right]_0^\\pi=\\frac{(-1)^n-1}{n^2}$. For $n=1$: $-2$, so $a_1=\\frac2\\pi(-2)=-\\frac4\\pi$."
+        },
+        {
+          "id": "l4",
+          "question": "Write the partial sum through the first cosine term (as an expression in $x$).",
+          "answer": { "type": "expression", "expr": "pi/2-(4/pi)*cos(x)", "variables": ["x"], "display": "π/2 − (4/π)cos x" },
+          "hint": "Combine the constant term with the first cosine coefficient.",
+          "hint2": "$S_1(x)=\\frac{a_0}{2}+a_1\\cos x$.",
+          "solution": "$S_1(x)=\\frac\\pi2-\\frac4\\pi\\cos x$. In general $a_n=\\frac{2((-1)^n-1)}{\\pi n^2}$: zero for even $n$, $-\\frac{4}{\\pi n^2}$ for odd $n$ — the series is $\\frac\\pi2-\\frac4\\pi\\left(\\cos x+\\frac{\\cos3x}{9}+\\frac{\\cos5x}{25}+\\cdots\\right)$."
+        }
+      ]
+    },
+    {
+      "id": "calc-023",
+      "subject": "calculus",
+      "section": "calc-fourier-series",
+      "number": 3,
+      "title": "A sawtooth of period 2",
+      "difficulty": "medium",
+      "statement": "Let $f(x)=x$ on $(0,2)$, extended periodically with period $2$. Compute its Fourier series (note the interval is not symmetric) and the partial sum through the second harmonic.",
+      "given": [
+        { "label": "$f(x)$", "value": "x on (0, 2)" },
+        { "label": "Period", "value": "2 (so L = 1)" }
+      ],
+      "assumptions": [
+        "Convention with $L=1$: $f\\sim\\frac{a_0}{2}+\\sum_{n\\ge1}\\left[a_n\\cos(n\\pi x/L)+b_n\\sin(n\\pi x/L)\\right]$, $a_n=\\frac1L\\int_0^{2L}f\\cos(n\\pi x/L)\\,dx$, $b_n=\\frac1L\\int_0^{2L}f\\sin(n\\pi x/L)\\,dx$."
+      ],
+      "visual": {
+        "type": "calculus",
+        "kind": "fourier",
+        "period": 2,
+        "a0": 2,
+        "an": [0, 0, 0, 0, 0, 0],
+        "bn": [-0.636619772, -0.318309886, -0.212206591, -0.159154943, -0.127323954, -0.106103295],
+        "fn": "x",
+        "xRange": [0, 2]
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute $a_0$.",
+          "answer": { "type": "decimal", "value": 2, "display": "2" },
+          "hint": "Average the ramp over one full period, then double.",
+          "hint2": "$a_0=\\frac{1}{L}\\int_{\\text{period}}f(x)\\,dx$.",
+          "solution": "$a_0=\\int_0^2x\\,dx=2$; the constant term is $a_0/2=1$, the ramp's mean."
+        },
+        {
+          "id": "l2",
+          "question": "Compute $a_1$.",
+          "answer": { "type": "decimal", "value": 0, "abs": 1e-9, "display": "0" },
+          "hint": "Integrate the ramp against a cosine over a full number of half-periods; boundary terms cancel.",
+          "hint2": "$a_n=\\frac1L\\int_{\\text{period}}f\\cos(n\\pi x/L)\\,dx$.",
+          "solution": "$a_n=\\int_0^2x\\cos(n\\pi x)\\,dx=\\left[\\frac{x\\sin(n\\pi x)}{n\\pi}+\\frac{\\cos(n\\pi x)}{(n\\pi)^2}\\right]_0^2=0$ for all $n\\ge1$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute $b_1$.",
+          "answer": { "type": "decimal", "value": -0.6366197723675814, "display": "−2/π ≈ −0.63662" },
+          "hint": "Integration by parts; the sine vanishes at both endpoints but the cosine term does not.",
+          "hint2": "$b_n=\\frac1L\\int_{\\text{period}}f\\sin(n\\pi x/L)\\,dx$.",
+          "solution": "$b_n=\\int_0^2x\\sin(n\\pi x)\\,dx=\\left[-\\frac{x\\cos(n\\pi x)}{n\\pi}+\\frac{\\sin(n\\pi x)}{(n\\pi)^2}\\right]_0^2=-\\frac{2}{n\\pi}$. So $b_1=-\\frac2\\pi\\approx-0.63662$."
+        },
+        {
+          "id": "l4",
+          "question": "Write the partial sum through the second harmonic (as an expression in $x$).",
+          "answer": { "type": "expression", "expr": "1-(2/pi)*sin(pi*x)-(1/pi)*sin(2*pi*x)", "variables": ["x"], "display": "1 − (2/π)sin(πx) − (1/π)sin(2πx)" },
+          "hint": "Add the mean and the first two sine terms; the second coefficient is half the first in magnitude.",
+          "hint2": "$S_2(x)=\\frac{a_0}{2}+b_1\\sin(\\pi x)+b_2\\sin(2\\pi x)$.",
+          "solution": "$b_2=-\\frac1\\pi$, so $S_2(x)=1-\\frac2\\pi\\sin(\\pi x)-\\frac1\\pi\\sin(2\\pi x)$. The full series is $1-\\frac2\\pi\\sum_{n\\ge1}\\frac{\\sin(n\\pi x)}{n}$."
+        }
+      ]
+    },
+    {
+      "id": "calc-024",
+      "subject": "calculus",
+      "section": "calc-fourier-series",
+      "number": 4,
+      "title": "Half-range cosine series of x²",
+      "difficulty": "hard",
+      "statement": "Expand $f(x)=x^2$ on $(0,\\pi)$ in a half-range cosine series (even extension, period $2\\pi$). Compute $a_0$, $a_1$, $a_2$ and the partial sum through $\\cos2x$.",
+      "given": [
+        { "label": "$f(x)$", "value": "x² on (0, π)" },
+        { "label": "Extension", "value": "even, period 2π" }
+      ],
+      "assumptions": [
+        "Half-range cosine convention: $f\\sim\\frac{a_0}{2}+\\sum_{n\\ge1}a_n\\cos(nx)$ with $a_n=\\frac2\\pi\\int_0^\\pi f(x)\\cos(nx)\\,dx$ (including $n=0$)."
+      ],
+      "visual": {
+        "type": "calculus",
+        "kind": "fourier",
+        "period": 6.283185307,
+        "a0": 6.579736267,
+        "an": [-4, 1, -0.444444444, 0.25, -0.16, 0.111111111],
+        "bn": [],
+        "fn": "x^2",
+        "xRange": [0, 3.14159265]
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute $a_0$.",
+          "answer": { "type": "decimal", "value": 6.579736267392906, "display": "2π²/3 ≈ 6.57974" },
+          "hint": "Integrate the square over the half-interval with the half-range prefactor.",
+          "hint2": "The half-range cosine coefficient formula with $n=0$.",
+          "solution": "$a_0=\\frac2\\pi\\int_0^\\pi x^2dx=\\frac2\\pi\\cdot\\frac{\\pi^3}{3}=\\frac{2\\pi^2}{3}$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute $a_1$.",
+          "answer": { "type": "decimal", "value": -4, "display": "−4" },
+          "hint": "Integrate by parts twice; boundary sines vanish and cosines alternate.",
+          "hint2": "$a_n=\\frac2\\pi\\int_0^\\pi f(x)\\cos(nx)\\,dx$.",
+          "solution": "$\\int_0^\\pi x^2\\cos nx\\,dx=\\left[\\frac{x^2\\sin nx}{n}+\\frac{2x\\cos nx}{n^2}-\\frac{2\\sin nx}{n^3}\\right]_0^\\pi=\\frac{2\\pi(-1)^n}{n^2}$. So $a_n=\\frac{4(-1)^n}{n^2}$; $a_1=-4$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute $a_2$.",
+          "answer": { "type": "decimal", "value": 1, "display": "1" },
+          "hint": "Use the general coefficient formula at the second harmonic; the sign flips.",
+          "hint2": "$a_n=\\frac2\\pi\\int_0^\\pi x^2\\cos(nx)\\,dx$.",
+          "solution": "$a_2=\\frac{4(-1)^2}{4}=1$."
+        },
+        {
+          "id": "l4",
+          "question": "Write the partial sum through $\\cos2x$ (as an expression in $x$).",
+          "answer": { "type": "expression", "expr": "pi^2/3-4*cos(x)+cos(2*x)", "variables": ["x"], "display": "π²/3 − 4cos x + cos 2x" },
+          "hint": "Assemble the constant term and the two cosine terms.",
+          "hint2": "$S_2(x)=\\frac{a_0}{2}+a_1\\cos x+a_2\\cos2x$.",
+          "solution": "$S_2(x)=\\frac{\\pi^2}{3}-4\\cos x+\\cos2x$. At $x=\\pi$ the full series gives $\\frac{\\pi^2}{3}+4\\sum\\frac1{n^2}=\\pi^2$, recovering $\\sum1/n^2=\\pi^2/6$."
+        }
+      ]
+    },
+    {
+      "id": "calc-025",
+      "subject": "calculus",
+      "section": "calc-fourier-series",
+      "number": 5,
+      "title": "Half-range cosine series of sin x",
+      "difficulty": "hard",
+      "statement": "Expand $f(x)=\\sin x$ on $(0,\\pi)$ in a half-range cosine series. The extension is the rectified sine $|\\sin x|$. Find $a_0$, $a_1$, $a_2$ and the partial sum through the first nonzero cosine term.",
+      "given": [
+        { "label": "$f(x)$", "value": "sin x on (0, π)" },
+        { "label": "Extension", "value": "even, period 2π (= |sin x|)" }
+      ],
+      "assumptions": [
+        "Half-range cosine convention: $a_n=\\frac2\\pi\\int_0^\\pi f(x)\\cos(nx)\\,dx$, series $\\frac{a_0}{2}+\\sum_{n\\ge1}a_n\\cos nx$.",
+        "The even periodic extension of $\\sin x$ from $(0,\\pi)$ is $|\\sin x|$."
+      ],
+      "visual": {
+        "type": "calculus",
+        "kind": "fourier",
+        "period": 6.283185307,
+        "a0": 1.273239545,
+        "an": [0, -0.424413182, 0, -0.084882636, 0, -0.036378273, 0, -0.020210151],
+        "bn": [],
+        "fn": "sin(x)",
+        "xRange": [0, 3.14159265]
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute $a_0$.",
+          "answer": { "type": "decimal", "value": 1.2732395447351628, "display": "4/π ≈ 1.27324" },
+          "hint": "The integral of sine over a half-period is elementary.",
+          "hint2": "$a_0=\\frac2\\pi\\int_0^\\pi f(x)\\,dx$.",
+          "solution": "$a_0=\\frac2\\pi\\int_0^\\pi\\sin x\\,dx=\\frac2\\pi\\cdot2=\\frac4\\pi$."
+        },
+        {
+          "id": "l2",
+          "question": "Compute $a_1$.",
+          "answer": { "type": "decimal", "value": 0, "abs": 1e-9, "display": "0" },
+          "hint": "The product-to-sum identity turns the integrand into a single sine over a full period.",
+          "hint2": "$a_1=\\frac2\\pi\\int_0^\\pi\\sin x\\cos x\\,dx$.",
+          "solution": "$\\sin x\\cos x=\\frac12\\sin2x$, whose integral over $(0,\\pi)$ is $0$. So $a_1=0$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute $a_2$.",
+          "answer": { "type": "decimal", "value": -0.4244131815783876, "display": "−4/(3π) ≈ −0.42441" },
+          "hint": "Use product-to-sum; for this harmonic both resulting cosines evaluate to the same boundary value.",
+          "hint2": "$\\sin x\\cos nx=\\frac{\\sin((n+1)x)-\\sin((n-1)x)}{2}$.",
+          "solution": "$a_2=\\frac2\\pi\\int_0^\\pi\\sin x\\cos2x\\,dx=\\frac2\\pi\\cdot\\frac{2}{1-4}=-\\frac{4}{3\\pi}$. In general $a_n=\\frac{2(1+(-1)^n)}{\\pi(1-n^2)}$ for $n\\ne1$: only even harmonics survive, $a_{2k}=-\\frac{4}{\\pi(4k^2-1)}$."
+        },
+        {
+          "id": "l4",
+          "question": "Write the partial sum through the first nonzero cosine term (as an expression in $x$).",
+          "answer": { "type": "expression", "expr": "2/pi-(4/(3*pi))*cos(2*x)", "variables": ["x"], "display": "2/π − (4/(3π))cos 2x" },
+          "hint": "Combine the constant term with the first nonzero cosine term.",
+          "hint2": "$S(x)=\\frac{a_0}{2}+a_2\\cos2x$.",
+          "solution": "$S(x)=\\frac2\\pi-\\frac{4}{3\\pi}\\cos2x$. The full series: $|\\sin x|=\\frac2\\pi-\\frac4\\pi\\sum_{k\\ge1}\\frac{\\cos2kx}{4k^2-1}$."
+        }
+      ]
+    },
+    {
+      "id": "calc-026",
+      "subject": "calculus",
+      "section": "calc-fourier-transform",
+      "number": 1,
+      "title": "Transform of a rectangular pulse",
+      "difficulty": "medium",
+      "statement": "Let $f(t)=1$ for $|t|<1$ and $0$ otherwise. Using the convention $\\hat f(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}\\,dt$, find $\\hat f(0)$, the full transform, its first positive zero, and $\\hat f(1)$.",
+      "given": [
+        { "label": "$f(t)$", "value": "1 for |t| < 1, else 0" }
+      ],
+      "assumptions": [
+        "Convention: $\\hat f(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}\\,dt$; inverse $f(t)=\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}\\hat f(\\omega)e^{i\\omega t}\\,d\\omega$.",
+        "$f$ is real and even, so $\\hat f$ is real and even."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute $\\hat f(0)$.",
+          "answer": { "type": "decimal", "value": 2, "display": "2" },
+          "hint": "At zero frequency the exponential is unity.",
+          "hint2": "$\\hat f(0)=\\int_{-\\infty}^{\\infty}f(t)\\,dt$.",
+          "solution": "$\\hat f(0)=\\int_{-1}^11\\,dt=2$, the pulse area."
+        },
+        {
+          "id": "l2",
+          "question": "Find $\\hat f(\\omega)$ as an expression in $\\omega$ (use variable name w).",
+          "answer": { "type": "expression", "expr": "2*sin(w)/w", "variables": ["w"], "display": "2sin(ω)/ω" },
+          "hint": "Integrate the complex exponential over the pulse; the imaginary part cancels by symmetry.",
+          "hint2": "$\\hat f(\\omega)=\\int f(t)e^{-i\\omega t}\\,dt$ evaluated over the pulse.",
+          "solution": "$\\hat f(\\omega)=\\int_{-1}^1e^{-i\\omega t}dt=\\frac{e^{i\\omega}-e^{-i\\omega}}{i\\omega}=\\frac{2\\sin\\omega}{\\omega}$ (and $\\hat f(0)=2$ by continuity)."
+        },
+        {
+          "id": "l3",
+          "question": "Find the first positive zero of $\\hat f$.",
+          "answer": { "type": "decimal", "value": 3.141592653589793, "display": "π ≈ 3.14159" },
+          "hint": "The transform vanishes when the sine factor first does, away from the origin.",
+          "hint2": "Solve $\\sin\\omega=0$ for the smallest positive root.",
+          "solution": "$\\frac{2\\sin\\omega}{\\omega}=0\\iff\\sin\\omega=0$ ($\\omega\\ne0$); first positive zero $\\omega=\\pi$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute $\\hat f(1)$.",
+          "answer": { "type": "decimal", "value": 1.682941969615793, "display": "2sin(1) ≈ 1.68294" },
+          "hint": "Evaluate the sinc-shaped transform at unit frequency.",
+          "hint2": "Substitute the given frequency into the transform found earlier.",
+          "solution": "$\\hat f(1)=2\\sin1\\approx1.68294$."
+        }
+      ]
+    },
+    {
+      "id": "calc-027",
+      "subject": "calculus",
+      "section": "calc-fourier-transform",
+      "number": 2,
+      "title": "Transform of a two-sided exponential",
+      "difficulty": "hard",
+      "statement": "Let $f(t)=e^{-|t|}$. With $\\hat f(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}\\,dt$, determine the symmetry of $\\hat f$, compute $\\hat f(0)$ and the full transform, and verify the inversion formula at $t=0$ by integrating $\\hat f$ over all frequencies.",
+      "given": [
+        { "label": "$f(t)$", "value": "e^(−|t|)" }
+      ],
+      "assumptions": [
+        "Convention: $\\hat f(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}\\,dt$, inverse $f(t)=\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}\\hat f(\\omega)e^{i\\omega t}\\,d\\omega$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What symmetry does $\\hat f$ have?",
+          "answer": { "type": "choice", "value": "real and even", "options": ["real and even", "imaginary and odd", "neither real nor even"], "display": "real and even" },
+          "hint": "Real inputs with mirror symmetry produce transforms with a predictable symmetry.",
+          "hint2": "Split $e^{-i\\omega t}$ into cosine and sine parts and use the symmetry of $f$.",
+          "solution": "$f$ is real and even; the sine part integrates to zero, leaving $\\hat f(\\omega)=2\\int_0^\\infty e^{-t}\\cos\\omega t\\,dt$, real and even."
+        },
+        {
+          "id": "l2",
+          "question": "Compute $\\hat f(0)$.",
+          "answer": { "type": "decimal", "value": 2, "display": "2" },
+          "hint": "Zero frequency gives the total area under the two-sided exponential.",
+          "hint2": "$\\hat f(0)=\\int_{-\\infty}^{\\infty}f(t)\\,dt$.",
+          "solution": "$\\hat f(0)=2\\int_0^\\infty e^{-t}dt=2$."
+        },
+        {
+          "id": "l3",
+          "question": "Find $\\hat f(\\omega)$ as an expression in $\\omega$ (use variable name w).",
+          "answer": { "type": "expression", "expr": "2/(1+w^2)", "variables": ["w"], "display": "2/(1+ω²)" },
+          "hint": "Split the integral at the origin; each half is an exponential times a cosine, a standard Laplace-type integral.",
+          "hint2": "$\\hat f(\\omega)=2\\int_0^\\infty e^{-t}\\cos(\\omega t)\\,dt$.",
+          "solution": "$\\int_0^\\infty e^{-t}\\cos\\omega t\\,dt=\\frac{1}{1+\\omega^2}$ (integrate by parts twice, or take the real part of $\\int_0^\\infty e^{-(1-i\\omega)t}dt=\\frac1{1-i\\omega}$). Doubling: $\\hat f(\\omega)=\\frac{2}{1+\\omega^2}$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute $\\int_{-\\infty}^{\\infty}\\hat f(\\omega)\\,d\\omega$ (the inversion check at $t=0$).",
+          "answer": { "type": "decimal", "value": 6.283185307179586, "display": "2π ≈ 6.28319" },
+          "hint": "Inversion at the origin says the frequency integral reproduces the time value there, up to the convention's constant.",
+          "hint2": "The inversion formula at $t=0$, rearranged for the frequency integral.",
+          "solution": "$f(0)=1$, so $\\int\\hat f\\,d\\omega=2\\pi$. Direct check: $\\int_{-\\infty}^\\infty\\frac{2}{1+\\omega^2}d\\omega=2[\\arctan\\omega]_{-\\infty}^\\infty=2\\pi$ ✓."
+        }
+      ]
+    },
+    {
+      "id": "calc-028",
+      "subject": "calculus",
+      "section": "calc-fourier-transform",
+      "number": 3,
+      "title": "Transform of a Gaussian",
+      "difficulty": "hard",
+      "statement": "Let $f(t)=e^{-t^2}$. With $\\hat f(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}\\,dt$, compute $\\hat f(0)$, the full transform (complete the square), $\\hat f(2)$, and check inversion at the origin.",
+      "given": [
+        { "label": "$f(t)$", "value": "e^(−t²)" }
+      ],
+      "assumptions": [
+        "Convention: $\\hat f(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}\\,dt$, inverse $f(t)=\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}\\hat f(\\omega)e^{i\\omega t}\\,d\\omega$.",
+        "Gaussian integral: $\\int_{-\\infty}^{\\infty}e^{-u^2}\\,du=\\sqrt\\pi$."
+      ],
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute $\\hat f(0)$.",
+          "answer": { "type": "decimal", "value": 1.772453850905516, "display": "√π ≈ 1.77245" },
+          "hint": "Zero frequency reduces to the Gaussian integral.",
+          "hint2": "$\\hat f(0)=\\int_{-\\infty}^{\\infty}e^{-t^2}\\,dt$.",
+          "solution": "$\\hat f(0)=\\sqrt\\pi\\approx1.77245$."
+        },
+        {
+          "id": "l2",
+          "question": "Find $\\hat f(\\omega)$ as an expression in $\\omega$ (use variable name w).",
+          "answer": { "type": "expression", "expr": "sqrt(pi)*exp(-w^2/4)", "variables": ["w"], "display": "√π·e^(−ω²/4)" },
+          "hint": "Complete the square in the exponent; the shift is imaginary but the Gaussian integral is unchanged.",
+          "hint2": "$-t^2-i\\omega t=-(t+i\\omega/2)^2-\\omega^2/4$.",
+          "solution": "$-t^2-i\\omega t=-(t+\\frac{i\\omega}{2})^2-\\frac{\\omega^2}{4}$, so $\\hat f(\\omega)=e^{-\\omega^2/4}\\int e^{-(t+i\\omega/2)^2}dt=\\sqrt\\pi e^{-\\omega^2/4}$ (contour shift justified by decay)."
+        },
+        {
+          "id": "l3",
+          "question": "Compute $\\hat f(2)$.",
+          "answer": { "type": "decimal", "value": 0.6520493321732922, "display": "√π/e ≈ 0.65205" },
+          "hint": "At this frequency the exponent's quarter-square is unity.",
+          "hint2": "Evaluate the transform found earlier at the given frequency.",
+          "solution": "$\\hat f(2)=\\sqrt\\pi e^{-1}=\\sqrt\\pi/e\\approx0.65205$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute $\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}\\hat f(\\omega)\\,d\\omega$ (the inversion check at $t=0$).",
+          "answer": { "type": "decimal", "value": 1, "display": "1" },
+          "hint": "Integrate the Gaussian transform over all frequencies and apply the inversion prefactor.",
+          "hint2": "The inversion formula evaluated at the origin.",
+          "solution": "$\\int\\hat f\\,d\\omega=\\sqrt\\pi\\int e^{-\\omega^2/4}d\\omega=\\sqrt\\pi\\cdot2\\sqrt\\pi=2\\pi$; dividing by $2\\pi$ gives $1=f(0)$ ✓."
+        }
+      ]
     }
   ]
 }

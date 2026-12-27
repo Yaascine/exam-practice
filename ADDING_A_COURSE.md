@@ -46,7 +46,37 @@ See `schema/problem.schema.json` for the full contract.
   `abs` tolerance for near-zero, `display`, optional `mistakes` detectors.
 - `integer` — exact; optional `width` for binary/BCD digit counts.
 - `choice` — `value` + `options` (case-insensitive).
-- `multi` — several named `parts`, each a decimal/integer/choice.
+- `multi` — several named `parts`, each a decimal/integer/choice/expression.
+- `boolean` — `expr` (single-letter vars, juxtaposition=AND, `'`=NOT, `+`=OR,
+  `^`=XOR); checked by full truth-table equivalence. `minimal`+`literals` also
+  checks the literal count.
+- `expression` — `expr` in `variables`; checked by value agreement at many
+  sample points (optional per-var `domain`).
+- `sequence` — `values` (exact order, flexible separators); `alternatives` for
+  valid tie orders.
+- `complexity` — `value` like `O(n log n)`; accepts `lg`/`log2`/`ln`, `n²`/`n*n`,
+  `Θ`/`Ω`.
+- `vector` — `components`, each a decimal/expression/integer; per-component
+  feedback names the wrong one.
+
+## Visual kinds (optional `visual` field)
+
+- `{type:'circuit', circuit}` — drawn circuits: `nmos-divider-bias` (with
+  small-signal toggle), `ce-stage`. Add more topologies in
+  `src/components/circuit/CircuitView.tsx`. Omit `visual` for undrawn circuits.
+- `{type:'dld', kind}` — `truth-table` (vars, rows, outputs, revealLevel),
+  `kmap` (vars 2/3/4, minterms, dontcares, groups, revealLevel), `state-diagram`
+  (states, transitions, inputSequence, start), `gates` (inputs, gates, output),
+  `timing` (signals).
+- `{type:'calculus', kind}` — `fourier` (period, a0, an, bn, fn, xRange),
+  `surface3d` (fn, xRange, yRange), `curve3d` (rx, ry, rz, tRange).
+- `{type:'dsa', kind}` — `array` (steps, revealLevel), `graph` (nodes, edges,
+  order, revealLevel), `recursion-tree` (tree), `hash` (buckets, entries).
+- `{type:'ai', kind}` — `network` (layers, weights, values, labels, revealLevel),
+  `scatter` (points, centroids, revealLevel).
+
+`revealLevel` hides the answer-bearing part of a visual until that level is
+solved, so a visual never gives away an unanswered level.
 
 ## Verify before shipping
 

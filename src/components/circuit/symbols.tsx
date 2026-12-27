@@ -88,6 +88,23 @@ export function Nmos({ x, y }: { x: number; y: number }) {
   );
 }
 
+/**
+ * NPN BJT at (x, y) = base-plate centre. Base plate at x, bar at x+12,
+ * collector lead top-right (x+40, y-24), emitter lead bottom-right
+ * (x+40, y+24) with the arrow pointing OUT (NPN).
+ */
+export function Npn({ x, y }: { x: number; y: number }) {
+  return (
+    <g stroke="currentColor" strokeWidth="1.5" fill="none">
+      <line x1={x} y1={y - 20} x2={x} y2={y + 20} />
+      <line x1={x + 12} y1={y - 18} x2={x + 12} y2={y + 18} />
+      <path d={`M ${x + 12} ${y - 8} L ${x + 40} ${y - 20} L ${x + 40} ${y - 24}`} />
+      <path d={`M ${x + 12} ${y + 8} L ${x + 40} ${y + 20} L ${x + 40} ${y + 24}`} />
+      <path d={`M ${x + 30} ${y + 16} l 8 1 l -5 -7 Z`} fill="currentColor" stroke="none" />
+    </g>
+  );
+}
+
 /** Downward current arrow with label, drawn beside a branch. */
 export function CurrentArrow({ x, y }: { x: number; y: number }) {
   return (

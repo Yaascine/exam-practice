@@ -9,6 +9,7 @@ import {
   CapV,
   CapH,
   Nmos,
+  Npn,
   CurrentArrow,
   Label
 } from './symbols';
@@ -186,6 +187,63 @@ function NmosDividerBiasSmallSignal({ solved }: { solved: Set<string> }) {
   );
 }
 
+function CeStage({ params }: { params: Record<string, number> }) {
+  const fmt = (v: number, unit: string) => {
+    if (v === undefined) return '';
+    const a = Math.abs(v);
+    const scale = a >= 1e6 ? 1e6 : a >= 1e3 ? 1e3 : 1;
+    const pre = scale === 1e6 ? 'M' : scale === 1e3 ? 'k' : '';
+    return `${parseFloat((v / scale).toPrecision(4))} ${pre}${unit}`;
+  };
+  const { VCC = 10, R1 = 40000, R2 = 10000, RC = 4000, RE = 1000 } = params;
+  return (
+    <svg viewBox="0 0 440 340" role="img" aria-label="Common-emitter stage with voltage-divider bias" className="circuit-svg">
+      <title>BJT common-emitter stage: R1/R2 base divider, RC in the collector, RE in the emitter (bypassed), input through C1, output at the collector.</title>
+      <Wire d="M 120 30 L 240 30" />
+      <SupplyArrow x={180} y={30} />
+      <Sub x={180} y={12} main="V" sub="CC" rest={` = ${fmt(VCC, 'V')}`} anchor="middle" />
+      <ResistorV x={120} y1={30} y2={170} />
+      <Sub x={100} y={92} main="R" sub="1" anchor="end" />
+      <Label x={100} y={108} anchor="end">{fmt(R1, 'Ω')}</Label>
+      <ResistorV x={120} y1={170} y2={300} />
+      <Sub x={100} y={228} main="R" sub="2" anchor="end" />
+      <Label x={100} y={244} anchor="end">{fmt(R2, 'Ω')}</Label>
+      <Ground x={120} y={300} />
+      <Dot x={120} y={170} />
+      <Terminal x={30} y={170} />
+      <Sub x={30} y={150} main="v" sub="in" anchor="middle" />
+      <Wire d="M 33 170 L 60 170" />
+      <CapH x={64} y={170} />
+      <Wire d="M 68 170 L 120 170" />
+      <Sub x={64} y={146} main="C" sub="1" anchor="middle" />
+      <Wire d="M 120 170 L 200 170" />
+      <Npn x={200} y={170} />
+      <Sub x={256} y={172} main="Q" sub="1" />
+      <ResistorV x={240} y1={30} y2={120} />
+      <Sub x={258} y={68} main="R" sub="C" />
+      <Label x={258} y={84}>{fmt(RC, 'Ω')}</Label>
+      <Wire d="M 240 120 L 240 146" />
+      <Dot x={240} y={120} />
+      <Wire d="M 240 120 L 330 120" />
+      <Terminal x={330} y={120} />
+      <Sub x={330} y={100} main="v" sub="out" anchor="middle" />
+      <Wire d="M 240 194 L 240 230" />
+      <Dot x={240} y={230} />
+      <ResistorV x={240} y1={230} y2={300} />
+      <Sub x={222} y={258} main="R" sub="E" anchor="end" />
+      <Label x={222} y={274} anchor="end">{fmt(RE, 'Ω')}</Label>
+      <Ground x={240} y={300} />
+      <Wire d="M 240 230 L 300 230" />
+      <Wire d="M 300 230 L 300 248" />
+      <CapV x={300} y={252} />
+      <Wire d="M 300 256 L 300 300" />
+      <Wire d="M 300 300 L 240 300" />
+      <Sub x={322} y={250} main="C" sub="E" />
+      <Label x={322} y={266} size={10}>bypass</Label>
+    </svg>
+  );
+}
+
 export function CircuitView({
   circuit,
   params,
@@ -196,30 +254,25 @@ export function CircuitView({
   solved: Set<string>;
 }) {
   const [smallSignal, setSmallSignal] = useState(false);
+  if (circuit === 'ce-stage') {
+    return (
+      <div className="circuit-wrap">
+        <CeStage params={params} />
+      </div>
+    );
+  }
   if (circuit !== 'nmos-divider-bias') return null;
   return (
     <div className="circuit-wrap">
       <div className="circuit-toggle">
-        <button
-          type="button"
-          className={`chip-btn ${!smallSignal ? 'active' : ''}`}
-          onClick={() => setSmallSignal(false)}
-        >
+        <button type="button" className={`chip-btn ${!smallSignal ? 'active' : ''}`} onClick={() => setSmallSignal(false)}>
           DC + AC circuit
         </button>
-        <button
-          type="button"
-          className={`chip-btn ${smallSignal ? 'active' : ''}`}
-          onClick={() => setSmallSignal(true)}
-        >
+        <button type="button" className={`chip-btn ${smallSignal ? 'active' : ''}`} onClick={() => setSmallSignal(true)}>
           Small-signal view
         </button>
       </div>
-      {smallSignal ? (
-        <NmosDividerBiasSmallSignal solved={solved} />
-      ) : (
-        <NmosDividerBias params={params} solved={solved} />
-      )}
+      {smallSignal ? <NmosDividerBiasSmallSignal solved={solved} /> : <NmosDividerBias params={params} solved={solved} />}
     </div>
   );
 }

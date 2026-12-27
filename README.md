@@ -32,13 +32,24 @@ instant feedback, free hints, and nothing ever locked.
 
 ## Features live now
 
-Home progress cards · subject/section pages · level flow · mistake detection ·
-light/dark · phone-first responsive · offline after first visit (PWA) · progress
-saved on device with export/import · XP · report-a-mistake (prefilled GitHub issue).
+Home progress cards + exam dates with a daily target · subject/section pages ·
+**question grid** with section/difficulty/status filters · **search** ·
+**bookmarks** · **random unsolved** · level flow with mistake detection ·
+**mistakes list** with 1/3/7-day spaced review · **Exam Paper mode** (timed, no
+hints, graded at the end with a weak-section breakdown) · **Print/PDF** (clean A4
+question paper + separate solution paper, fully offline) · **formula sheet** ·
+**scientific calculator** · **scratchpad** · light/dark · phone-first responsive ·
+offline after first visit (PWA) · progress export/import · XP + daily streak ·
+boss levels · report-a-mistake (prefilled GitHub issue).
 
-Coming in later rounds: question grid, search, bookmarks, random unsolved,
-mistakes list with spaced repetition, Exam Paper mode, Print/PDF, new-numbers,
-formula sheet, calculator, scratchpad, exam dates.
+## Visuals
+
+Circuits (SVG symbol library, DC + small-signal views) · DLD truth tables,
+K-maps, state diagrams with a clock button, interactive gate schematics, timing
+diagrams · calculus Fourier partial-sum slider and rotatable Three.js
+curves/surfaces · DSA step-through arrays, graphs, recursion trees, hash tables ·
+AI networks with edge weights and scatter/cluster plots. Visuals never reveal an
+unanswered level.
 
 ## Screenshots
 

@@ -4,7 +4,7 @@
       "id": "mic-001",
       "subject": "microelectronics",
       "section": "mic-bipolar-vs-mos",
-      "number": 1,
+      "number": 2,
       "title": "NMOS voltage-divider bias: the full walk-through",
       "difficulty": "medium",
       "statement": "An NMOS transistor is biased by a voltage divider. The input signal is coupled to the gate through a large capacitor $C_1$, and the output is taken at the drain. $R_S$ is fully bypassed for AC by a large capacitor $C_S$. Work through the DC operating point, then the small-signal gain, then push the design to its limit.",
@@ -137,6 +137,2053 @@
           "hint": "How low can the drain go relative to the gate?",
           "hint2": "At the edge of saturation $V_D = V_G - V_t$; set $V_{DD} - I_D R_D$ equal to that.",
           "solution": "In saturation $I_D$ is set by $V_{GS}$, so it stays 0.5 mA as $R_D$ changes (with $r_o$ neglected).\nSaturation requires $V_{DS} \\ge V_{OV}$, i.e. $V_D \\ge V_S + V_{OV} = V_G - V_t = 4 - 1 = 3$ V.\nAt the boundary: $V_{DD} - I_D R_{D,max} = 3$ V, so $R_{D,max} = (10-3)/(0.5\\text{ mA}) = 14$ kΩ."
+        }
+      ]
+    },
+    {
+      "id": "mic-002",
+      "subject": "microelectronics",
+      "section": "mic-bjt-model",
+      "number": 1,
+      "title": "Building the hybrid-π model from a bias point",
+      "difficulty": "easy",
+      "statement": "An npn transistor is held in forward active by an ideal collector current source. Build its small-signal model piece by piece, then find the largest voltage gain the device itself can deliver.",
+      "given": [
+        { "label": "$I_C$ (set by ideal current source)", "value": "1 mA" },
+        { "label": "$\\beta$", "value": "100" },
+        { "label": "$V_A$ (Early voltage)", "value": "50 V" },
+        { "label": "$V_{CE}$ (bias)", "value": "1 V" },
+        { "label": "$V_T$", "value": "26 mV" }
+      ],
+      "assumptions": [
+        "Forward active: $V_{CE} = 1$ V is well above $V_{CE,sat} \\approx 0.2$ V.",
+        "$g_m = I_C/V_T$, $r_\\pi = \\beta/g_m$, $r_o = V_A/I_C$.",
+        "The ideal bias current source is an AC open circuit."
+      ],
+      "params": { "IC": 0.001, "beta": 100, "VA": 50, "VT": 0.026, "VCE": 1 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the transconductance $g_m$.",
+          "answer": { "type": "decimal", "value": 0.03846153846, "unit": "S", "display": "38.5 mS" },
+          "hint": "Transconductance ties the bias current to the thermal voltage.",
+          "hint2": "$g_m = I_C/V_T$.",
+          "solution": "$g_m = I_C/V_T = (1\\text{ mA})/(26\\text{ mV}) = 38.46$ mS.\nThis is the slope of the exponential $I_C$–$V_{BE}$ characteristic at the bias point."
+        },
+        {
+          "id": "l2",
+          "question": "Find the base-emitter small-signal resistance $r_\\pi$.",
+          "answer": { "type": "decimal", "value": 2600, "unit": "Ω", "display": "2.6 kΩ" },
+          "hint": "The input resistance at the base is the current gain divided by the transconductance.",
+          "hint2": "$r_\\pi = \\beta/g_m$.",
+          "solution": "$r_\\pi = \\beta/g_m = 100/(38.46\\text{ mS}) = 2.6$ kΩ.\nEquivalently $r_\\pi = \\beta V_T/I_C$: a small base current controls a much larger collector current."
+        },
+        {
+          "id": "l3",
+          "question": "Find the output resistance $r_o$ due to the Early effect.",
+          "answer": { "type": "decimal", "value": 50000, "unit": "Ω", "display": "50 kΩ" },
+          "hint": "The Early voltage sets the output resistance at this bias current.",
+          "hint2": "$r_o = V_A/I_C$.",
+          "solution": "$r_o = V_A/I_C = (50\\text{ V})/(1\\text{ mA}) = 50$ kΩ.\nBase-width modulation makes $I_C$ rise slightly with $V_{CE}$; $r_o$ models that slope."
+        },
+        {
+          "id": "l4",
+          "question": "Find the intrinsic gain $g_m r_o$ — the gain with an ideal current-source load.",
+          "answer": {
+            "type": "decimal",
+            "value": 1923.076923,
+            "display": "1923",
+            "mistakes": [
+              { "value": 100, "rel": 0.01, "message": "That is $\\beta = g_m r_\\pi$. The intrinsic gain uses $r_o$, not $r_\\pi$." }
+            ]
+          },
+          "hint": "What gain does the device give when its load is an ideal current source?",
+          "hint2": "Intrinsic gain $= g_m r_o = V_A/V_T$.",
+          "solution": "$g_m r_o = (38.46\\text{ mS})(50\\text{ k}\\Omega) = 1923$.\nNotice $g_m r_o = (I_C/V_T)(V_A/I_C) = V_A/V_T = 50/0.026$: the intrinsic gain is independent of bias current — a fundamental limit of the device."
+        }
+      ]
+    },
+    {
+      "id": "mic-031",
+      "subject": "microelectronics",
+      "section": "mic-bjt-model",
+      "number": 2,
+      "title": "Terminal currents: α, β and the base current",
+      "difficulty": "easy",
+      "statement": "An npn transistor in forward active carries a known emitter current. Relate the three terminal currents, then extract the transconductance.",
+      "given": [
+        { "label": "$\\beta$", "value": "99" },
+        { "label": "$I_E$", "value": "1 mA" },
+        { "label": "$V_{CE}$ (bias)", "value": "1 V" },
+        { "label": "$V_T$", "value": "26 mV" }
+      ],
+      "assumptions": [
+        "Forward active: $I_C = \\alpha I_E$ with $\\alpha = \\beta/(\\beta+1)$.",
+        "Kirchhoff: $I_E = I_C + I_B$.",
+        "$V_{CE} = 1$ V keeps the device out of saturation."
+      ],
+      "params": { "beta": 99, "IE": 0.001, "VT": 0.026, "VCE": 1 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find $\\alpha$, the fraction of emitter current that reaches the collector.",
+          "answer": { "type": "decimal", "value": 0.99, "display": "0.99" },
+          "hint": "Alpha is slightly less than unity; it follows from beta.",
+          "hint2": "$\\alpha = \\beta/(\\beta+1)$.",
+          "solution": "$\\alpha = \\beta/(\\beta+1) = 99/100 = 0.99$.\nOnly a small fraction of the carriers injected by the emitter recombine in the base."
+        },
+        {
+          "id": "l2",
+          "question": "Find the collector current $I_C$.",
+          "answer": { "type": "decimal", "value": 0.00099, "unit": "A", "display": "0.99 mA" },
+          "hint": "Use the fraction from the previous level.",
+          "hint2": "$I_C = \\alpha I_E$.",
+          "solution": "$I_C = \\alpha I_E = 0.99 \\times 1\\text{ mA} = 0.99$ mA."
+        },
+        {
+          "id": "l3",
+          "question": "Find the base current $I_B$.",
+          "answer": { "type": "decimal", "value": 0.00001, "unit": "A", "display": "10 µA" },
+          "hint": "The base supplies whatever the collector does not collect.",
+          "hint2": "$I_B = I_E/(\\beta+1)$.",
+          "solution": "$I_B = I_E/(\\beta+1) = 1\\text{ mA}/100 = 10$ µA.\nCheck: $I_C + I_B = 0.99\\text{ mA} + 0.01\\text{ mA} = 1\\text{ mA} = I_E$ ✓."
+        },
+        {
+          "id": "l4",
+          "question": "Find the transconductance $g_m$.",
+          "answer": { "type": "decimal", "value": 0.03807692308, "unit": "S", "display": "38.1 mS" },
+          "hint": "Transconductance depends on the collector current, not the emitter current.",
+          "hint2": "$g_m = I_C/V_T$.",
+          "solution": "$g_m = I_C/V_T = (0.99\\text{ mA})/(26\\text{ mV}) = 38.08$ mS.\nUsing $I_E$ instead would overestimate $g_m$ by one part in a hundred."
+        }
+      ]
+    },
+    {
+      "id": "mic-004",
+      "subject": "microelectronics",
+      "section": "mic-bjt-model",
+      "number": 3,
+      "title": "A BJT switch: does it saturate?",
+      "difficulty": "medium",
+      "statement": "An npn is used as a switch: the input drives the base through $R_B$, and the collector pulls a load resistor up to $V_{CC}$. Determine how hard the transistor is driven, what current actually flows, and the effective current gain.",
+      "given": [
+        { "label": "$V_{CC}$", "value": "5 V" },
+        { "label": "$R_C$", "value": "1 kΩ" },
+        { "label": "$R_B$", "value": "10 kΩ" },
+        { "label": "$V_{in}$ (high level)", "value": "5 V" },
+        { "label": "$\\beta$", "value": "100" },
+        { "label": "$V_{BE}$ (on)", "value": "0.7 V" },
+        { "label": "$V_{CE,sat}$", "value": "0.2 V" }
+      ],
+      "assumptions": [
+        "$V_{BE} = 0.7$ V in both forward active and saturation.",
+        "$V_{CE,sat} = 0.2$ V; emitter grounded.",
+        "Test the forward-active assumption and reject it if the circuit cannot support the resulting current."
+      ],
+      "params": { "VCC": 5, "RC": 1000, "RB": 10000, "VIN": 5, "beta": 100, "VBE": 0.7, "VCEsat": 0.2 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the base current $I_B$.",
+          "answer": { "type": "decimal", "value": 0.00043, "unit": "A", "display": "0.43 mA" },
+          "hint": "The base-emitter drop is fixed; the rest of the input voltage falls across the base resistor.",
+          "hint2": "$I_B = (V_{in}-V_{BE})/R_B$.",
+          "solution": "$I_B = (5 - 0.7)/10\\text{ k}\\Omega = 0.43$ mA."
+        },
+        {
+          "id": "l2",
+          "question": "If the transistor stayed in forward active, what collector current would flow?",
+          "answer": { "type": "decimal", "value": 0.043, "unit": "A", "display": "43 mA" },
+          "hint": "Apply the current gain to the base current — this is a hypothetical value to be tested.",
+          "hint2": "$I_C = \\beta I_B$.",
+          "solution": "$I_C = \\beta I_B = 100 \\times 0.43\\text{ mA} = 43$ mA.\nKeep this number only as a test: the collector circuit may not be able to supply it."
+        },
+        {
+          "id": "l3",
+          "question": "Find the maximum collector current the circuit can supply (collector voltage at $V_{CE,sat}$).",
+          "answer": {
+            "type": "decimal",
+            "value": 0.0048,
+            "unit": "A",
+            "display": "4.8 mA",
+            "mistakes": [
+              { "value": 0.005, "rel": 0.02, "message": "That assumes the collector falls all the way to 0 V. In saturation it stops at $V_{CE,sat} \\approx 0.2$ V." }
+            ]
+          },
+          "hint": "The collector resistor can only supply so much current before the collector voltage bottoms out.",
+          "hint2": "$I_{C,max} = (V_{CC}-V_{CE,sat})/R_C$.",
+          "solution": "$I_{C,max} = (5 - 0.2)/1\\text{ k}\\Omega = 4.8$ mA.\nThis is the most the collector branch can carry with the transistor fully on."
+        },
+        {
+          "id": "l4",
+          "question": "State the operating region with $V_{in}$ high.",
+          "answer": { "type": "choice", "value": "saturation", "options": ["forward active", "saturation", "cutoff"], "display": "saturation" },
+          "hint": "Compare the current the transistor wants to carry with the most the collector circuit can supply.",
+          "hint2": "If $\\beta I_B$ exceeds the maximum collector current, the device cannot stay in forward active.",
+          "solution": "The active-mode demand (43 mA) far exceeds what $R_C$ can supply (4.8 mA), so the collector voltage collapses to $V_{CE,sat} = 0.2$ V and both junctions become forward biased: the transistor is in saturation."
+        },
+        {
+          "id": "l5",
+          "question": "Find the forced beta, $I_C/I_B$, in this state.",
+          "answer": { "type": "decimal", "value": 11.1627907, "display": "11.2" },
+          "hint": "In this state the collector-to-base current ratio is set by the external circuit, not by the device.",
+          "hint2": "Forced $\\beta = I_C/I_B$ with the actual currents.",
+          "solution": "Forced $\\beta = 4.8\\text{ mA}/0.43\\text{ mA} = 11.2$.\nSince $11.2 \\ll \\beta = 100$, the switch is driven deep into saturation — good for a low on-voltage, at the cost of stored charge and slower turn-off."
+        }
+      ]
+    },
+    {
+      "id": "mic-003",
+      "subject": "microelectronics",
+      "section": "mic-bjt-model",
+      "number": 4,
+      "title": "How much does emitter degeneration boost a current source?",
+      "difficulty": "hard",
+      "statement": "An npn with a fixed base voltage and an emitter resistor acts as a current source. Find its bias current and small-signal parameters, then compute the resistance looking into the collector — and how low the collector voltage may fall before the device leaves forward active.",
+      "given": [
+        { "label": "$V_B$ (ideal source)", "value": "1.5 V" },
+        { "label": "$R_E$", "value": "800 Ω" },
+        { "label": "$\\beta$", "value": "100" },
+        { "label": "$V_A$", "value": "20 V" },
+        { "label": "$V_{BE}$", "value": "0.7 V" },
+        { "label": "$V_T$", "value": "26 mV" },
+        { "label": "$V_C$ (bias)", "value": "2 V" }
+      ],
+      "assumptions": [
+        "$V_{BE} = 0.7$ V; neglect the Early effect for the DC bias calculation.",
+        "Small signal: $r_o = V_A/I_C$, $g_m = I_C/V_T$, $r_\\pi = \\beta/g_m$.",
+        "Take the edge of forward active as $V_{BC} = 0$."
+      ],
+      "params": { "VB": 1.5, "RE": 800, "beta": 100, "VA": 20, "VBE": 0.7, "VT": 0.026, "VC": 2 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the collector bias current $I_C$.",
+          "answer": { "type": "decimal", "value": 0.000990099, "unit": "A", "display": "0.99 mA" },
+          "hint": "The emitter sits one diode drop below the base; the emitter resistor then sets the emitter current.",
+          "hint2": "$I_E = (V_B-V_{BE})/R_E$, then $I_C = \\alpha I_E$ with $\\alpha = \\beta/(\\beta+1)$.",
+          "solution": "$V_E = V_B - V_{BE} = 1.5 - 0.7 = 0.8$ V.\n$I_E = 0.8/800 = 1$ mA.\n$I_C = \\alpha I_E = \\frac{100}{101}(1\\text{ mA}) = 0.990$ mA."
+        },
+        {
+          "id": "l2",
+          "question": "Find $g_m$.",
+          "answer": { "type": "decimal", "value": 0.03808073115, "unit": "S", "display": "38.1 mS" },
+          "hint": "Use the collector current from the first level.",
+          "hint2": "$g_m = I_C/V_T$.",
+          "solution": "$g_m = I_C/V_T = (0.990\\text{ mA})/(26\\text{ mV}) = 38.08$ mS."
+        },
+        {
+          "id": "l3",
+          "question": "Find $r_o$.",
+          "answer": { "type": "decimal", "value": 20200, "unit": "Ω", "display": "20.2 kΩ" },
+          "hint": "The Early voltage divided by the bias current.",
+          "hint2": "$r_o = V_A/I_C$.",
+          "solution": "$r_o = V_A/I_C = 20\\text{ V}/0.990\\text{ mA} = 20.2$ kΩ."
+        },
+        {
+          "id": "l4",
+          "question": "Find the resistance looking into the collector (the current source's output resistance).",
+          "answer": {
+            "type": "decimal",
+            "value": 492500.2919,
+            "unit": "Ω",
+            "display": "492.5 kΩ",
+            "mistakes": [
+              { "value": 20200, "rel": 0.01, "message": "That is the bare $r_o$. Emitter degeneration multiplies it by roughly $1+g_m(R_E\\|r_\\pi)$." }
+            ]
+          },
+          "hint": "Seen from the collector, the emitter resistance is boosted by the device's gain before adding to $r_o$.",
+          "hint2": "$R_{out} = r_o[1+g_m(R_E\\|r_\\pi)] + (R_E\\|r_\\pi)$, with $r_\\pi = \\beta/g_m$.",
+          "solution": "$r_\\pi = \\beta/g_m = 100/38.08\\text{ mS} = 2626$ Ω.\n$R_E\\|r_\\pi = 800\\|2626 = 613.2$ Ω.\n$R_{out} = 20.2\\text{ k}\\Omega\\,[1 + (38.08\\text{ mS})(613.2\\text{ Ω})] + 613.2\\text{ Ω} = 492.5$ kΩ.\nDegeneration has boosted the output resistance by a factor of about 24 — this is why degenerated current sources are so stiff."
+        },
+        {
+          "id": "l5",
+          "boss": true,
+          "question": "Boss: find the lowest collector voltage that keeps the device in forward active.",
+          "answer": { "type": "decimal", "value": 1.5, "unit": "V", "display": "1.5 V" },
+          "hint": "How low can the collector go before the base-collector junction turns on?",
+          "hint2": "At the edge of forward active $V_{BC} = 0$, so the collector sits at the base voltage.",
+          "solution": "Forward active requires the base-collector junction not to be forward biased: $V_C \\ge V_B$.\n$V_{C,min} = V_B = 1.5$ V.\nBelow this the device enters saturation and the output resistance collapses — the current source stops being stiff. (The bias point $V_C = 2$ V has 0.5 V of margin.)"
+        }
+      ]
+    },
+    {
+      "id": "mic-005",
+      "subject": "microelectronics",
+      "section": "mic-impedance-dc",
+      "number": 1,
+      "title": "DC operating point of a stiff divider-biased BJT",
+      "difficulty": "easy",
+      "statement": "A four-resistor bias network sets the operating point of an npn stage. The divider is stiff, so base-current loading can be neglected. Find the bias point, confirm the region, and compute the power dissipated in the transistor.",
+      "given": [
+        { "label": "$V_{CC}$", "value": "12 V" },
+        { "label": "$R_1$ ($V_{CC}$ to base)", "value": "20 kΩ" },
+        { "label": "$R_2$ (base to ground)", "value": "10 kΩ" },
+        { "label": "$R_C$", "value": "2 kΩ" },
+        { "label": "$R_E$", "value": "1 kΩ" },
+        { "label": "$\\beta$", "value": "100" },
+        { "label": "$V_{BE}$", "value": "0.7 V" }
+      ],
+      "assumptions": [
+        "Stiff divider: neglect base-current loading (valid when $R_1\\|R_2 \\ll (\\beta+1)R_E$).",
+        "$I_C \\approx I_E$ since $\\beta$ is large.",
+        "$V_{BE} = 0.7$ V; forward active requires $V_{CE} > 0.2$ V."
+      ],
+      "params": { "VCC": 12, "R1": 20000, "R2": 10000, "RC": 2000, "RE": 1000, "beta": 100, "VBE": 0.7 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the base voltage $V_B$.",
+          "answer": { "type": "decimal", "value": 4, "unit": "V", "display": "4 V" },
+          "hint": "With no base current, the two bias resistors form an unloaded divider.",
+          "hint2": "$V_B = V_{CC} R_2/(R_1+R_2)$.",
+          "solution": "$V_B = 12 \\times \\frac{10}{20+10} = 4$ V.\nStiffness check: $R_1\\|R_2 = 6.67$ kΩ, while $(\\beta+1)R_E = 101$ kΩ — the divider resistance is far smaller, so neglecting base loading is justified."
+        },
+        {
+          "id": "l2",
+          "question": "Find the collector current $I_C$.",
+          "answer": { "type": "decimal", "value": 0.0033, "unit": "A", "display": "3.3 mA" },
+          "hint": "The emitter sits one diode drop below the base; the emitter resistor then sets the current.",
+          "hint2": "$I_E = (V_B-V_{BE})/R_E$, and $I_C \\approx I_E$.",
+          "solution": "$V_E = V_B - V_{BE} = 4 - 0.7 = 3.3$ V.\n$I_E = 3.3\\text{ V}/1\\text{ k}\\Omega = 3.3$ mA, and $I_C \\approx I_E = 3.3$ mA.\nThe bias is set by resistors and a diode drop — largely independent of $\\beta$."
+        },
+        {
+          "id": "l3",
+          "question": "Find $V_{CE}$ and confirm the transistor is in forward active.",
+          "answer": { "type": "decimal", "value": 2.1, "unit": "V", "display": "2.1 V" },
+          "hint": "Find the collector and emitter voltages separately, then take the difference.",
+          "hint2": "$V_C = V_{CC}-I_C R_C$, $V_E = I_E R_E$, $V_{CE} = V_C-V_E$.",
+          "solution": "$V_C = 12 - (3.3\\text{ mA})(2\\text{ k}\\Omega) = 5.4$ V.\n$V_E = 3.3$ V.\n$V_{CE} = 5.4 - 3.3 = 2.1$ V $> 0.2$ V → forward active ✓."
+        },
+        {
+          "id": "l4",
+          "question": "Find the power dissipated in the transistor.",
+          "answer": { "type": "decimal", "value": 0.00693, "unit": "W", "display": "6.93 mW" },
+          "hint": "The transistor dissipates the product of its terminal voltage and its current.",
+          "hint2": "$P = V_{CE} I_C$.",
+          "solution": "$P = V_{CE} I_C = (2.1\\text{ V})(3.3\\text{ mA}) = 6.93$ mW.\n(The base-emitter contribution $V_{BE}I_B$ is negligible at this $\\beta$.)"
+        }
+      ]
+    },
+    {
+      "id": "mic-006",
+      "subject": "microelectronics",
+      "section": "mic-impedance-dc",
+      "number": 2,
+      "title": "Design the operating point: choose R_E, R_C and the divider",
+      "difficulty": "medium",
+      "statement": "Design the bias of an npn stage from specifications: a target collector current, a target collector-emitter voltage, and a chosen emitter voltage for stability. Pick the resistors, then size the divider for a chosen divider current, and check the design.",
+      "given": [
+        { "label": "$V_{CC}$", "value": "12 V" },
+        { "label": "Target $I_C$", "value": "1 mA" },
+        { "label": "Target $V_{CE}$", "value": "6 V" },
+        { "label": "Chosen $V_E$", "value": "1.3 V" },
+        { "label": "$\\beta$", "value": "100" },
+        { "label": "$V_{BE}$", "value": "0.7 V" },
+        { "label": "Chosen divider current", "value": "0.5 mA" }
+      ],
+      "assumptions": [
+        "$I_E \\approx I_C$ ($\\beta$ large).",
+        "Stiff divider: neglect base current when sizing $R_1$ and $R_2$.",
+        "$V_{BE} = 0.7$ V."
+      ],
+      "params": { "VCC": 12, "IC": 0.001, "VCE": 6, "VE": 1.3, "beta": 100, "VBE": 0.7, "Idiv": 0.0005 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Choose $R_E$ so the emitter sits at the chosen voltage.",
+          "answer": { "type": "decimal", "value": 1300, "unit": "Ω", "display": "1.3 kΩ" },
+          "hint": "Ohm's law at the emitter, with the chosen emitter voltage.",
+          "hint2": "$R_E = V_E/I_E$ with $I_E \\approx I_C$.",
+          "solution": "$R_E = 1.3\\text{ V}/1\\text{ mA} = 1.3$ kΩ.\nA volt or more at the emitter makes the bias insensitive to $V_{BE}$ variations."
+        },
+        {
+          "id": "l2",
+          "question": "Choose $R_C$ to meet the target $V_{CE}$.",
+          "answer": { "type": "decimal", "value": 4700, "unit": "Ω", "display": "4.7 kΩ" },
+          "hint": "The supply voltage splits between $R_C$, the transistor, and $R_E$.",
+          "hint2": "$R_C = (V_{CC}-V_{CE}-V_E)/I_C$.",
+          "solution": "$R_C = (12 - 6 - 1.3)/1\\text{ mA} = 4.7$ kΩ."
+        },
+        {
+          "id": "l3",
+          "question": "What base voltage does the divider need to produce?",
+          "answer": { "type": "decimal", "value": 2, "unit": "V", "display": "2 V" },
+          "hint": "The base sits one diode drop above the emitter.",
+          "hint2": "$V_B = V_E + V_{BE}$.",
+          "solution": "$V_B = 1.3 + 0.7 = 2$ V."
+        },
+        {
+          "id": "l4",
+          "question": "Size the divider: find $R_1$ (top) and $R_2$ (bottom) for the chosen divider current.",
+          "answer": {
+            "type": "multi",
+            "display": "R₁ = 20 kΩ, R₂ = 4 kΩ",
+            "parts": [
+              { "key": "r1", "label": "$R_1$", "type": "decimal", "value": 20000, "unit": "Ω", "display": "20 kΩ" },
+              { "key": "r2", "label": "$R_2$", "type": "decimal", "value": 4000, "unit": "Ω", "display": "4 kΩ" }
+            ]
+          },
+          "hint": "The chosen divider current flows through both resistors; the bottom one sets the base voltage.",
+          "hint2": "$R_2 = V_B/I_{div}$ and $R_1 = (V_{CC}-V_B)/I_{div}$.",
+          "solution": "$R_2 = 2\\text{ V}/0.5\\text{ mA} = 4$ kΩ; $R_1 = (12-2)/0.5\\text{ mA} = 20$ kΩ.\nCheck: $R_1\\|R_2 = 3.33$ kΩ $\\ll (\\beta+1)R_E = 131$ kΩ, so the divider is stiff. Solving exactly with base loading gives $I_C = 0.966$ mA and $V_{CE} = 6.19$ V — within a few percent of the targets, and safely in forward active."
+        }
+      ]
+    },
+    {
+      "id": "mic-007",
+      "subject": "microelectronics",
+      "section": "mic-impedance-dc",
+      "number": 3,
+      "title": "Resistance reflection: looking into the base and the emitter",
+      "difficulty": "hard",
+      "statement": "For a degenerated BJT, compute the resistance seen looking into each terminal. The bias is established at a known collector current, the collector is at AC ground, and $r_o$ is neglected. A bias resistor $R_B$ connects the base to ground for AC.",
+      "given": [
+        { "label": "$I_C$ (bias)", "value": "1 mA" },
+        { "label": "$\\beta$", "value": "100" },
+        { "label": "$R_E$ (emitter to ground)", "value": "500 Ω" },
+        { "label": "$R_B$ (base to ground, AC)", "value": "10 kΩ" },
+        { "label": "$V_T$", "value": "26 mV" },
+        { "label": "$V_{CE}$ (bias)", "value": "1 V" }
+      ],
+      "assumptions": [
+        "Neglect $r_o$; collector at AC ground.",
+        "Resistance reflection: emitter resistance appears multiplied by $(\\beta+1)$ at the base; base-side resistance appears divided by $(\\beta+1)$ at the emitter.",
+        "Forward active at the stated bias."
+      ],
+      "params": { "IC": 0.001, "beta": 100, "RE": 500, "RB": 10000, "VT": 0.026, "VCE": 1 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find $g_m$ and $r_\\pi$.",
+          "answer": {
+            "type": "multi",
+            "display": "g_m = 38.5 mS, r_π = 2.6 kΩ",
+            "parts": [
+              { "key": "gm", "label": "$g_m$", "type": "decimal", "value": 0.03846153846, "unit": "S", "display": "38.5 mS" },
+              { "key": "rpi", "label": "$r_\\pi$", "type": "decimal", "value": 2600, "unit": "Ω", "display": "2.6 kΩ" }
+            ]
+          },
+          "hint": "Start from the two basic small-signal parameters at this bias.",
+          "hint2": "$g_m = I_C/V_T$ and $r_\\pi = \\beta/g_m$.",
+          "solution": "$g_m = 1\\text{ mA}/26\\text{ mV} = 38.46$ mS.\n$r_\\pi = 100/38.46\\text{ mS} = 2.6$ kΩ."
+        },
+        {
+          "id": "l2",
+          "question": "Find the resistance looking into the base of the transistor itself (excluding $R_B$).",
+          "answer": {
+            "type": "decimal",
+            "value": 53100,
+            "unit": "Ω",
+            "display": "53.1 kΩ",
+            "mistakes": [
+              { "value": 2600, "rel": 0.01, "message": "That is $r_\\pi$ alone. The emitter resistance is reflected to the base multiplied by $(\\beta+1)$." }
+            ]
+          },
+          "hint": "The emitter resistance appears larger when seen from the base.",
+          "hint2": "$R_{in,base} = r_\\pi + (\\beta+1)R_E$.",
+          "solution": "$R_{in,base} = 2600 + 101 \\times 500 = 53.1$ kΩ.\nA small emitter current change requires a much smaller base current change, so the base sees the emitter resistance magnified."
+        },
+        {
+          "id": "l3",
+          "question": "Find the total resistance at the base node, including $R_B$.",
+          "answer": { "type": "decimal", "value": 8415.213946, "unit": "Ω", "display": "8.42 kΩ" },
+          "hint": "The bias resistor sits in parallel with what the transistor presents.",
+          "hint2": "$R_{in} = R_B \\| R_{in,base}$.",
+          "solution": "$R_{in} = 10\\text{ k}\\Omega \\| 53.1\\text{ k}\\Omega = \\frac{10 \\times 53.1}{10+53.1}\\text{ k}\\Omega = 8.42$ kΩ.\nNote how the bias network dominates — degeneration raised the device's input resistance, but $R_B$ caps the total."
+        },
+        {
+          "id": "l4",
+          "question": "Find the resistance looking into the emitter (excluding $R_E$), with $R_B$ in the base circuit.",
+          "answer": { "type": "decimal", "value": 124.7524752, "unit": "Ω", "display": "124.8 Ω" },
+          "hint": "Base-side resistance appears smaller when seen from the emitter.",
+          "hint2": "$R_{in,emitter} = (r_\\pi + R_B)/(\\beta+1)$.",
+          "solution": "$R_{in,emitter} = (2600 + 10000)/101 = 124.8$ Ω.\nThe reflection rule runs both ways: impedances divide by $(\\beta+1)$ when moved from base to emitter. This low resistance is what makes the emitter a good output node (follower) and a good input node (common-base)."
+        }
+      ]
+    },
+    {
+      "id": "mic-008",
+      "subject": "microelectronics",
+      "section": "mic-ce-stage",
+      "number": 1,
+      "title": "Common-emitter gain from a current-source bias",
+      "difficulty": "easy",
+      "statement": "An npn common-emitter stage is biased by an ideal base current source. The input couples to the base through a large capacitor, and the output is taken at the collector. Walk from bias to gain.",
+      "given": [
+        { "label": "$I_B$ (ideal source)", "value": "20 µA" },
+        { "label": "$\\beta$", "value": "100" },
+        { "label": "$V_{CC}$", "value": "5 V" },
+        { "label": "$R_C$", "value": "1.5 kΩ" },
+        { "label": "$V_T$", "value": "26 mV" }
+      ],
+      "assumptions": [
+        "Forward active (verify $V_{CE}$); $V_{CE,sat} \\approx 0.2$ V.",
+        "Neglect $r_o$; no external load; ideal input source ($R_{sig} = 0$).",
+        "Coupling capacitors are AC shorts, DC opens; emitter grounded."
+      ],
+      "params": { "IB": 0.00002, "beta": 100, "VCC": 5, "RC": 1500, "VT": 0.026 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the collector bias current $I_C$.",
+          "answer": { "type": "decimal", "value": 0.002, "unit": "A", "display": "2 mA" },
+          "hint": "The base current is multiplied by the current gain.",
+          "hint2": "$I_C = \\beta I_B$.",
+          "solution": "$I_C = \\beta I_B = 100 \\times 20\\text{ µA} = 2$ mA."
+        },
+        {
+          "id": "l2",
+          "question": "Find $V_{CE}$ and confirm forward active.",
+          "answer": { "type": "decimal", "value": 2, "unit": "V", "display": "2 V" },
+          "hint": "The collector resistor drops part of the supply; the emitter is grounded.",
+          "hint2": "$V_{CE} = V_{CC} - I_C R_C$.",
+          "solution": "$V_{CE} = 5 - (2\\text{ mA})(1.5\\text{ k}\\Omega) = 2$ V $> 0.2$ V → forward active ✓."
+        },
+        {
+          "id": "l3",
+          "question": "Find the transconductance $g_m$.",
+          "answer": { "type": "decimal", "value": 0.07692307692, "unit": "S", "display": "76.9 mS" },
+          "hint": "Transconductance is set by the collector bias current.",
+          "hint2": "$g_m = I_C/V_T$.",
+          "solution": "$g_m = 2\\text{ mA}/26\\text{ mV} = 76.9$ mS."
+        },
+        {
+          "id": "l4",
+          "question": "Find the voltage gain $v_{out}/v_{in}$.",
+          "answer": { "type": "decimal", "value": -115.3846154, "display": "−115.4" },
+          "hint": "Mind the sign: a rising base voltage pulls the collector down.",
+          "hint2": "$A_v = -g_m R_C$.",
+          "solution": "$A_v = -g_m R_C = -(76.9\\text{ mS})(1.5\\text{ k}\\Omega) = -115.4$.\nThe minus sign is the signature of the common-emitter stage: more base drive → more collector current → lower collector voltage."
+        }
+      ]
+    },
+    {
+      "id": "mic-009",
+      "subject": "microelectronics",
+      "section": "mic-ce-stage",
+      "number": 2,
+      "title": "Loaded CE stage: source attenuation and output resistance",
+      "difficulty": "medium",
+      "statement": "A common-emitter stage now drives a capacitively coupled load and is fed from a source with internal resistance. Find the input resistance, the gain from base to collector, the overall gain from the source, and the output resistance.",
+      "given": [
+        { "label": "$I_C$ (ideal base current source, $\\beta = 100$)", "value": "1 mA" },
+        { "label": "$V_{CC}$", "value": "5 V" },
+        { "label": "$R_C$", "value": "2 kΩ" },
+        { "label": "$R_L$ (coupled load)", "value": "2 kΩ" },
+        { "label": "$R_{sig}$", "value": "500 Ω" },
+        { "label": "$V_T$", "value": "26 mV" }
+      ],
+      "assumptions": [
+        "Neglect $r_o$; coupling capacitors are AC shorts, DC opens.",
+        "The load does not disturb the DC bias.",
+        "Emitter at AC ground; forward active at the stated bias."
+      ],
+      "params": { "IC": 0.001, "beta": 100, "VCC": 5, "RC": 2000, "RL": 2000, "Rsig": 500, "VT": 0.026 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the input resistance $R_{in}$ seen by the source.",
+          "answer": { "type": "decimal", "value": 2600, "unit": "Ω", "display": "2.6 kΩ" },
+          "hint": "With the emitter at AC ground, the source sees only the base-emitter resistance.",
+          "hint2": "$R_{in} = r_\\pi = \\beta V_T/I_C$.",
+          "solution": "$R_{in} = r_\\pi = 100 \\times 26\\text{ mV}/1\\text{ mA} = 2.6$ kΩ.\nUnlike a MOS gate, the BJT base draws signal current — the input resistance is finite."
+        },
+        {
+          "id": "l2",
+          "question": "Find the gain from the base node to the collector.",
+          "answer": { "type": "decimal", "value": -38.46153846, "display": "−38.5" },
+          "hint": "The AC load is the collector resistor in parallel with the coupled load.",
+          "hint2": "$A_v = -g_m(R_C\\|R_L)$.",
+          "solution": "$g_m = I_C/V_T = 38.46$ mS; $R_C\\|R_L = 1$ kΩ.\n$A_v = -(38.46\\text{ mS})(1\\text{ k}\\Omega) = -38.46$.\nThe load halves the gain compared with the unloaded stage."
+        },
+        {
+          "id": "l3",
+          "question": "Find the overall gain $v_{out}/v_{sig}$.",
+          "answer": {
+            "type": "decimal",
+            "value": -32.25806452,
+            "display": "−32.3",
+            "mistakes": [
+              { "value": -38.46153846, "rel": 0.01, "message": "That is the gain from the base node. The source resistance and the input resistance form a divider first." }
+            ]
+          },
+          "hint": "Part of the signal is lost before it reaches the base.",
+          "hint2": "$G_v = \\frac{R_{in}}{R_{in}+R_{sig}}\\,A_v$.",
+          "solution": "$G_v = \\frac{2.6}{2.6+0.5}(-38.46) = 0.8387 \\times (-38.46) = -32.26$.\nAbout 16% of the signal is dropped across $R_{sig}$ — the price of the BJT's finite input resistance."
+        },
+        {
+          "id": "l4",
+          "question": "Find the output resistance $R_{out}$ (load excluded).",
+          "answer": { "type": "decimal", "value": 2000, "unit": "Ω", "display": "2 kΩ" },
+          "hint": "Zero the input source: what happens to the controlled source, and what remains at the output?",
+          "hint2": "With $v_\\pi = 0$ the controlled source is off, so $R_{out} = R_C$.",
+          "solution": "Setting $v_{sig} = 0$ grounds the base, so $v_\\pi = 0$ and $g_m v_\\pi = 0$.\nLooking into the output node only $R_C$ remains: $R_{out} = 2$ kΩ (with $r_o$ neglected)."
+        }
+      ]
+    },
+    {
+      "id": "mic-010",
+      "subject": "microelectronics",
+      "section": "mic-ce-stage",
+      "number": 3,
+      "title": "CE with a current-source load: the intrinsic-gain ceiling",
+      "difficulty": "medium",
+      "statement": "Replace the collector resistor with a pnp current-source load. Both devices carry the same bias current and have finite Early voltages. Find the output resistance and gain, then see what a better load device buys.",
+      "given": [
+        { "label": "$I_C$ (both devices)", "value": "1 mA" },
+        { "label": "$V_{A,npn}$", "value": "50 V" },
+        { "label": "$V_{A,pnp}$", "value": "50 V" },
+        { "label": "$V_{CC}$", "value": "2.5 V" },
+        { "label": "Output DC bias", "value": "1.25 V" },
+        { "label": "$V_T$", "value": "26 mV" }
+      ],
+      "assumptions": [
+        "Both devices forward active at the bias point (each has 1.25 V of headroom).",
+        "$r_o = V_A/I_C$; an ideal bias loop fixes the output DC voltage.",
+        "No external load; input driven by an ideal source."
+      ],
+      "params": { "IC": 0.001, "VA1": 50, "VA2": 50, "VCC": 2.5, "VT": 0.026 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the output resistance $r_o$ of each device.",
+          "answer": { "type": "decimal", "value": 50000, "unit": "Ω", "display": "50 kΩ" },
+          "hint": "Each device contributes an output resistance set by its Early voltage.",
+          "hint2": "$r_o = V_A/I_C$.",
+          "solution": "$r_{o,npn} = r_{o,pnp} = 50\\text{ V}/1\\text{ mA} = 50$ kΩ."
+        },
+        {
+          "id": "l2",
+          "question": "Find the total resistance at the output node.",
+          "answer": { "type": "decimal", "value": 25000, "unit": "Ω", "display": "25 kΩ" },
+          "hint": "Looking into the output node, both devices' output resistances appear together.",
+          "hint2": "$R_{out} = r_{o,npn} \\| r_{o,pnp}$.",
+          "solution": "$R_{out} = 50\\text{ k}\\Omega \\| 50\\text{ k}\\Omega = 25$ kΩ.\nThe current-source load is an AC open in parallel with its own $r_o$ — the driver's $r_o$ is no longer the only limit."
+        },
+        {
+          "id": "l3",
+          "question": "Find the voltage gain.",
+          "answer": {
+            "type": "decimal",
+            "value": -961.5384615,
+            "display": "−962",
+            "mistakes": [
+              { "value": -1923.076923, "rel": 0.01, "message": "That uses only one device's $r_o$. The load's $r_o$ appears in parallel with the driver's." }
+            ]
+          },
+          "hint": "The driver's transconductance works into the combined output resistance.",
+          "hint2": "$A_v = -g_m R_{out}$ with $g_m = I_C/V_T$.",
+          "solution": "$g_m = 1\\text{ mA}/26\\text{ mV} = 38.46$ mS.\n$A_v = -(38.46\\text{ mS})(25\\text{ k}\\Omega) = -961.5$.\nWith equal Early voltages this is $-V_A/(2V_T)$: half the intrinsic gain, because two output resistances share the node."
+        },
+        {
+          "id": "l4",
+          "boss": true,
+          "question": "Boss: the load device is improved so its Early voltage doubles to 100 V. Find the new gain.",
+          "answer": { "type": "decimal", "value": -1282.051282, "display": "−1282" },
+          "hint": "A better load raises the parallel resistance — but only partway.",
+          "hint2": "Recompute $r_{o,pnp}$, then the parallel combination and the gain.",
+          "solution": "$r_{o,pnp} = 100\\text{ V}/1\\text{ mA} = 100$ kΩ.\n$R_{out} = 50\\|100 = 33.3$ kΩ.\n$A_v = -(38.46\\text{ mS})(33.3\\text{ k}\\Omega) = -1282$.\nEven an ideal load ($r_o \\to \\infty$) would only reach the intrinsic gain $-1923$: the driver's own $r_o$ is the ultimate ceiling."
+        }
+      ]
+    },
+    {
+      "id": "mic-011",
+      "subject": "microelectronics",
+      "section": "mic-ce-degen",
+      "number": 1,
+      "title": "Partial emitter bypass: splitting R_E",
+      "difficulty": "medium",
+      "statement": "A CE stage splits its emitter resistance: a small part stays unbypassed to linearize the stage, the rest is bypassed to keep gain. Compute the gain and input resistance, then remove the bypass capacitor entirely.",
+      "given": [
+        { "label": "$I_C$ (bias established)", "value": "1 mA" },
+        { "label": "$\\beta$", "value": "100" },
+        { "label": "$R_C$", "value": "4 kΩ" },
+        { "label": "$R_{E1}$ (unbypassed)", "value": "100 Ω" },
+        { "label": "$R_{E2}$ (bypassed)", "value": "900 Ω" },
+        { "label": "$V_{CC}$", "value": "10 V" },
+        { "label": "$V_T$", "value": "26 mV" }
+      ],
+      "assumptions": [
+        "Neglect $r_o$; ideal input source; no external load.",
+        "The bypass capacitor AC-shorts $R_{E2}$ only; both resistors carry the DC current.",
+        "$I_C \\approx I_E$; forward active at the stated bias."
+      ],
+      "params": { "IC": 0.001, "beta": 100, "RC": 4000, "RE1": 100, "RE2": 900, "VCC": 10, "VT": 0.026 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find $g_m$ and $r_\\pi$.",
+          "answer": {
+            "type": "multi",
+            "display": "g_m = 38.5 mS, r_π = 2.6 kΩ",
+            "parts": [
+              { "key": "gm", "label": "$g_m$", "type": "decimal", "value": 0.03846153846, "unit": "S", "display": "38.5 mS" },
+              { "key": "rpi", "label": "$r_\\pi$", "type": "decimal", "value": 2600, "unit": "Ω", "display": "2.6 kΩ" }
+            ]
+          },
+          "hint": "Start with the small-signal parameters at this bias.",
+          "hint2": "$g_m = I_C/V_T$, $r_\\pi = \\beta/g_m$.",
+          "solution": "$g_m = 1\\text{ mA}/26\\text{ mV} = 38.46$ mS; $r_\\pi = 100/38.46\\text{ mS} = 2.6$ kΩ."
+        },
+        {
+          "id": "l2",
+          "question": "Find the voltage gain with the bypass capacitor in place.",
+          "answer": {
+            "type": "decimal",
+            "value": -31.49606299,
+            "display": "−31.5",
+            "mistakes": [
+              { "value": -153.8461538, "rel": 0.01, "message": "That ignores the unbypassed part of the emitter resistance. Only $R_{E2}$ is bypassed." }
+            ]
+          },
+          "hint": "Only the unbypassed part of the emitter resistance degenerates the stage.",
+          "hint2": "$A_v = -\\beta R_C/[r_\\pi+(\\beta+1)R_{E1}]$.",
+          "solution": "$A_v = -\\beta R_C/[r_\\pi+(\\beta+1)R_{E1}] = -100\\times 4000/(2600+101\\times 100) = -400000/12700 = -31.5$.\nFor large $\\beta$ this is close to $-g_m R_C/(1+g_m R_{E1}) = -31.7$; the small difference is the base-current effect.\nThe small unbypassed resistor trades a factor of about 5 of gain for much better linearity."
+        },
+        {
+          "id": "l3",
+          "question": "Find the input resistance at the base.",
+          "answer": { "type": "decimal", "value": 12700, "unit": "Ω", "display": "12.7 kΩ" },
+          "hint": "The unbypassed emitter resistance is reflected to the base.",
+          "hint2": "$R_{in} = r_\\pi + (\\beta+1)R_{E1}$.",
+          "solution": "$R_{in} = 2600 + 101 \\times 100 = 12.7$ kΩ.\nDegeneration has raised the input resistance about fivefold over $r_\\pi$."
+        },
+        {
+          "id": "l4",
+          "boss": true,
+          "question": "Boss: the bypass capacitor is removed. Find the new gain.",
+          "answer": { "type": "decimal", "value": -3.861003861, "display": "−3.86" },
+          "hint": "Now the full emitter resistance degenerates the stage.",
+          "hint2": "Replace $R_{E1}$ by $R_{E1}+R_{E2}$ in the degenerated gain expression.",
+          "solution": "$A_v = -\\beta R_C/[r_\\pi+(\\beta+1)(R_{E1}+R_{E2})] = -400000/(2600+101000) = -3.86$.\nFor large $\\beta$, $A_v \\approx -R_C/(R_E+1/g_m) = -4000/1026 \\approx -3.9$: with strong degeneration the gain is set by resistor ratios, not by the transistor."
+        }
+      ]
+    },
+    {
+      "id": "mic-012",
+      "subject": "microelectronics",
+      "section": "mic-ce-degen",
+      "number": 2,
+      "title": "Design emitter degeneration for a target gain",
+      "difficulty": "hard",
+      "statement": "Design a degenerated CE stage for a specified gain magnitude, driven by an ideal source. Then check what a real source resistance and a lower β do to the design.",
+      "given": [
+        { "label": "$I_C$ (bias established)", "value": "1 mA" },
+        { "label": "$\\beta$", "value": "100" },
+        { "label": "$R_C$", "value": "5 kΩ" },
+        { "label": "Target $|A_v|$ (ideal source)", "value": "10" },
+        { "label": "$R_{sig}$", "value": "1 kΩ" },
+        { "label": "$V_{CC}$", "value": "10 V" },
+        { "label": "$V_T$", "value": "26 mV" }
+      ],
+      "assumptions": [
+        "Neglect $r_o$; no external load; $I_C$ fixed by the bias network.",
+        "Design step uses an ideal input source.",
+        "Forward active at the stated bias."
+      ],
+      "params": { "IC": 0.001, "beta": 100, "RC": 5000, "Avtarget": 10, "Rsig": 1000, "VCC": 10, "VT": 0.026 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the emitter resistance $R_E$ that gives the target gain magnitude.",
+          "answer": {
+            "type": "decimal",
+            "value": 469.3069307,
+            "unit": "Ω",
+            "display": "469 Ω",
+            "mistakes": [
+              { "value": 500, "rel": 0.01, "message": "That is $R_C/|A_v|$. The exact design must subtract $r_\\pi$ and divide by $(\\beta+1)$." }
+            ]
+          },
+          "hint": "The gain is set by the collector resistance against the total base-loop resistance.",
+          "hint2": "$|A_v| = \\beta R_C/[r_\\pi+(\\beta+1)R_E]$; solve for $R_E$.",
+          "solution": "$g_m = 1\\text{ mA}/26\\text{ mV} = 38.46$ mS; $r_\\pi = \\beta/g_m = 2600$ Ω.\n$R_E = (\\beta R_C/|A_v| - r_\\pi)/(\\beta+1) = (50000-2600)/101 = 469.3$ Ω.\nCheck: $A_v = -100\\times 5000/(2600+101\\times 469.3) = -500000/50000 = -10$ ✓.\n(The large-$\\beta$ shortcut $R_E \\approx R_C/|A_v|-1/g_m = 474$ Ω is close, but the exact design uses $(\\beta+1)$.)"
+        },
+        {
+          "id": "l2",
+          "question": "Find the input resistance with this $R_E$.",
+          "answer": { "type": "decimal", "value": 50000, "unit": "Ω", "display": "50 kΩ" },
+          "hint": "Reflect the emitter resistance to the base.",
+          "hint2": "$R_{in} = r_\\pi + (\\beta+1)R_E$.",
+          "solution": "$R_{in} = 2600 + 101 \\times 469.3 = 50$ kΩ."
+        },
+        {
+          "id": "l3",
+          "question": "With $R_{sig} = 1$ kΩ, find the overall gain $v_{out}/v_{sig}$.",
+          "answer": { "type": "decimal", "value": -9.803921569, "display": "−9.80" },
+          "hint": "The source resistance now forms a divider with the input resistance.",
+          "hint2": "$G_v = A_v\\,R_{in}/(R_{in}+R_{sig})$.",
+          "solution": "$G_v = -10 \\times 50/(50+1) = -9.80$.\nDegeneration made $R_{in}$ large, so the source attenuation costs only about 2%."
+        },
+        {
+          "id": "l4",
+          "question": "If $\\beta$ drops to 50 (same bias current), find the new input resistance.",
+          "answer": { "type": "decimal", "value": 25234.65347, "unit": "Ω", "display": "25.2 kΩ" },
+          "hint": "Both $r_\\pi$ and the reflection factor change with $\\beta$.",
+          "hint2": "Recompute $r_\\pi = \\beta/g_m$ and $R_{in} = r_\\pi+(\\beta+1)R_E$.",
+          "solution": "$r_\\pi = 50/38.46\\text{ mS} = 1300$ Ω.\n$R_{in} = 1300 + 51 \\times 469.3 = 25.2$ kΩ.\nNote: with an ideal source the gain itself is nearly unchanged — degeneration desensitizes the gain, but the input resistance still tracks $\\beta$."
+        }
+      ]
+    },
+    {
+      "id": "mic-013",
+      "subject": "microelectronics",
+      "section": "mic-ce-degen",
+      "number": 3,
+      "title": "Collector-feedback bias: DC and AC with R_B across the stage",
+      "difficulty": "hard",
+      "statement": "A single resistor from collector to base biases this CE stage — and the same resistor feeds signal back from output to input. Find the operating point and the gain.",
+      "given": [
+        { "label": "$V_{CC}$", "value": "5 V" },
+        { "label": "$R_C$", "value": "2 kΩ" },
+        { "label": "$R_B$ (collector to base)", "value": "100 kΩ" },
+        { "label": "$\\beta$", "value": "100" },
+        { "label": "$V_{BE}$", "value": "0.7 V" },
+        { "label": "$V_T$", "value": "26 mV" }
+      ],
+      "assumptions": [
+        "Emitter grounded; neglect $r_o$.",
+        "Input driven by an ideal source coupled to the base.",
+        "Assume forward active, then verify $V_C$."
+      ],
+      "params": { "VCC": 5, "RC": 2000, "RB": 100000, "beta": 100, "VBE": 0.7, "VT": 0.026 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the collector bias current $I_C$.",
+          "answer": {
+            "type": "decimal",
+            "value": 0.00142384106,
+            "unit": "A",
+            "display": "1.42 mA",
+            "mistakes": [
+              { "value": 0.0043, "rel": 0.01, "message": "That treats $R_B$ as connected to $V_{CC}$. It connects to the collector, and $R_C$ carries $(\\beta+1)I_B$." }
+            ]
+          },
+          "hint": "The current through $R_C$ is the collector current plus the base current.",
+          "hint2": "$I_B = (V_{CC}-V_{BE})/[R_B+(\\beta+1)R_C]$, then $I_C = \\beta I_B$.",
+          "solution": "KVL from $V_{CC}$ through $R_C$, $R_B$ and the base-emitter junction:\n$V_{CC} = (\\beta+1)I_B R_C + I_B R_B + V_{BE}$.\n$I_B = (5-0.7)/(100\\text{ k}+101\\times 2\\text{ k}) = 4.3/302\\text{ k} = 14.24$ µA.\n$I_C = \\beta I_B = 1.424$ mA.\nThe feedback resistor senses the collector voltage: if $I_C$ rises, $V_C$ falls and less base drive is supplied — the bias is self-stabilizing."
+        },
+        {
+          "id": "l2",
+          "question": "Find the collector voltage $V_C$ and confirm forward active.",
+          "answer": { "type": "decimal", "value": 2.12384106, "unit": "V", "display": "2.12 V" },
+          "hint": "The collector sits one diode drop plus the feedback-resistor drop above ground.",
+          "hint2": "$V_C = V_{BE} + I_B R_B$.",
+          "solution": "$V_C = 0.7 + (14.24\\text{ µA})(100\\text{ k}\\Omega) = 2.12$ V $> 0.2$ V → forward active ✓.\nCross-check: $V_C = V_{CC}-(\\beta+1)I_B R_C = 5 - 2.876 = 2.12$ V ✓."
+        },
+        {
+          "id": "l3",
+          "question": "Find $g_m$.",
+          "answer": { "type": "decimal", "value": 0.05476311768, "unit": "S", "display": "54.8 mS" },
+          "hint": "Use the collector current from the first level.",
+          "hint2": "$g_m = I_C/V_T$.",
+          "solution": "$g_m = 1.424\\text{ mA}/26\\text{ mV} = 54.76$ mS."
+        },
+        {
+          "id": "l4",
+          "question": "Find the voltage gain $v_{out}/v_{in}$ (input at the base, output at the collector).",
+          "answer": { "type": "decimal", "value": -107.3590543, "display": "−107" },
+          "hint": "The feedback resistor loads the output and subtracts a little from the controlled current.",
+          "hint2": "Nodal analysis at the collector gives $A_v = (1/R_B - g_m)/(1/R_C + 1/R_B)$.",
+          "solution": "With the base held at $v_{in}$ by the ideal source, KCL at the collector:\n$g_m v_{in} + v_{out}/R_C + (v_{out}-v_{in})/R_B = 0$.\n$A_v = \\frac{1/R_B - g_m}{1/R_C + 1/R_B} = \\frac{10^{-5} - 0.05476}{5.1\\times 10^{-4}} = -107.4$.\nEquivalently $A_v \\approx -g_m(R_C\\|R_B) + R_C/(R_B+R_C)$: the familiar transconductance term plus a tiny direct feedthrough through $R_B$."
+        }
+      ]
+    },
+    {
+      "id": "mic-014",
+      "subject": "microelectronics",
+      "section": "mic-cb-stage",
+      "number": 1,
+      "title": "Common-base basics: low input resistance, non-inverting gain",
+      "difficulty": "easy",
+      "statement": "In a common-base stage the base is at AC ground, the signal enters the emitter through a coupling capacitor, and the output leaves the collector. An ideal current source sets the emitter bias current. Find the input resistance and the gain, with and without source attenuation.",
+      "given": [
+        { "label": "$I_E$ (ideal current source)", "value": "1 mA" },
+        { "label": "$\\beta$", "value": "100" },
+        { "label": "$R_C$", "value": "2 kΩ" },
+        { "label": "$V_{CC}$", "value": "2.5 V" },
+        { "label": "$V_{EE}$", "value": "−2.5 V" },
+        { "label": "$R_{sig}$", "value": "50 Ω" },
+        { "label": "$V_{BE}$", "value": "0.7 V" },
+        { "label": "$V_T$", "value": "26 mV" }
+      ],
+      "assumptions": [
+        "Base at DC and AC ground; neglect $r_o$.",
+        "The ideal current source is an AC open; coupling capacitor is an AC short.",
+        "Forward active (verify)."
+      ],
+      "params": { "IE": 0.001, "beta": 100, "RC": 2000, "VCC": 2.5, "VEE": -2.5, "Rsig": 50, "VBE": 0.7, "VT": 0.026 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the collector bias current $I_C$.",
+          "answer": { "type": "decimal", "value": 0.000990099, "unit": "A", "display": "0.99 mA" },
+          "hint": "A fraction α of the emitter current reaches the collector.",
+          "hint2": "$I_C = \\alpha I_E$ with $\\alpha = \\beta/(\\beta+1)$.",
+          "solution": "$I_C = \\frac{100}{101}(1\\text{ mA}) = 0.990$ mA.\nRegion check: $V_E = -0.7$ V, $V_C = 2.5 - (0.990\\text{ mA})(2\\text{ k}\\Omega) = 0.52$ V, so $V_{CE} = 1.22$ V → forward active ✓."
+        },
+        {
+          "id": "l2",
+          "question": "Find the resistance looking into the emitter.",
+          "answer": { "type": "decimal", "value": 26, "unit": "Ω", "display": "26 Ω" },
+          "hint": "Looking into the emitter sees a small resistance set by the thermal voltage and the emitter current.",
+          "hint2": "$R_{in} = V_T/I_E$ (equivalently $r_\\pi/(\\beta+1)$).",
+          "solution": "$R_{in} = 26\\text{ mV}/1\\text{ mA} = 26$ Ω.\nThe emitter is a low-impedance node — the mirror image of the base's high impedance."
+        },
+        {
+          "id": "l3",
+          "question": "Find the gain from the emitter node to the collector.",
+          "answer": { "type": "decimal", "value": 76.1614623, "display": "+76.2" },
+          "hint": "A rising emitter voltage reduces $V_{BE}$ and lets the collector rise — check the sign.",
+          "hint2": "$A_v = +g_m R_C$ with $g_m = I_C/V_T$.",
+          "solution": "$g_m = 0.990\\text{ mA}/26\\text{ mV} = 38.08$ mS.\n$A_v = +(38.08\\text{ mS})(2\\text{ k}\\Omega) = +76.2$.\nThe common-base stage is non-inverting: raising the emitter reduces $V_{BE}$, reduces $I_C$, and raises the collector."
+        },
+        {
+          "id": "l4",
+          "question": "With $R_{sig} = 50$ Ω, find the overall gain $v_{out}/v_{sig}$.",
+          "answer": {
+            "type": "decimal",
+            "value": 26.0552371,
+            "display": "+26.1",
+            "mistakes": [
+              { "value": 76.1614623, "rel": 0.01, "message": "That is the gain from the emitter node. The low input resistance forms a severe divider with the source resistance." }
+            ]
+          },
+          "hint": "Most of the signal is lost across the source resistance.",
+          "hint2": "$G_v = A_v\\,R_{in}/(R_{in}+R_{sig})$.",
+          "solution": "$G_v = 76.16 \\times 26/(26+50) = 76.16 \\times 0.342 = +26.1$.\nThe price of the low input resistance: two thirds of the signal is dropped across $R_{sig}$. Common-base is best driven by a low-impedance source (or used as a current buffer)."
+        }
+      ]
+    },
+    {
+      "id": "mic-015",
+      "subject": "microelectronics",
+      "section": "mic-cb-stage",
+      "number": 2,
+      "title": "Common-base with a resistance in the base",
+      "difficulty": "medium",
+      "statement": "The base is no longer at perfect AC ground: a resistor connects it to ground. Recompute the input resistance and gain of the common-base stage, and find the output resistance.",
+      "given": [
+        { "label": "$I_C$ (bias established)", "value": "1 mA" },
+        { "label": "$\\beta$", "value": "100" },
+        { "label": "$R_B$ (base to ground)", "value": "500 Ω" },
+        { "label": "$R_C$", "value": "2 kΩ" },
+        { "label": "$R_{sig}$", "value": "50 Ω" },
+        { "label": "$V_T$", "value": "26 mV" },
+        { "label": "$V_{CE}$ (bias)", "value": "1 V" }
+      ],
+      "assumptions": [
+        "Neglect $r_o$; input coupled to the emitter; bias unchanged by $R_B$.",
+        "Forward active at the stated bias."
+      ],
+      "params": { "IC": 0.001, "beta": 100, "RB": 500, "RC": 2000, "Rsig": 50, "VT": 0.026, "VCE": 1 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the resistance looking into the emitter.",
+          "answer": { "type": "decimal", "value": 30.69306931, "unit": "Ω", "display": "30.7 Ω" },
+          "hint": "The base resistance adds to $r_\\pi$ before the whole thing is divided down to the emitter side.",
+          "hint2": "$R_{in} = (r_\\pi + R_B)/(\\beta+1)$ with $r_\\pi = \\beta V_T/I_C$.",
+          "solution": "$r_\\pi = 100 \\times 26\\text{ mV}/1\\text{ mA} = 2600$ Ω.\n$R_{in} = (2600+500)/101 = 30.7$ Ω.\nBase resistance raises the emitter-side input resistance — the reflection rule again."
+        },
+        {
+          "id": "l2",
+          "question": "Find the gain from the emitter node to the collector.",
+          "answer": { "type": "decimal", "value": 64.51612903, "display": "+64.5" },
+          "hint": "Part of the emitter signal now drops across $r_\\pi$ instead of controlling the collector current.",
+          "hint2": "$A_v = \\beta R_C/(r_\\pi + R_B)$.",
+          "solution": "The base voltage follows the emitter through the $r_\\pi$–$R_B$ divider, so $v_{be} = -v_e\\,r_\\pi/(r_\\pi+R_B)$.\n$A_v = g_m R_C\\,r_\\pi/(r_\\pi+R_B) = \\beta R_C/(r_\\pi+R_B) = 100 \\times 2000/3100 = +64.5$.\nStill non-inverting, but reduced from the ideal-base value."
+        },
+        {
+          "id": "l3",
+          "question": "Find the overall gain $v_{out}/v_{sig}$.",
+          "answer": {
+            "type": "decimal",
+            "value": 24.5398773,
+            "display": "+24.5",
+            "mistakes": [
+              { "value": 64.51612903, "rel": 0.01, "message": "That ignores the divider between the source resistance and the input resistance." }
+            ]
+          },
+          "hint": "Include the source attenuation.",
+          "hint2": "$G_v = A_v\\,R_{in}/(R_{in}+R_{sig})$.",
+          "solution": "$G_v = 64.52 \\times 30.69/(30.69+50) = 64.52 \\times 0.380 = +24.5$."
+        },
+        {
+          "id": "l4",
+          "question": "Find the output resistance (with $r_o$ neglected).",
+          "answer": { "type": "decimal", "value": 2000, "unit": "Ω", "display": "2 kΩ" },
+          "hint": "Zero the input source: the controlled source turns off.",
+          "hint2": "$R_{out} = R_C$.",
+          "solution": "With the input zeroed, $v_{be} = 0$ and the controlled current vanishes; only $R_C$ remains: $R_{out} = 2$ kΩ.\n(Including $r_o$, base resistance would boost the collector-side resistance — the cascode effect — but that is beyond this model.)"
+        }
+      ]
+    },
+    {
+      "id": "mic-016",
+      "subject": "microelectronics",
+      "section": "mic-emitter-follower",
+      "number": 1,
+      "title": "Emitter follower: gain, input and output resistance",
+      "difficulty": "medium",
+      "statement": "An npn emitter follower is driven from a Thevenin source. Find the bias current, the input resistance, the overall gain, and the output resistance.",
+      "given": [
+        { "label": "$V_{BB}$ (Thevenin base supply)", "value": "2 V" },
+        { "label": "$R_B$ (in series with the base)", "value": "1 kΩ" },
+        { "label": "$R_E$", "value": "1 kΩ" },
+        { "label": "$V_{CC}$", "value": "5 V" },
+        { "label": "$\\beta$", "value": "100" },
+        { "label": "$V_{BE}$", "value": "0.7 V" },
+        { "label": "$V_T$", "value": "26 mV" }
+      ],
+      "assumptions": [
+        "Collector at AC ground (bypassed supply); neglect $r_o$.",
+        "$V_{BE} = 0.7$ V; forward active (verify).",
+        "Output taken at the emitter; no external load."
+      ],
+      "params": { "VBB": 2, "RB": 1000, "RE": 1000, "VCC": 5, "beta": 100, "VBE": 0.7, "VT": 0.026 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the emitter bias current $I_E$.",
+          "answer": { "type": "decimal", "value": 0.001287254902, "unit": "A", "display": "1.29 mA" },
+          "hint": "The base resistance is reflected into the emitter loop divided by $(\\beta+1)$.",
+          "hint2": "$I_B = (V_{BB}-V_{BE})/[R_B+(\\beta+1)R_E]$, then $I_E = (\\beta+1)I_B$.",
+          "solution": "$I_B = (2-0.7)/(1000+101\\times 1000) = 1.3/102\\text{ k} = 12.75$ µA.\n$I_E = 101 I_B = 1.287$ mA.\n$V_E = 1.287$ V, $V_{CE} = 5-1.287 = 3.71$ V → forward active ✓."
+        },
+        {
+          "id": "l2",
+          "question": "Find the input resistance at the base node (excluding $R_B$).",
+          "answer": { "type": "decimal", "value": 103040, "unit": "Ω", "display": "103 kΩ" },
+          "hint": "Looking into the base, the emitter resistance is multiplied by $(\\beta+1)$.",
+          "hint2": "$R_{in} = r_\\pi + (\\beta+1)R_E$ with $r_\\pi = \\beta V_T/I_C$.",
+          "solution": "$I_C = \\beta I_B = 1.2745$ mA; $r_\\pi = 100 \\times 26\\text{ mV}/1.2745\\text{ mA} = 2040$ Ω.\n$R_{in} = 2040 + 101\\times 1000 = 103.0$ kΩ.\nThe follower presents a high input resistance — its job is to buffer."
+        },
+        {
+          "id": "l3",
+          "question": "Find the overall gain $v_{out}/v_{sig}$.",
+          "answer": {
+            "type": "decimal",
+            "value": 0.9707804691,
+            "rel": 0.005,
+            "display": "0.971",
+            "mistakes": [
+              { "value": 0.9802018634, "rel": 0.005, "message": "That is the gain from the base node to the emitter. Include the divider with the source resistance." }
+            ]
+          },
+          "hint": "Two dividers act: one at the input, one inside the follower.",
+          "hint2": "$G_v = \\frac{R_{in}}{R_{in}+R_B}\\cdot\\frac{(\\beta+1)R_E}{r_\\pi+(\\beta+1)R_E}$.",
+          "solution": "Input divider: $103.04/(103.04+1) = 0.9904$.\nBase-to-emitter: $101000/(2040+101000) = 0.9802$.\n$G_v = 0.9904 \\times 0.9802 = 0.971$.\nClose to unity, but never above it — the follower buffers, it does not amplify voltage."
+        },
+        {
+          "id": "l4",
+          "question": "Find the output resistance at the emitter.",
+          "answer": { "type": "decimal", "value": 29.21953095, "unit": "Ω", "display": "29.2 Ω" },
+          "hint": "Looking back into the emitter, the base-side resistance is divided by $(\\beta+1)$, then placed in parallel with $R_E$.",
+          "hint2": "$R_{out} = R_E \\| \\frac{r_\\pi+R_B}{\\beta+1}$.",
+          "solution": "$(r_\\pi+R_B)/(\\beta+1) = (2040+1000)/101 = 30.1$ Ω.\n$R_{out} = 1000 \\| 30.1 = 29.2$ Ω.\nHigh input resistance, low output resistance, gain near unity: the follower is a voltage buffer."
+        }
+      ]
+    },
+    {
+      "id": "mic-017",
+      "subject": "microelectronics",
+      "section": "mic-emitter-follower",
+      "number": 2,
+      "title": "Current-source-biased follower with a load: gain and swing limit",
+      "difficulty": "hard",
+      "statement": "An emitter follower is biased by an ideal current source and drives a capacitively coupled load. Compute the gain chain and output resistance, then find how far the output can swing negative before the transistor cuts off.",
+      "given": [
+        { "label": "$I_{EE}$ (ideal current source)", "value": "2 mA" },
+        { "label": "$\\beta$", "value": "100" },
+        { "label": "$R_L$ (AC-coupled load)", "value": "500 Ω" },
+        { "label": "$R_{sig}$", "value": "500 Ω" },
+        { "label": "$V_{CC}$", "value": "5 V" },
+        { "label": "$V_{EE}$", "value": "−5 V" },
+        { "label": "Base DC bias", "value": "1 V" },
+        { "label": "$V_{BE}$", "value": "0.7 V" },
+        { "label": "$V_T$", "value": "26 mV" }
+      ],
+      "assumptions": [
+        "Ideal current source is an AC open; output coupling capacitor is an AC short, DC open.",
+        "Neglect $r_o$; base bias network is ideal (no DC drop across $R_{sig}$).",
+        "Forward active at the bias point ($V_E = 0.3$ V)."
+      ],
+      "params": { "IEE": 0.002, "beta": 100, "RL": 500, "Rsig": 500, "VCC": 5, "VEE": -5, "VB": 1, "VBE": 0.7, "VT": 0.026 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find $g_m$ and $r_\\pi$.",
+          "answer": {
+            "type": "multi",
+            "display": "g_m = 76.2 mS, r_π = 1.31 kΩ",
+            "parts": [
+              { "key": "gm", "label": "$g_m$", "type": "decimal", "value": 0.0761614623, "unit": "S", "display": "76.2 mS" },
+              { "key": "rpi", "label": "$r_\\pi$", "type": "decimal", "value": 1313, "unit": "Ω", "display": "1.31 kΩ" }
+            ]
+          },
+          "hint": "The collector current is α times the bias current.",
+          "hint2": "$I_C = \\alpha I_{EE}$, $g_m = I_C/V_T$, $r_\\pi = \\beta/g_m$.",
+          "solution": "$I_C = \\frac{100}{101}(2\\text{ mA}) = 1.980$ mA.\n$g_m = 1.980\\text{ mA}/26\\text{ mV} = 76.16$ mS; $r_\\pi = 100/76.16\\text{ mS} = 1313$ Ω."
+        },
+        {
+          "id": "l2",
+          "question": "Find the gain from the base node to the emitter.",
+          "answer": { "type": "decimal", "value": 0.9746588694, "rel": 0.005, "display": "0.975" },
+          "hint": "For AC the load is just $R_L$ — the current source is an open.",
+          "hint2": "$A_v = (\\beta+1)R_L/[r_\\pi+(\\beta+1)R_L]$.",
+          "solution": "$A_v = 101\\times 500/(1313+101\\times 500) = 50500/51813 = 0.975$."
+        },
+        {
+          "id": "l3",
+          "question": "Find the overall gain $v_{out}/v_{sig}$.",
+          "answer": {
+            "type": "decimal",
+            "value": 0.9653432225,
+            "rel": 0.005,
+            "display": "0.965",
+            "mistakes": [
+              { "value": 0.9746588694, "rel": 0.005, "message": "That omits the input divider formed by $R_{sig}$ and the follower's input resistance." }
+            ]
+          },
+          "hint": "Include the input attenuation.",
+          "hint2": "$G_v = A_v\\,R_{in}/(R_{in}+R_{sig})$ with $R_{in} = r_\\pi+(\\beta+1)R_L$.",
+          "solution": "$R_{in} = 1313 + 50500 = 51.81$ kΩ.\n$G_v = 0.9747 \\times 51.81/(51.81+0.5) = 0.965$."
+        },
+        {
+          "id": "l4",
+          "question": "Find the output resistance (load excluded).",
+          "answer": { "type": "decimal", "value": 17.95049505, "unit": "Ω", "display": "18.0 Ω" },
+          "hint": "Look back into the emitter with the source resistance in the base circuit; the current source is an open.",
+          "hint2": "$R_{out} = (r_\\pi+R_{sig})/(\\beta+1)$.",
+          "solution": "$R_{out} = (1313+500)/101 = 17.95$ Ω.\nWith no $R_E$ to parallel it (the current source is an AC open), the output resistance is even lower than in a resistor-biased follower."
+        },
+        {
+          "id": "l5",
+          "boss": true,
+          "question": "Boss: find the most negative output voltage (at the emitter) before the transistor cuts off.",
+          "answer": { "type": "decimal", "value": -1, "unit": "V", "display": "−1 V" },
+          "hint": "At the negative extreme the transistor turns off and the bias current flows entirely through the load.",
+          "hint2": "Set the transistor current to zero; the output voltage is then set by the bias current through the load.",
+          "solution": "KCL at the emitter: $i_E = I_{EE} + v_{out}/R_L$.\nThe transistor can only source current ($i_E \\ge 0$). At cutoff $i_E = 0$:\n$v_{out,min} = -I_{EE}R_L = -(2\\text{ mA})(500\\text{ Ω}) = -1$ V.\nBelow this the current source pulls the output down through $R_L$ alone and the signal clips. This is why follower loads must be chosen with the bias current in mind."
+        }
+      ]
+    },
+    {
+      "id": "mic-032",
+      "subject": "microelectronics",
+      "section": "mic-bipolar-vs-mos",
+      "number": 1,
+      "title": "Which region? MOS operation when V_DS is small",
+      "difficulty": "easy",
+      "statement": "An NMOS has its terminal voltages specified. Identify the region of operation, compute the drain current and the effective channel resistance, and find where saturation begins.",
+      "given": [
+        { "label": "$V_{GS}$", "value": "1.5 V" },
+        { "label": "$V_{DS}$", "value": "0.3 V" },
+        { "label": "$V_t$", "value": "0.5 V" },
+        { "label": "$k = \\mu_n C_{ox}(W/L)$", "value": "1 mA/V²" }
+      ],
+      "assumptions": [
+        "Square-law model: triode $I_D = k[(V_{GS}-V_t)V_{DS} - V_{DS}^2/2]$; saturation $I_D = \\frac{k}{2}(V_{GS}-V_t)^2$.",
+        "No channel-length modulation; body tied to source."
+      ],
+      "params": { "VGS": 1.5, "VDS": 0.3, "Vt": 0.5, "k": 0.001 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Identify the region of operation.",
+          "answer": { "type": "choice", "value": "triode", "options": ["cutoff", "triode", "saturation"], "display": "triode" },
+          "hint": "Compare the drain-source voltage with the overdrive.",
+          "hint2": "If $V_{DS} < V_{GS}-V_t$ the channel is continuous end to end; if larger, it pinches off at the drain.",
+          "solution": "$V_{OV} = V_{GS}-V_t = 1.5-0.5 = 1$ V.\nSince $V_{DS} = 0.3$ V $< V_{OV} = 1$ V, the channel is not pinched off: the device is in the triode (linear) region."
+        },
+        {
+          "id": "l2",
+          "question": "Find the drain current $I_D$.",
+          "answer": {
+            "type": "decimal",
+            "value": 0.000255,
+            "unit": "A",
+            "display": "0.255 mA",
+            "mistakes": [
+              { "value": 0.0005, "rel": 0.01, "message": "That is the saturation current. Here $V_{DS}$ is below the overdrive, so use the triode expression." }
+            ]
+          },
+          "hint": "Use the expression for the region you identified, not the saturation formula.",
+          "hint2": "$I_D = k[(V_{GS}-V_t)V_{DS} - V_{DS}^2/2]$.",
+          "solution": "$I_D = (1\\text{ mA/V}^2)[(1)(0.3) - 0.3^2/2] = 1\\text{ mA/V}^2 \\times (0.3-0.045)\\text{ V}^2 = 0.255$ mA."
+        },
+        {
+          "id": "l3",
+          "question": "Find the effective channel resistance $V_{DS}/I_D$ at this point.",
+          "answer": { "type": "decimal", "value": 1176.470588, "unit": "Ω", "display": "1.18 kΩ" },
+          "hint": "In this region the channel behaves like a resistor.",
+          "hint2": "$R_{DS} = V_{DS}/I_D$.",
+          "solution": "$R_{DS} = 0.3\\text{ V}/0.255\\text{ mA} = 1.18$ kΩ.\nFor very small $V_{DS}$ this approaches $1/(kV_{OV}) = 1$ kΩ — a voltage-controlled resistor, the basis of MOS switches."
+        },
+        {
+          "id": "l4",
+          "question": "At what $V_{DS}$ does the device enter saturation (same $V_{GS}$)?",
+          "answer": { "type": "decimal", "value": 1, "unit": "V", "display": "1 V" },
+          "hint": "Saturation begins when the drain voltage reaches the overdrive.",
+          "hint2": "At the edge, $V_{DS} = V_{GS}-V_t$.",
+          "solution": "$V_{DS,edge} = V_{OV} = 1$ V.\nAt that point the triode and saturation expressions agree: $I_D = k(1\\times 1 - 0.5) = 0.5$ mA $= \\frac{k}{2}(1)^2$ ✓. Amplifiers stay above this edge; switches operate below it."
+        }
+      ]
+    },
+    {
+      "id": "mic-018",
+      "subject": "microelectronics",
+      "section": "mic-bipolar-vs-mos",
+      "number": 3,
+      "title": "Bipolar vs MOS: transconductance at the same current",
+      "difficulty": "medium",
+      "statement": "An npn and an NMOS are biased at the same current. Compare their transconductances quantitatively — this is why bipolar stages deliver more gain per milliamp, while MOS gates draw no input current.",
+      "given": [
+        { "label": "$I_C = I_D$", "value": "1 mA" },
+        { "label": "$\\beta$ (BJT)", "value": "100" },
+        { "label": "$k = \\mu_n C_{ox}(W/L)$ (MOS)", "value": "2 mA/V²" },
+        { "label": "$V_t$ (MOS)", "value": "1 V" },
+        { "label": "$V_T$", "value": "26 mV" },
+        { "label": "$V_{DS}$ (MOS bias)", "value": "2 V" },
+        { "label": "$V_{CE}$ (BJT bias)", "value": "1 V" }
+      ],
+      "assumptions": [
+        "MOS square law in saturation (verify $V_{DS} \\ge V_{OV}$); BJT forward active.",
+        "$g_{m,BJT} = I_C/V_T$; $g_{m,MOS} = 2I_D/V_{OV}$.",
+        "Neglect $r_o$ in both devices."
+      ],
+      "params": { "I": 0.001, "beta": 100, "k": 0.002, "Vt": 1, "VT": 0.026, "VDS": 2, "VCE": 1 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the MOS overdrive voltage $V_{OV}$.",
+          "answer": { "type": "decimal", "value": 1, "unit": "V", "display": "1 V" },
+          "hint": "Invert the square law to get the overdrive from the drain current.",
+          "hint2": "$V_{OV} = \\sqrt{2I_D/k}$.",
+          "solution": "$V_{OV} = \\sqrt{2(1\\text{ mA})/(2\\text{ mA/V}^2)} = 1$ V.\nRegion check: $V_{DS} = 2$ V $\\ge V_{OV}$ → saturation ✓."
+        },
+        {
+          "id": "l2",
+          "question": "Find the MOS transconductance.",
+          "answer": { "type": "decimal", "value": 0.002, "unit": "S", "display": "2 mS" },
+          "hint": "Use the overdrive with the square-law transconductance.",
+          "hint2": "$g_m = k V_{OV}$.",
+          "solution": "$g_{m,MOS} = k V_{OV} = (2\\text{ mA/V}^2)(1\\text{ V}) = 2$ mS.\nCheck: $2I_D/V_{OV} = 2\\text{ mA}/1\\text{ V} = 2$ mS ✓."
+        },
+        {
+          "id": "l3",
+          "question": "Find the BJT transconductance at the same current.",
+          "answer": { "type": "decimal", "value": 0.03846153846, "unit": "S", "display": "38.5 mS" },
+          "hint": "The bipolar transconductance depends only on current and thermal voltage.",
+          "hint2": "$g_m = I_C/V_T$.",
+          "solution": "$g_{m,BJT} = 1\\text{ mA}/26\\text{ mV} = 38.46$ mS.\nThe exponential characteristic is much steeper than the square law at the same current."
+        },
+        {
+          "id": "l4",
+          "question": "Find the ratio $g_{m,BJT}/g_{m,MOS}$.",
+          "answer": {
+            "type": "decimal",
+            "value": 19.23076923,
+            "display": "19.2",
+            "mistakes": [
+              { "value": 0.052, "rel": 0.02, "message": "That is the inverse ratio — divide the bipolar value by the MOS value." }
+            ]
+          },
+          "hint": "How many times more transconductance does the bipolar device give?",
+          "hint2": "Ratio $= g_{m,BJT}/g_{m,MOS}$.",
+          "solution": "Ratio $= 38.46/2 = 19.2$.\nAt equal current the BJT gives about 19× the transconductance (equivalently $V_{OV}/(2V_T)$). The MOS counters with infinite input resistance at the gate and easier integration — the central trade-off of the two technologies."
+        }
+      ]
+    },
+    {
+      "id": "mic-019",
+      "subject": "microelectronics",
+      "section": "mic-bipolar-vs-mos",
+      "number": 4,
+      "title": "MOS current mirror: copying, compliance, and channel-length modulation",
+      "difficulty": "hard",
+      "statement": "Two NMOS form a current mirror: a resistor from the supply sets the reference current through the diode-connected device. Find the shared gate voltage, the copied current, the minimum output voltage, and the error introduced by channel-length modulation.",
+      "given": [
+        { "label": "$V_{DD}$", "value": "5 V" },
+        { "label": "$R_{REF}$ ($V_{DD}$ to diode drain/gate)", "value": "6 kΩ" },
+        { "label": "$k_1$ (diode-connected)", "value": "1 mA/V²" },
+        { "label": "$k_2$ (output device)", "value": "2 mA/V²" },
+        { "label": "$V_t$ (both)", "value": "1 V" }
+      ],
+      "assumptions": [
+        "Square law; both devices saturated when conducting.",
+        "Levels 1–3: neglect channel-length modulation ($\\lambda = 0$).",
+        "Level 4: $\\lambda = 0.1$ V⁻¹ for both devices; take $V_{GS}$ as found in level 1 (stiff-reference approximation)."
+      ],
+      "params": { "VDD": 5, "RREF": 6000, "k1": 0.001, "k2": 0.002, "Vt": 1, "lam": 0.1, "Vout": 3 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the shared gate-source voltage $V_{GS}$.",
+          "answer": { "type": "decimal", "value": 2, "unit": "V", "display": "2 V" },
+          "hint": "The resistor current equals the square-law current of the diode-connected device.",
+          "hint2": "Equate $(V_{DD}-V_{GS})/R_{REF}$ to the square-law drain current and solve the quadratic for $V_{GS}$.",
+          "solution": "$(5-V_{GS})/6000 = \\frac{10^{-3}}{2}(V_{GS}-1)^2$.\nRearranging: $3V_{GS}^2 - 5V_{GS} - 2 = 0$, with roots $V_{GS} = 2$ V and $V_{GS} = -1/3$ V.\nThe negative root is below threshold — reject it. $V_{GS} = 2$ V.\nThen $I_{REF} = (5-2)/6\\text{ k}\\Omega = 0.5$ mA."
+        },
+        {
+          "id": "l2",
+          "question": "With $\\lambda = 0$, find the output current $I_{out}$.",
+          "answer": { "type": "decimal", "value": 0.001, "unit": "A", "display": "1 mA" },
+          "hint": "With matched thresholds and no channel-length modulation, the mirror copies current scaled by the size ratio.",
+          "hint2": "$I_{out} = I_{REF}(k_2/k_1)$.",
+          "solution": "Both devices share $V_{GS}$, so $I_{out}/I_{REF} = k_2/k_1 = 2$.\n$I_{out} = 2 \\times 0.5\\text{ mA} = 1$ mA.\nThis is the current-mirror principle: a copied (and optionally scaled) current from one reference."
+        },
+        {
+          "id": "l3",
+          "question": "Find the minimum output voltage that keeps the output device saturated.",
+          "answer": { "type": "decimal", "value": 1, "unit": "V", "display": "1 V" },
+          "hint": "The output device must stay in saturation to keep copying.",
+          "hint2": "$V_{out,min} = V_{GS}-V_t$ (the overdrive).",
+          "solution": "$V_{out,min} = V_{OV} = 2-1 = 1$ V.\nBelow this the output device enters triode and its current collapses — the mirror's compliance range starts at one overdrive above ground."
+        },
+        {
+          "id": "l4",
+          "question": "Now $\\lambda = 0.1$ V⁻¹ for both devices and $V_{out} = 3$ V. Using $V_{GS}$ from level 1, estimate $I_{out}$.",
+          "answer": {
+            "type": "decimal",
+            "value": 0.001083333333,
+            "unit": "A",
+            "display": "1.08 mA",
+            "mistakes": [
+              { "value": 0.001, "rel": 0.01, "message": "That ignores channel-length modulation: the output device's current rises with its drain voltage." }
+            ]
+          },
+          "hint": "The two branches now have different drain-source voltages, so their currents differ.",
+          "hint2": "$I_{out} = I_{REF}\\frac{k_2}{k_1}\\frac{1+\\lambda V_{out}}{1+\\lambda V_{DS1}}$ with $V_{DS1} = V_{GS}$.",
+          "solution": "The diode device has $V_{DS1} = V_{GS} = 2$ V; the output device has $V_{DS2} = 3$ V.\n$I_{out} = 1\\text{ mA} \\times \\frac{1+0.1\\times 3}{1+0.1\\times 2} = 1\\text{ mA}\\times\\frac{1.3}{1.2} = 1.083$ mA.\nAn 8.3% copying error from unequal drain voltages — why cascode mirrors exist."
+        }
+      ]
+    },
+    {
+      "id": "mic-020",
+      "subject": "microelectronics",
+      "section": "mic-cs-core",
+      "number": 1,
+      "title": "CS core with fixed gate bias",
+      "difficulty": "easy",
+      "statement": "An NMOS common-source stage has its gate held at a fixed DC voltage and its source grounded (no source resistor). Find the bias current, check the region, and compute the gain.",
+      "given": [
+        { "label": "$V_{DD}$", "value": "1.8 V" },
+        { "label": "$V_{GS}$ (fixed bias)", "value": "0.9 V" },
+        { "label": "$R_D$", "value": "2 kΩ" },
+        { "label": "$V_t$", "value": "0.5 V" },
+        { "label": "$k = \\mu_n C_{ox}(W/L)$", "value": "2 mA/V²" }
+      ],
+      "assumptions": [
+        "Square law in saturation (verify); neglect $r_o$ and body effect.",
+        "No external load; ideal gate bias; source grounded.",
+        "Input coupled to the gate."
+      ],
+      "params": { "VDD": 1.8, "VGS": 0.9, "RD": 2000, "Vt": 0.5, "k": 0.002 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the drain current $I_D$.",
+          "answer": {
+            "type": "decimal",
+            "value": 0.00016,
+            "unit": "A",
+            "display": "0.16 mA",
+            "mistakes": [
+              { "value": 0.00081, "rel": 0.01, "message": "That uses $V_{GS}$ instead of the overdrive $V_{GS}-V_t$ in the square law." }
+            ]
+          },
+          "hint": "Only the voltage above threshold creates the channel.",
+          "hint2": "$I_D = \\frac{k}{2}(V_{GS}-V_t)^2$.",
+          "solution": "$V_{OV} = 0.9-0.5 = 0.4$ V.\n$I_D = \\frac{2\\text{ mA/V}^2}{2}(0.4)^2 = 0.16$ mA."
+        },
+        {
+          "id": "l2",
+          "question": "Find $V_{DS}$ and confirm saturation.",
+          "answer": { "type": "decimal", "value": 1.48, "unit": "V", "display": "1.48 V" },
+          "hint": "The drain sits below the supply by the resistor drop; the source is grounded.",
+          "hint2": "$V_{DS} = V_{DD}-I_D R_D$; compare with the overdrive.",
+          "solution": "$V_{DS} = 1.8 - (0.16\\text{ mA})(2\\text{ k}\\Omega) = 1.48$ V.\n$V_{DS} = 1.48$ V $\\ge V_{OV} = 0.4$ V → saturation ✓."
+        },
+        {
+          "id": "l3",
+          "question": "Find the transconductance $g_m$.",
+          "answer": { "type": "decimal", "value": 0.0008, "unit": "S", "display": "0.8 mS" },
+          "hint": "Transconductance is the process parameter times the overdrive.",
+          "hint2": "$g_m = k(V_{GS}-V_t)$.",
+          "solution": "$g_m = (2\\text{ mA/V}^2)(0.4\\text{ V}) = 0.8$ mS.\nCheck: $2I_D/V_{OV} = 0.32\\text{ mA}/0.4\\text{ V} = 0.8$ mS ✓."
+        },
+        {
+          "id": "l4",
+          "question": "Find the voltage gain $v_{out}/v_{in}$.",
+          "answer": { "type": "decimal", "value": -1.6, "display": "−1.6" },
+          "hint": "Mind the sign.",
+          "hint2": "$A_v = -g_m R_D$.",
+          "solution": "$A_v = -(0.8\\text{ mS})(2\\text{ k}\\Omega) = -1.6$.\nModest gain — at this small overdrive and current, a resistively loaded CS stage is limited by the supply headroom."
+        }
+      ]
+    },
+    {
+      "id": "mic-021",
+      "subject": "microelectronics",
+      "section": "mic-cs-core",
+      "number": 2,
+      "title": "CS with a diode-connected load",
+      "difficulty": "medium",
+      "statement": "The drain resistor is replaced by a diode-connected NMOS (gate tied to drain). Both devices carry the same current. Find the driver's overdrive, the output bias voltage, the two transconductances, and the gain.",
+      "given": [
+        { "label": "$V_{DD}$", "value": "1.8 V" },
+        { "label": "$I_D$ (set by driver gate bias)", "value": "0.2 mA" },
+        { "label": "$k_1$ (driver)", "value": "4 mA/V²" },
+        { "label": "$k_2$ (diode-connected load)", "value": "1 mA/V²" },
+        { "label": "$V_t$ (both)", "value": "0.5 V" }
+      ],
+      "assumptions": [
+        "Square law; neglect $r_o$ and body effect.",
+        "Load's gate tied to its drain; both devices saturated (verify the driver).",
+        "Input at the driver gate; output at the shared drain node."
+      ],
+      "params": { "VDD": 1.8, "ID": 0.0002, "k1": 0.004, "k2": 0.001, "Vt": 0.5 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the driver's overdrive voltage $V_{OV1}$.",
+          "answer": { "type": "decimal", "value": 0.316227766, "unit": "V", "display": "0.316 V" },
+          "hint": "Invert the square law for the driver.",
+          "hint2": "$V_{OV1} = \\sqrt{2I_D/k_1}$.",
+          "solution": "$V_{OV1} = \\sqrt{2(0.2\\text{ mA})/(4\\text{ mA/V}^2)} = \\sqrt{0.1} = 0.316$ V."
+        },
+        {
+          "id": "l2",
+          "question": "Find the output DC voltage.",
+          "answer": { "type": "decimal", "value": 0.667544468, "unit": "V", "display": "0.668 V" },
+          "hint": "The output sits one gate-source drop of the load below the supply.",
+          "hint2": "$V_{out} = V_{DD}-V_{GS2}$ with $V_{GS2} = V_t + \\sqrt{2I_D/k_2}$.",
+          "solution": "$V_{GS2} = 0.5 + \\sqrt{2(0.2)/1} = 0.5+0.632 = 1.132$ V.\n$V_{out} = 1.8 - 1.132 = 0.668$ V.\nDriver check: $V_{DS1} = 0.668$ V $\\ge V_{OV1} = 0.316$ V → saturation ✓. The diode load is always saturated ($V_{DS2} = V_{GS2} > V_{OV2}$)."
+        },
+        {
+          "id": "l3",
+          "question": "Find both transconductances $g_{m1}$ and $g_{m2}$.",
+          "answer": {
+            "type": "multi",
+            "display": "g_m1 = 1.26 mS, g_m2 = 0.632 mS",
+            "parts": [
+              { "key": "gm1", "label": "$g_{m1}$", "type": "decimal", "value": 0.001264911064, "unit": "S", "display": "1.26 mS" },
+              { "key": "gm2", "label": "$g_{m2}$", "type": "decimal", "value": 0.000632455532, "unit": "S", "display": "0.632 mS" }
+            ]
+          },
+          "hint": "Each device's transconductance follows from its own overdrive.",
+          "hint2": "$g_m = 2I_D/V_{OV}$ for each device.",
+          "solution": "$g_{m1} = 2(0.2\\text{ mA})/0.316\\text{ V} = 1.265$ mS.\n$V_{OV2} = 0.632$ V, so $g_{m2} = 0.4\\text{ mA}/0.632\\text{ V} = 0.632$ mS."
+        },
+        {
+          "id": "l4",
+          "question": "Find the voltage gain.",
+          "answer": {
+            "type": "decimal",
+            "value": -2,
+            "display": "−2",
+            "mistakes": [
+              { "value": -4, "rel": 0.01, "message": "That is $k_1/k_2$. The gain is the ratio of transconductances, which scales as the square root of the size ratio." }
+            ]
+          },
+          "hint": "The diode-connected load presents a small-signal resistance of one over $g_m$.",
+          "hint2": "$A_v = -g_{m1}/g_{m2}$.",
+          "solution": "The diode-connected load looks like $1/g_{m2}$ (with $r_o$ neglected).\n$A_v = -g_{m1}/g_{m2} = -1.265/0.632 = -2$.\nEquivalently $A_v = -\\sqrt{k_1/k_2}$: the gain is set by a device-size ratio, independent of bias current — handy in integrated design, but limited to modest values."
+        }
+      ]
+    },
+    {
+      "id": "mic-022",
+      "subject": "microelectronics",
+      "section": "mic-cs-core",
+      "number": 3,
+      "title": "CS with a current-source load: gain set by λ",
+      "difficulty": "hard",
+      "statement": "An NMOS driver with a PMOS current-source load: both devices have finite output resistance. Compute the gain, then find what channel-length modulation parameter would quadruple it.",
+      "given": [
+        { "label": "$I_D$ (both devices)", "value": "0.5 mA" },
+        { "label": "$V_{OV}$ (driver)", "value": "1 V" },
+        { "label": "$\\lambda$ (both devices)", "value": "0.1 V⁻¹" },
+        { "label": "$V_{DD}$", "value": "3 V" },
+        { "label": "Output DC bias", "value": "1.5 V" }
+      ],
+      "assumptions": [
+        "Both devices saturated: each has $V_{DS} = 1.5$ V $\\ge V_{OV} = 1$ V.",
+        "$r_o = 1/(\\lambda I_D)$; $g_m = 2I_D/V_{OV}$.",
+        "Neglect body effect; ideal bias sets the output DC voltage; no external load."
+      ],
+      "params": { "ID": 0.0005, "VOV": 1, "lam": 0.1, "VDD": 3 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the driver's transconductance $g_m$.",
+          "answer": { "type": "decimal", "value": 0.001, "unit": "S", "display": "1 mS" },
+          "hint": "Use the overdrive form of the transconductance.",
+          "hint2": "$g_m = 2I_D/V_{OV}$.",
+          "solution": "$g_m = 2(0.5\\text{ mA})/1\\text{ V} = 1$ mS."
+        },
+        {
+          "id": "l2",
+          "question": "Find each device's output resistance $r_o$.",
+          "answer": { "type": "decimal", "value": 20000, "unit": "Ω", "display": "20 kΩ" },
+          "hint": "Each device's output resistance is set by λ and the bias current.",
+          "hint2": "$r_o = 1/(\\lambda I_D)$.",
+          "solution": "$r_{o1} = r_{o2} = 1/(0.1\\text{ V}^{-1}\\times 0.5\\text{ mA}) = 20$ kΩ."
+        },
+        {
+          "id": "l3",
+          "question": "Find the total resistance at the output node.",
+          "answer": { "type": "decimal", "value": 10000, "unit": "Ω", "display": "10 kΩ" },
+          "hint": "Both output resistances appear together at the drain.",
+          "hint2": "$R_{out} = r_{o1} \\| r_{o2}$.",
+          "solution": "$R_{out} = 20\\|20 = 10$ kΩ.\nThe current-source load contributes its $r_o$ in parallel with the driver's — no resistor needed."
+        },
+        {
+          "id": "l4",
+          "question": "Find the voltage gain.",
+          "answer": {
+            "type": "decimal",
+            "value": -10,
+            "display": "−10",
+            "mistakes": [
+              { "value": -20, "rel": 0.01, "message": "That uses a single $r_o$. The load's output resistance is in parallel with the driver's." }
+            ]
+          },
+          "hint": "The driver works into the combined output resistance.",
+          "hint2": "$A_v = -g_m R_{out}$.",
+          "solution": "$A_v = -(1\\text{ mS})(10\\text{ k}\\Omega) = -10$.\nNote $|A_v| = g_m/(2\\lambda I_D) = 1/(\\lambda V_{OV})$: gain is set by λ and overdrive, not by a resistor."
+        },
+        {
+          "id": "l5",
+          "boss": true,
+          "question": "Boss: what λ (both devices) would give a gain magnitude of 40 at the same bias?",
+          "answer": { "type": "decimal", "value": 0.025, "unit": "V⁻¹", "display": "0.025 V⁻¹" },
+          "hint": "Work backwards: target gain → output resistance → each $r_o$ → λ.",
+          "hint2": "$|A_v| = g_m/(2\\lambda I_D)$; solve for $\\lambda$.",
+          "solution": "Need $R_{out} = |A_v|/g_m = 40/1\\text{ mS} = 40$ kΩ, so each $r_o = 80$ kΩ.\n$\\lambda = 1/(r_o I_D) = 1/(80\\text{ k}\\Omega \\times 0.5\\text{ mA}) = 0.025$ V⁻¹.\nLonger channels give smaller λ — the classic gain-versus-area trade-off."
+        }
+      ]
+    },
+    {
+      "id": "mic-023",
+      "subject": "microelectronics",
+      "section": "mic-cs-degen",
+      "number": 1,
+      "title": "CS with unbypassed source degeneration",
+      "difficulty": "medium",
+      "statement": "A CS stage has a source resistor with no bypass capacitor. Solve the bias quadratic, confirm saturation, and compute the degenerated gain — then compare with the bypassed case.",
+      "given": [
+        { "label": "$V_{DD}$", "value": "5 V" },
+        { "label": "$V_G$ (fixed gate bias)", "value": "2.5 V" },
+        { "label": "$R_S$ (unbypassed)", "value": "1 kΩ" },
+        { "label": "$R_D$", "value": "5 kΩ" },
+        { "label": "$V_t$", "value": "1 V" },
+        { "label": "$k = \\mu_n C_{ox}(W/L)$", "value": "1 mA/V²" }
+      ],
+      "assumptions": [
+        "Square law; neglect $r_o$ and body effect; no external load.",
+        "Ideal gate bias; input coupled to the gate.",
+        "Keep the quadratic root with $V_{GS} > V_t$."
+      ],
+      "params": { "VDD": 5, "VG": 2.5, "RS": 1000, "RD": 5000, "Vt": 1, "k": 0.001 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the drain current $I_D$.",
+          "answer": {
+            "type": "decimal",
+            "value": 0.0005,
+            "unit": "A",
+            "display": "0.5 mA",
+            "mistakes": [
+              { "value": 0.0045, "rel": 0.01, "message": "That is the other quadratic root: it gives $V_{GS}$ below threshold, so the device would be off. Reject it." }
+            ]
+          },
+          "hint": "The source voltage rises with the drain current; you will get two roots.",
+          "hint2": "Solve $I_D = \\frac{k}{2}(V_G - I_D R_S - V_t)^2$ and keep the root with $V_{GS} > V_t$.",
+          "solution": "$V_{GS} = 2.5 - 1000 I_D$; assuming saturation:\n$I_D = \\frac{10^{-3}}{2}(1.5-1000 I_D)^2$ → roots $I_D = 0.5$ mA and $4.5$ mA.\nThe larger root gives $V_{GS} = 2.5-4.5 = -2$ V $< V_t$ — reject.\n$I_D = 0.5$ mA, $V_{GS} = 2$ V, $V_{OV} = 1$ V."
+        },
+        {
+          "id": "l2",
+          "question": "Find $V_{DS}$ and confirm saturation.",
+          "answer": { "type": "decimal", "value": 2, "unit": "V", "display": "2 V" },
+          "hint": "Subtract both resistor drops from the supply.",
+          "hint2": "$V_{DS} = V_{DD}-I_D(R_D+R_S)$; compare with the overdrive.",
+          "solution": "$V_{DS} = 5 - (0.5\\text{ mA})(6\\text{ k}\\Omega) = 2$ V.\n$V_{DS} = 2$ V $\\ge V_{OV} = 1$ V → saturation ✓."
+        },
+        {
+          "id": "l3",
+          "question": "Find the voltage gain with $R_S$ unbypassed.",
+          "answer": { "type": "decimal", "value": -2.5, "display": "−2.5" },
+          "hint": "The source resistor feeds part of the input back to the source terminal.",
+          "hint2": "$A_v = -g_m R_D/(1+g_m R_S)$ with $g_m = k(V_{GS}-V_t)$.",
+          "solution": "$g_m = (1\\text{ mA/V}^2)(1\\text{ V}) = 1$ mS.\n$A_v = -(1\\text{ mS})(5\\text{ k}\\Omega)/(1+1\\text{ mS}\\times 1\\text{ k}\\Omega) = -5/2 = -2.5$.\nDegeneration halves the gain here, in exchange for linearity and bias stability."
+        },
+        {
+          "id": "l4",
+          "boss": true,
+          "question": "Boss: a large capacitor is added across $R_S$. Find the new gain.",
+          "answer": { "type": "decimal", "value": -5, "display": "−5" },
+          "hint": "With the source at AC ground the degeneration disappears.",
+          "hint2": "$A_v = -g_m R_D$.",
+          "solution": "The bypass capacitor shorts $R_S$ for AC (the DC bias is unchanged).\n$A_v = -g_m R_D = -(1\\text{ mS})(5\\text{ k}\\Omega) = -5$.\nThe bypass doubles the gain — the same trade as in the BJT common-emitter stage."
+        }
+      ]
+    },
+    {
+      "id": "mic-024",
+      "subject": "microelectronics",
+      "section": "mic-cs-degen",
+      "number": 2,
+      "title": "Design a degenerated CS bias from specifications",
+      "difficulty": "hard",
+      "statement": "Design the full bias of a degenerated CS stage: target current, drain voltage and gain are specified. Choose $R_D$, $R_S$ and the gate divider (total divider resistance specified), then verify the operating point.",
+      "given": [
+        { "label": "$V_{DD}$", "value": "3 V" },
+        { "label": "Target $I_D$", "value": "0.25 mA" },
+        { "label": "Target $V_D$", "value": "1.5 V" },
+        { "label": "Target $A_v$", "value": "−4" },
+        { "label": "$k = \\mu_n C_{ox}(W/L)$", "value": "2 mA/V²" },
+        { "label": "$V_t$", "value": "0.5 V" },
+        { "label": "$R_1+R_2$ (divider total)", "value": "800 kΩ" }
+      ],
+      "assumptions": [
+        "Square law; neglect $r_o$ and body effect.",
+        "$R_S$ unbypassed; ideal divider (no gate current).",
+        "Saturation must be verified at the end."
+      ],
+      "params": { "VDD": 3, "ID": 0.00025, "VD": 1.5, "Av": 4, "k": 0.002, "Vt": 0.5, "Rsum": 800000 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Choose $R_D$ to meet the target drain voltage.",
+          "answer": { "type": "decimal", "value": 6000, "unit": "Ω", "display": "6 kΩ" },
+          "hint": "The drain resistor drops the difference between supply and target drain voltage.",
+          "hint2": "$R_D = (V_{DD}-V_D)/I_D$.",
+          "solution": "$R_D = (3-1.5)/0.25\\text{ mA} = 6$ kΩ."
+        },
+        {
+          "id": "l2",
+          "question": "Choose $R_S$ to meet the target gain.",
+          "answer": { "type": "decimal", "value": 500, "unit": "Ω", "display": "500 Ω" },
+          "hint": "The gain target fixes the total source-side resistance; subtract the intrinsic part.",
+          "hint2": "$|A_v| = g_m R_D/(1+g_m R_S)$ with $g_m = 2I_D/V_{OV}$ and $V_{OV} = \\sqrt{2I_D/k}$.",
+          "solution": "$V_{OV} = \\sqrt{2(0.25)/2} = 0.5$ V; $g_m = 2(0.25\\text{ mA})/0.5\\text{ V} = 1$ mS.\n$4 = (1\\text{ mS})(6\\text{ k}\\Omega)/(1+g_m R_S)$ → $1+g_m R_S = 1.5$ → $R_S = 0.5/1\\text{ mS} = 500$ Ω."
+        },
+        {
+          "id": "l3",
+          "question": "What gate voltage must the divider produce?",
+          "answer": { "type": "decimal", "value": 1.125, "unit": "V", "display": "1.125 V" },
+          "hint": "The gate must sit one gate-source drop above the source.",
+          "hint2": "$V_G = I_D R_S + V_t + V_{OV}$.",
+          "solution": "$V_S = (0.25\\text{ mA})(500\\text{ Ω}) = 0.125$ V.\n$V_{GS} = V_t + V_{OV} = 1$ V.\n$V_G = 0.125 + 1 = 1.125$ V."
+        },
+        {
+          "id": "l4",
+          "question": "Find $R_1$ (top) and $R_2$ (bottom) with the specified total resistance.",
+          "answer": {
+            "type": "multi",
+            "display": "R₁ = 500 kΩ, R₂ = 300 kΩ",
+            "parts": [
+              { "key": "r1", "label": "$R_1$", "type": "decimal", "value": 500000, "unit": "Ω", "display": "500 kΩ" },
+              { "key": "r2", "label": "$R_2$", "type": "decimal", "value": 300000, "unit": "Ω", "display": "300 kΩ" }
+            ]
+          },
+          "hint": "The divider ratio must produce the gate voltage; the total resistance is specified.",
+          "hint2": "$R_2/(R_1+R_2) = V_G/V_{DD}$.",
+          "solution": "Ratio $= 1.125/3 = 0.375$.\n$R_2 = 0.375 \\times 800\\text{ k}\\Omega = 300$ kΩ; $R_1 = 500$ kΩ.\nLarge resistors are fine: the gate draws no DC current."
+        },
+        {
+          "id": "l5",
+          "question": "Verify: find $V_{DS}$ and confirm saturation.",
+          "answer": { "type": "decimal", "value": 1.375, "unit": "V", "display": "1.375 V" },
+          "hint": "Drain minus source voltage.",
+          "hint2": "$V_{DS} = V_D - I_D R_S$; compare with the overdrive.",
+          "solution": "$V_{DS} = 1.5 - 0.125 = 1.375$ V $\\ge V_{OV} = 0.5$ V → saturation ✓.\nThe design is consistent: all targets met with comfortable headroom."
+        }
+      ]
+    },
+    {
+      "id": "mic-025",
+      "subject": "microelectronics",
+      "section": "mic-source-follower",
+      "number": 1,
+      "title": "Source follower: gain below unity, low output resistance",
+      "difficulty": "easy",
+      "statement": "An NMOS source follower (common-drain) is biased at a known current. Find the overdrive, transconductance, gain and output resistance. The body is tied to the source.",
+      "given": [
+        { "label": "$I_D$ (bias established)", "value": "1 mA" },
+        { "label": "$k = \\mu_n C_{ox}(W/L)$", "value": "2 mA/V²" },
+        { "label": "$V_t$", "value": "1 V" },
+        { "label": "$R_S$", "value": "500 Ω" },
+        { "label": "$V_{DD}$", "value": "3 V" }
+      ],
+      "assumptions": [
+        "Square law; saturation (verify); neglect $r_o$.",
+        "Body tied to source (no body effect).",
+        "Gate draws no current; output at the source; drain at AC ground."
+      ],
+      "params": { "ID": 0.001, "k": 0.002, "Vt": 1, "RS": 500, "VDD": 3 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the overdrive voltage $V_{OV}$.",
+          "answer": { "type": "decimal", "value": 1, "unit": "V", "display": "1 V" },
+          "hint": "Invert the square law.",
+          "hint2": "$V_{OV} = \\sqrt{2I_D/k}$.",
+          "solution": "$V_{OV} = \\sqrt{2(1\\text{ mA})/(2\\text{ mA/V}^2)} = 1$ V.\nBias check: $V_S = I_D R_S = 0.5$ V, $V_{GS} = 2$ V, $V_{DS} = 3-0.5 = 2.5$ V $\\ge V_{OV}$ → saturation ✓."
+        },
+        {
+          "id": "l2",
+          "question": "Find the transconductance $g_m$.",
+          "answer": { "type": "decimal", "value": 0.002, "unit": "S", "display": "2 mS" },
+          "hint": "Use the overdrive.",
+          "hint2": "$g_m = k V_{OV}$.",
+          "solution": "$g_m = (2\\text{ mA/V}^2)(1\\text{ V}) = 2$ mS."
+        },
+        {
+          "id": "l3",
+          "question": "Find the voltage gain $v_{out}/v_{in}$.",
+          "answer": {
+            "type": "decimal",
+            "value": 0.5,
+            "display": "0.5",
+            "mistakes": [
+              { "value": 1, "rel": 0.01, "message": "A resistively loaded MOS follower has gain below unity: the source follows only part of the gate swing." }
+            ]
+          },
+          "hint": "The output is taken across the source resistor, inside a feedback loop.",
+          "hint2": "$A_v = g_m R_S/(1+g_m R_S)$.",
+          "solution": "$A_v = (2\\text{ mS})(500\\text{ Ω})/[1+(2\\text{ mS})(500\\text{ Ω})] = 1/2 = 0.5$.\nUnlike the BJT follower (gain near unity thanks to large β), the MOS follower's gain is limited by $g_m R_S$."
+        },
+        {
+          "id": "l4",
+          "question": "Find the output resistance at the source.",
+          "answer": { "type": "decimal", "value": 250, "unit": "Ω", "display": "250 Ω" },
+          "hint": "Looking into the source sees the inverse transconductance, in parallel with $R_S$.",
+          "hint2": "$R_{out} = (1/g_m) \\| R_S$.",
+          "solution": "$1/g_m = 500$ Ω; $R_{out} = 500\\|500 = 250$ Ω.\nLow output resistance — the follower buffers voltage, even with modest gain."
+        }
+      ]
+    },
+    {
+      "id": "mic-026",
+      "subject": "microelectronics",
+      "section": "mic-source-follower",
+      "number": 2,
+      "title": "Source follower with body effect",
+      "difficulty": "medium",
+      "statement": "Now the body is grounded instead of tied to the source, so the threshold voltage varies with the output. Model this with a body transconductance and recompute the gain and output resistance.",
+      "given": [
+        { "label": "$I_D$ (bias established)", "value": "0.5 mA" },
+        { "label": "$k = \\mu_n C_{ox}(W/L)$", "value": "1 mA/V²" },
+        { "label": "$V_t$", "value": "1 V" },
+        { "label": "$R_S$", "value": "2 kΩ" },
+        { "label": "$\\chi$ ($g_{mb} = \\chi g_m$)", "value": "0.25" },
+        { "label": "$V_{DD}$", "value": "5 V" },
+        { "label": "Gate DC bias", "value": "3 V" }
+      ],
+      "assumptions": [
+        "Square law; $g_{mb} = \\chi g_m$ with constant $\\chi$.",
+        "Neglect $r_o$; saturation (verify).",
+        "Body at AC ground; output at the source."
+      ],
+      "params": { "ID": 0.0005, "k": 0.001, "Vt": 1, "RS": 2000, "chi": 0.25, "VDD": 5, "VG": 3 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the body transconductance $g_{mb}$.",
+          "answer": { "type": "decimal", "value": 0.00025, "unit": "S", "display": "0.25 mS" },
+          "hint": "The body acts like a second, weaker gate.",
+          "hint2": "$g_{mb} = \\chi g_m$ with $g_m = k V_{OV}$ and $V_{OV} = \\sqrt{2I_D/k}$.",
+          "solution": "$V_{OV} = \\sqrt{2(0.5)/1} = 1$ V; $g_m = 1$ mS.\n$g_{mb} = 0.25 \\times 1\\text{ mS} = 0.25$ mS.\nBias check: $V_S = 1$ V, $V_{GS} = 2$ V, $V_{DS} = 4$ V $\\ge V_{OV}$ → saturation ✓."
+        },
+        {
+          "id": "l2",
+          "question": "Find the voltage gain with the body grounded.",
+          "answer": {
+            "type": "decimal",
+            "value": 0.5714285714,
+            "display": "0.571",
+            "mistakes": [
+              { "value": 0.6666666667, "rel": 0.01, "message": "That ignores the body effect. With the body grounded, $g_{mb}$ adds to $g_m$ in the denominator." }
+            ]
+          },
+          "hint": "Both transconductances now drive the source node.",
+          "hint2": "$A_v = g_m R_S/[1+(g_m+g_{mb})R_S]$.",
+          "solution": "$A_v = (1\\text{ mS})(2\\text{ k}\\Omega)/[1+(1.25\\text{ mS})(2\\text{ k}\\Omega)] = 2/3.5 = 0.571$.\nThe body acts as a second input that opposes the gate: as the source rises, $V_{BS}$ becomes more negative, raising $V_t$ and fighting the rise."
+        },
+        {
+          "id": "l3",
+          "question": "Find the output resistance.",
+          "answer": { "type": "decimal", "value": 571.4285714, "unit": "Ω", "display": "571 Ω" },
+          "hint": "The inverse of the combined transconductance, in parallel with $R_S$.",
+          "hint2": "$R_{out} = [1/(g_m+g_{mb})] \\| R_S$.",
+          "solution": "$1/(g_m+g_{mb}) = 1/1.25\\text{ mS} = 800$ Ω.\n$R_{out} = 800\\|2000 = 571$ Ω."
+        },
+        {
+          "id": "l4",
+          "boss": true,
+          "question": "Boss: if the body were tied to the source instead, what would the gain be?",
+          "answer": { "type": "decimal", "value": 0.6666666667, "display": "0.667" },
+          "hint": "Tying body to source removes the body transconductance.",
+          "hint2": "$A_v = g_m R_S/(1+g_m R_S)$.",
+          "solution": "$A_v = 2/(1+2) = 0.667$.\nBody effect costs about 0.095 of gain here — one reason integrated followers often use a separate well tied to the source, or PMOS devices."
+        }
+      ]
+    },
+    {
+      "id": "mic-027",
+      "subject": "microelectronics",
+      "section": "mic-cg-comparison",
+      "number": 1,
+      "title": "Common-gate stage: low input resistance, non-inverting gain",
+      "difficulty": "medium",
+      "statement": "The gate is at AC ground, the signal enters the source through a coupling capacitor, and the output leaves the drain. Find the transconductance, the resistance looking into the source, and the gain with source attenuation.",
+      "given": [
+        { "label": "$I_D$ (bias established)", "value": "0.5 mA" },
+        { "label": "$k = \\mu_n C_{ox}(W/L)$", "value": "1 mA/V²" },
+        { "label": "$V_t$", "value": "1 V" },
+        { "label": "$R_D$", "value": "4 kΩ" },
+        { "label": "$R_S$ (source to ground)", "value": "2 kΩ" },
+        { "label": "$V_G$ (gate bias)", "value": "3 V" },
+        { "label": "$V_{DD}$", "value": "5 V" },
+        { "label": "$R_{sig}$", "value": "500 Ω" }
+      ],
+      "assumptions": [
+        "Square law; neglect $r_o$ and body effect.",
+        "Gate at AC ground; input coupled to the source node.",
+        "Bias consistency: $V_S = I_D R_S$, $V_{GS} = V_G - V_S$."
+      ],
+      "params": { "ID": 0.0005, "k": 0.001, "Vt": 1, "RD": 4000, "RS": 2000, "VG": 3, "VDD": 5, "Rsig": 500 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the transconductance $g_m$.",
+          "answer": { "type": "decimal", "value": 0.001, "unit": "S", "display": "1 mS" },
+          "hint": "Find the overdrive from the bias current.",
+          "hint2": "$V_{OV} = \\sqrt{2I_D/k}$, then $g_m = k V_{OV}$.",
+          "solution": "$V_{OV} = \\sqrt{2(0.5)/1} = 1$ V; $g_m = 1$ mS.\nBias check: $V_S = 1$ V, $V_{GS} = 3-1 = 2$ V ✓, $V_D = 5-2 = 3$ V, $V_{DS} = 2$ V $\\ge V_{OV}$ → saturation ✓."
+        },
+        {
+          "id": "l2",
+          "question": "Find the resistance looking into the source terminal of the transistor (excluding $R_S$).",
+          "answer": { "type": "decimal", "value": 1000, "unit": "Ω", "display": "1 kΩ" },
+          "hint": "Looking into the source of a device with its gate grounded sees a small resistance.",
+          "hint2": "The resistance looking into the source is the inverse of the transconductance.",
+          "solution": "$R_{in,source} = 1/g_m = 1$ kΩ.\nWith $r_o$ neglected and the gate at AC ground, a test voltage at the source draws $g_m v_x$ — the same reflection rule as the BJT emitter, with $(\\beta+1)$ replaced by the MOS's infinite current gain."
+        },
+        {
+          "id": "l3",
+          "question": "Find the gain from the source node to the drain.",
+          "answer": { "type": "decimal", "value": 4, "display": "+4" },
+          "hint": "A rising source voltage reduces $V_{GS}$ and lets the drain rise — check the sign.",
+          "hint2": "$A_v = +g_m R_D$.",
+          "solution": "$A_v = +(1\\text{ mS})(4\\text{ k}\\Omega) = +4$.\nNon-inverting, like the common-base stage: the input drives the source/emitter terminal."
+        },
+        {
+          "id": "l4",
+          "question": "Find the overall gain $v_{out}/v_{sig}$ (include $R_S$ in the input resistance).",
+          "answer": {
+            "type": "decimal",
+            "value": 2.285714286,
+            "display": "+2.29",
+            "mistakes": [
+              { "value": 4, "rel": 0.01, "message": "That ignores the input divider: $R_S$ appears in parallel with the resistance looking into the source." }
+            ]
+          },
+          "hint": "The total input resistance includes the bias resistor at the source.",
+          "hint2": "$G_v = A_v\\,(R_{in}\\|R_S)/(R_{in}\\|R_S + R_{sig})$.",
+          "solution": "$R_{in,total} = 1\\text{ k}\\Omega \\| 2\\text{ k}\\Omega = 667$ Ω.\n$G_v = 4 \\times 667/(667+500) = 4 \\times 0.571 = +2.29$.\nAlmost half the signal is lost at the input — common-gate, like common-base, wants a low-impedance drive."
+        }
+      ]
+    },
+    {
+      "id": "mic-028",
+      "subject": "microelectronics",
+      "section": "mic-cg-comparison",
+      "number": 2,
+      "title": "Three MOS topologies, one device: a quantitative comparison",
+      "difficulty": "hard",
+      "statement": "The same transistor (same $g_m$) is used in common-source, common-gate and common-drain configurations with equal load resistances. Compute the gain and key resistances of each, and read off the trade-offs.",
+      "given": [
+        { "label": "$g_m$ (all three stages)", "value": "2 mS" },
+        { "label": "$R_D$ (CS and CG loads)", "value": "2 kΩ" },
+        { "label": "$R_S$ (CD source resistor)", "value": "2 kΩ" }
+      ],
+      "assumptions": [
+        "Each stage properly biased in saturation; neglect $r_o$ and body effect.",
+        "CS: input at gate, output at drain. CG: input at source (ideal drive), gate at AC ground, output at drain. CD: input at gate, output at source.",
+        "No external loads."
+      ],
+      "params": { "gm": 0.002, "RD": 2000, "RS": 2000 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the common-source voltage gain.",
+          "answer": { "type": "decimal", "value": -4, "display": "−4" },
+          "hint": "The gate drives the device and the output is inverted at the drain.",
+          "hint2": "$A_v = -g_m R_D$.",
+          "solution": "$A_{v,CS} = -(2\\text{ mS})(2\\text{ k}\\Omega) = -4$.\nThe CS input resistance is (ideally) infinite — the gate draws no current."
+        },
+        {
+          "id": "l2",
+          "question": "Find the common-gate voltage gain and its input resistance.",
+          "answer": {
+            "type": "multi",
+            "display": "A_v = +4, R_in = 500 Ω",
+            "parts": [
+              { "key": "av", "label": "$A_v$", "type": "decimal", "value": 4, "display": "+4" },
+              { "key": "rin", "label": "$R_{in}$", "type": "decimal", "value": 500, "unit": "Ω", "display": "500 Ω" }
+            ]
+          },
+          "hint": "The common-gate stage is non-inverting and presents a low input resistance.",
+          "hint2": "$A_v = +g_m R_D$; the input resistance is the inverse transconductance.",
+          "solution": "$A_{v,CG} = +(2\\text{ mS})(2\\text{ k}\\Omega) = +4$; $R_{in,CG} = 1/g_m = 500$ Ω.\nSame gain magnitude as CS, but non-inverting and with a low input resistance — a current buffer."
+        },
+        {
+          "id": "l3",
+          "question": "Find the common-drain (source follower) voltage gain.",
+          "answer": { "type": "decimal", "value": 0.8, "display": "0.8" },
+          "hint": "The follower's gain is a ratio below unity.",
+          "hint2": "$A_v = g_m R_S/(1+g_m R_S)$.",
+          "solution": "$A_{v,CD} = (2\\text{ mS})(2\\text{ k}\\Omega)/[1+(2\\text{ mS})(2\\text{ k}\\Omega)] = 4/5 = 0.8$.\nThe follower gives up voltage gain to buffer."
+        },
+        {
+          "id": "l4",
+          "question": "Find the common-drain output resistance.",
+          "answer": { "type": "decimal", "value": 400, "unit": "Ω", "display": "400 Ω" },
+          "hint": "Looking back into the source: inverse transconductance in parallel with the source resistor.",
+          "hint2": "$R_{out} = (1/g_m) \\| R_S$.",
+          "solution": "$R_{out,CD} = 500\\|2000 = 400$ Ω.\nSummary: CS — high gain, infinite input resistance, inverting. CG — same gain magnitude, low input resistance, non-inverting. CD — gain below unity, infinite input resistance, low output resistance. Pick the topology by which port property matters."
+        }
+      ]
+    },
+    {
+      "id": "mic-029",
+      "subject": "microelectronics",
+      "section": "mic-opamp-blackbox",
+      "number": 1,
+      "title": "Non-inverting amplifier with finite open-loop gain",
+      "difficulty": "easy",
+      "statement": "An op-amp with finite open-loop gain is wired as a non-inverting amplifier. Compare the ideal and actual closed-loop gains and quantify the error.",
+      "given": [
+        { "label": "$R_1$ (inverting input to ground)", "value": "1 kΩ" },
+        { "label": "$R_2$ (output to inverting input)", "value": "9 kΩ" },
+        { "label": "$A_{OL}$ (open-loop gain)", "value": "1000" }
+      ],
+      "assumptions": [
+        "Otherwise ideal: infinite input impedance, zero output impedance.",
+        "Negative feedback; output not saturated (supplies sufficient)."
+      ],
+      "params": { "R1": 1000, "R2": 9000, "A": 1000 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the ideal closed-loop gain (infinite open-loop gain).",
+          "answer": { "type": "decimal", "value": 10, "display": "10" },
+          "hint": "With infinite open-loop gain the two inputs are at the same voltage.",
+          "hint2": "$A_{ideal} = 1 + R_2/R_1$.",
+          "solution": "$A_{ideal} = 1 + 9/1 = 10$.\nThe virtual-short condition makes the feedback divider set the gain."
+        },
+        {
+          "id": "l2",
+          "question": "Find the feedback factor β (fraction of the output fed back).",
+          "answer": { "type": "decimal", "value": 0.1, "display": "0.1" },
+          "hint": "The feedback network attenuates the output on its way back to the inverting input.",
+          "hint2": "$\\beta = R_1/(R_1+R_2)$.",
+          "solution": "$\\beta = 1/(1+9) = 0.1$."
+        },
+        {
+          "id": "l3",
+          "question": "Find the actual closed-loop gain with $A_{OL} = 1000$.",
+          "answer": {
+            "type": "decimal",
+            "value": 9.900990099,
+            "rel": 0.005,
+            "display": "9.90",
+            "mistakes": [
+              { "value": 10, "rel": 0.001, "message": "That is the ideal gain. Finite open-loop gain leaves a small error: the inputs are not exactly equal." }
+            ]
+          },
+          "hint": "The differential input voltage is no longer zero.",
+          "hint2": "$A_{cl} = A_{OL}/(1+A_{OL}\\beta)$.",
+          "solution": "$A_{cl} = 1000/(1+1000\\times 0.1) = 1000/101 = 9.901$.\nThe loop gain $A_{OL}\\beta = 100$ sets the accuracy."
+        },
+        {
+          "id": "l4",
+          "question": "By what percentage does the actual gain fall short of the ideal?",
+          "answer": { "type": "decimal", "value": 0.9900990099, "unit": "%", "display": "0.99 %" },
+          "hint": "Compare the shortfall with the ideal value.",
+          "hint2": "Error $= (A_{ideal}-A_{cl})/A_{ideal}$, expressed as a percentage.",
+          "solution": "Error $= (10-9.901)/10 = 0.0099 = 0.99\\%$.\nEquivalently $1/(1+A_{OL}\\beta) \\approx 1/101$: about one part in the loop gain."
+        }
+      ]
+    },
+    {
+      "id": "mic-030",
+      "subject": "microelectronics",
+      "section": "mic-opamp-blackbox",
+      "number": 2,
+      "title": "Inverting amplifier: finite gain, input resistance, and a design bound",
+      "difficulty": "hard",
+      "statement": "An inverting amplifier uses a finite-gain op-amp. Find the actual gain and the input resistance seen by the source — the summing node is not a perfect virtual ground — then find the minimum open-loop gain for one-percent accuracy.",
+      "given": [
+        { "label": "$R_1$ (input resistor)", "value": "1 kΩ" },
+        { "label": "$R_2$ (feedback resistor)", "value": "10 kΩ" },
+        { "label": "$A_{OL}$", "value": "500" }
+      ],
+      "assumptions": [
+        "Otherwise ideal: infinite input impedance, zero output impedance.",
+        "Non-inverting input grounded; output not saturated.",
+        "$v_{out} = -A_{OL} v_x$ where $v_x$ is the inverting-input voltage."
+      ],
+      "params": { "R1": 1000, "R2": 10000, "A": 500 },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the ideal closed-loop gain.",
+          "answer": { "type": "decimal", "value": -10, "display": "−10" },
+          "hint": "With a perfect virtual ground the input current flows entirely through the feedback resistor.",
+          "hint2": "$A_{ideal} = -R_2/R_1$.",
+          "solution": "$A_{ideal} = -10/1 = -10$."
+        },
+        {
+          "id": "l2",
+          "question": "Find the actual closed-loop gain with $A_{OL} = 500$.",
+          "answer": {
+            "type": "decimal",
+            "value": -9.784735812,
+            "rel": 0.005,
+            "display": "−9.78",
+            "mistakes": [
+              { "value": -10, "rel": 0.005, "message": "That is the ideal gain; finite open-loop gain moves the summing node off ground." }
+            ]
+          },
+          "hint": "The inverting input sits at a small nonzero voltage.",
+          "hint2": "$A_{cl} = -A_{OL}R_2/[R_2+(1+A_{OL})R_1]$.",
+          "solution": "KCL at the summing node with $v_{out} = -A v_x$:\n$(v_{in}-v_x)/R_1 = (v_x-v_{out})/R_2$ → $v_x = v_{in}R_2/[R_2+(1+A)R_1]$.\n$A_{cl} = -A R_2/[R_2+(1+A)R_1] = -500\\times 10\\text{ k}/(10\\text{ k}+501\\times 1\\text{ k}) = -9.785$."
+        },
+        {
+          "id": "l3",
+          "question": "Find the input resistance seen by the source.",
+          "answer": { "type": "decimal", "value": 1019.96008, "unit": "Ω", "display": "1.02 kΩ" },
+          "hint": "The summing node is slightly above ground in magnitude, so slightly less current flows than in the ideal case.",
+          "hint2": "$R_{in} = R_1/(1-v_x/v_{in})$ with $v_x/v_{in} = R_2/[R_2+(1+A_{OL})R_1]$.",
+          "solution": "$v_x/v_{in} = 10/511 = 0.01957$ (positive for a negative gain: the node moves against the input).\n$i_{in} = (v_{in}-v_x)/R_1$, so $R_{in} = R_1/(1-0.01957) = 1000/0.98043 = 1020$ Ω.\nSlightly above $R_1$: the imperfect virtual ground reduces the input current."
+        },
+        {
+          "id": "l4",
+          "boss": true,
+          "question": "Boss: find the minimum open-loop gain for the closed-loop gain magnitude to be within 1% of the ideal.",
+          "answer": { "type": "integer", "value": 1089, "display": "1089" },
+          "hint": "Require the actual gain magnitude to reach ninety-nine percent of the ideal.",
+          "hint2": "Set $A R_2/[R_2+(1+A)R_1] = 0.99\\,R_2/R_1$ and solve for $A$.",
+          "solution": "With the resistor values: $|A_{cl}| = 10A/(11+A)$. Require $\\ge 9.9$:\n$10A \\ge 9.9(11+A)$ → $0.1A \\ge 108.9$ → $A \\ge 1089$.\nCheck: $A = 1089$ gives $|A_{cl}| = 10890/1100 = 9.9$ exactly — one percent below ideal."
         }
       ]
     }

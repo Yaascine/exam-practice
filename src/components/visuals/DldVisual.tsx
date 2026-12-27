@@ -162,6 +162,127 @@ function StateDiagram({ v }: { v: Dld }) {
   );
 }
 
+interface Gate { id: string; type: string; in: string[]; x: number; y: number }
+
+function gateEval(type: string, ins: number[]): number {
+  const a = ins[0] ?? 0, b = ins[1] ?? 0;
+  switch (type) {
+    case 'AND': return a & b;
+    case 'OR': return a | b;
+    case 'NOT': return a ? 0 : 1;
+    case 'NAND': return a & b ? 0 : 1;
+    case 'NOR': return a | b ? 0 : 1;
+    case 'XOR': return a ^ b;
+    case 'XNOR': return a ^ b ? 0 : 1;
+    default: return 0;
+  }
+}
+
+function GateSchematic({ v }: { v: Dld }) {
+  const inputs = (v.inputs as string[]) ?? [];
+  const gates = (v.gates as Gate[]) ?? [];
+  const output = v.output as string;
+  const [vals, setVals] = useState<Record<string, number>>(Object.fromEntries(inputs.map((i) => [i, 0])));
+
+  const compute = (id: string, seen: Set<string>): number => {
+    if (id in vals) return vals[id];
+    if (seen.has(id)) return 0;
+    seen.add(id);
+    const g = gates.find((x) => x.id === id);
+    if (!g) return 0;
+    const ins = g.in.map((s) => compute(s, seen));
+    return gateEval(g.type, ins);
+  };
+  const outVal = output ? compute(output, new Set()) : 0;
+  const inputY = (i: number) => 50 + i * 60;
+  const pos: Record<string, { x: number; y: number }> = Object.fromEntries(inputs.map((n, i) => [n, { x: 40, y: inputY(i) }]));
+  gates.forEach((g) => { pos[g.id] = { x: g.x, y: g.y }; });
+
+  return (
+    <div className="visual-card">
+      <svg viewBox="0 0 440 240" className="state-svg" role="img" aria-label="Logic gate schematic">
+        {gates.map((g) =>
+          g.in.map((s, k) => {
+            const a = pos[s], b = pos[g.id];
+            if (!a || !b) return null;
+            return <line key={`${g.id}-${k}`} x1={a.x + 14} y1={a.y} x2={b.x - 22} y2={b.y + (k - (g.in.length - 1) / 2) * 10} stroke="currentColor" strokeWidth="1.3" />;
+          })
+        )}
+        {inputs.map((n, i) => (
+          <g key={n}>
+            <circle cx={40} cy={inputY(i)} r="12" fill={vals[n] ? 'var(--accent-soft)' : 'var(--card)'} stroke="currentColor" strokeWidth="1.4" />
+            <text x={40} y={inputY(i) + 4} textAnchor="middle" fontSize="11" fill="currentColor">{vals[n]}</text>
+            <text x={40} y={inputY(i) - 18} textAnchor="middle" fontSize="11" fill="var(--muted)">{n}</text>
+          </g>
+        ))}
+        {gates.map((g) => (
+          <g key={g.id}>
+            <rect x={g.x - 22} y={g.y - 16} width="44" height="32" rx="6" fill="var(--card)" stroke="currentColor" strokeWidth="1.4" />
+            <text x={g.x} y={g.y + 4} textAnchor="middle" fontSize="10" fill="currentColor">{g.type}</text>
+            <text x={g.x + 30} y={g.y - 18} textAnchor="middle" fontSize="10" fill="var(--accent)">{compute(g.id, new Set())}</text>
+          </g>
+        ))}
+        {output && pos[output] && (
+          <g>
+            <line x1={pos[output].x + 22} y1={pos[output].y} x2={410} y2={pos[output].y} stroke="currentColor" strokeWidth="1.3" />
+            <circle cx={410} cy={pos[output].y} r="12" fill={outVal ? 'var(--good-soft)' : 'var(--card)'} stroke="var(--good)" strokeWidth="1.6" />
+            <text x={410} y={pos[output].y + 4} textAnchor="middle" fontSize="11" fill="currentColor">{outVal}</text>
+            <text x={410} y={pos[output].y - 18} textAnchor="middle" fontSize="11" fill="var(--muted)">F</text>
+          </g>
+        )}
+      </svg>
+      <div className="clock-row">
+        {inputs.map((n) => (
+          <button key={n} type="button" className={`chip-btn ${vals[n] ? 'active' : ''}`} onClick={() => setVals((p) => ({ ...p, [n]: p[n] ? 0 : 1 }))}>
+            {n} = {vals[n]}
+          </button>
+        ))}
+        <span className="visual-note">Toggle inputs; the output propagates live.</span>
+      </div>
+    </div>
+  );
+}
+
+function TimingDiagram({ v }: { v: Dld }) {
+  const signals = (v.signals as { name: string; values: number[] }[]) ?? [];
+  const cycles = Math.max(...signals.map((s) => s.values.length), 1);
+  const [t, setT] = useState(0);
+  const W = 440, rowH = 34, left = 60, cw = (W - left - 20) / cycles;
+  const wave = (values: number[], y: number) => {
+    let d = `M ${left} ${y + (values[0] ? 0 : 16)}`;
+    for (let i = 0; i < cycles; i++) {
+      const x0 = left + i * cw, x1 = left + (i + 1) * cw;
+      const lvl = y + (values[i] ? 0 : 16);
+      d += ` L ${x0} ${lvl} L ${x1} ${lvl}`;
+    }
+    return d;
+  };
+  const clockVals = Array.from({ length: cycles * 2 }, (_, i) => i % 2);
+  return (
+    <div className="visual-card">
+      <svg viewBox={`0 0 ${W} ${rowH * (signals.length + 1) + 20}`} className="state-svg" role="img" aria-label="Timing diagram">
+        <line x1={left + t * cw} y1={0} x2={left + t * cw} y2={rowH * (signals.length + 1)} stroke="var(--accent)" strokeWidth="1" strokeDasharray="3 3" />
+        <text x={8} y={rowH / 2 + 4} fontSize="11" fill="var(--muted)">CLK</text>
+        <path d={wave(clockVals, 8)} fill="none" stroke="currentColor" strokeWidth="1.3" />
+        {signals.map((s, i) => {
+          const y = rowH * (i + 1) + 8;
+          return (
+            <g key={s.name}>
+              <text x={8} y={y + 12} fontSize="11" fill="var(--muted)">{s.name}</text>
+              <path d={wave(s.values, y)} fill="none" stroke="var(--accent)" strokeWidth="1.5" />
+            </g>
+          );
+        })}
+      </svg>
+      <div className="clock-row">
+        <button type="button" className="btn" onClick={() => setT((x) => Math.max(0, x - 1))} disabled={t === 0}>◂</button>
+        <span className="visual-note">cycle {t + 1} / {cycles}</span>
+        <button type="button" className="btn" onClick={() => setT((x) => Math.min(cycles - 1, x + 1))} disabled={t === cycles - 1}>▸</button>
+      </div>
+    </div>
+  );
+}
+
 export function DldVisual({ visual, solved }: { visual: Dld; solved: Set<string> }) {
   switch (visual.kind) {
     case 'truth-table':
@@ -170,6 +291,10 @@ export function DldVisual({ visual, solved }: { visual: Dld; solved: Set<string>
       return <KMap v={visual} solved={solved} />;
     case 'state-diagram':
       return <StateDiagram v={visual} />;
+    case 'gates':
+      return <GateSchematic v={visual} />;
+    case 'timing':
+      return <TimingDiagram v={visual} />;
     default:
       return null;
   }
