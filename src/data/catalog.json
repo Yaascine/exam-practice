@@ -1,0 +1,114 @@
+{
+  "semesters": [
+    {
+      "id": "sem-2026-1",
+      "name": "Semester 1",
+      "subjects": ["microelectronics", "digital-logic", "calculus", "dsa", "ai-ml"]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "microelectronics",
+      "idPrefix": "mic",
+      "name": "Microelectronics",
+      "short": "Micro",
+      "color": "#f59e0b",
+      "blurb": "Razavi-style BJT and MOS amplifiers: bias, small signal, topologies.",
+      "target": 100,
+      "sections": [
+        { "id": "mic-bjt-model", "name": "BJT small-signal model, Early effect, saturation", "target": 12 },
+        { "id": "mic-impedance-dc", "name": "Input/output impedance, DC analysis, operating point design", "target": 12 },
+        { "id": "mic-ce-stage", "name": "Common-emitter stage", "target": 8 },
+        { "id": "mic-ce-degen", "name": "CE with emitter degeneration, CE with biasing", "target": 12 },
+        { "id": "mic-cb-stage", "name": "Common-base stage", "target": 8 },
+        { "id": "mic-emitter-follower", "name": "Emitter follower", "target": 8 },
+        { "id": "mic-bipolar-vs-mos", "name": "Bipolar vs MOS, MOS biasing, current sources", "target": 10 },
+        { "id": "mic-cs-core", "name": "CS core, current-source load, diode-connected load", "target": 10 },
+        { "id": "mic-cs-degen", "name": "CS with source degeneration, CS with biasing", "target": 8 },
+        { "id": "mic-source-follower", "name": "Source follower", "target": 5 },
+        { "id": "mic-cg-comparison", "name": "Common-gate stage, comparison of CMOS topologies", "target": 4 },
+        { "id": "mic-opamp-blackbox", "name": "Op-amp as a black box: general considerations", "target": 3 }
+      ]
+    },
+    {
+      "id": "digital-logic",
+      "idPrefix": "dld",
+      "name": "Digital Logic Design",
+      "short": "DLD",
+      "color": "#8b5cf6",
+      "blurb": "Mano-style combinational and sequential logic, with lab scenarios.",
+      "target": 100,
+      "sections": [
+        { "id": "dld-adders", "name": "Decimal adder, binary multiplier, magnitude comparator", "target": 10 },
+        { "id": "dld-decoders", "name": "Decoders and demultiplexers", "target": 8 },
+        { "id": "dld-encoders", "name": "Encoders", "target": 5 },
+        { "id": "dld-mux", "name": "Multiplexers and tri-state gates", "target": 9 },
+        { "id": "dld-latches", "name": "Latches", "target": 6 },
+        { "id": "dld-flipflops", "name": "Flip-flops and flip-flop conversion", "target": 10 },
+        { "id": "dld-clocked-analysis", "name": "Clocked sequential analysis with D, JK and T flip-flops", "target": 12 },
+        { "id": "dld-mealy-moore", "name": "Mealy and Moore models, conversion", "target": 7 },
+        { "id": "dld-state-reduction", "name": "State reduction (row matching, implication table), state assignment", "target": 6 },
+        { "id": "dld-sequential-design", "name": "Sequential design with D, JK and T flip-flops, sequence detectors", "target": 12 },
+        { "id": "dld-registers", "name": "Registers, shift registers, serial addition, universal shift register", "target": 6 },
+        { "id": "dld-counters", "name": "Ripple, synchronous, BCD, ring and Johnson counters, unused states", "target": 7 },
+        { "id": "dld-alu-fpga", "name": "Introduction to ALU and FPGA", "target": 2 }
+      ]
+    },
+    {
+      "id": "calculus",
+      "idPrefix": "calc",
+      "name": "Multivariable Calculus",
+      "short": "Calculus",
+      "color": "#10b981",
+      "blurb": "Vector calculus, integral theorems, Fourier series and transforms.",
+      "target": 100,
+      "sections": [
+        { "id": "calc-gradient-curves", "name": "Gradient, directional derivative, arc length, T/N/B, curvature, torsion", "target": 12 },
+        { "id": "calc-div-curl", "name": "Divergence and curl", "target": 8 },
+        { "id": "calc-line-integrals", "name": "Smooth curves, line integrals, path independence", "target": 12 },
+        { "id": "calc-double-integrals", "name": "Double integrals, moment of inertia", "target": 9 },
+        { "id": "calc-greens", "name": "Green's theorem in the plane", "target": 9 },
+        { "id": "calc-surfaces-stokes", "name": "Surfaces, surface integrals, Stokes's theorem", "target": 14 },
+        { "id": "calc-triple-gauss", "name": "Triple integrals, Gauss's divergence theorem", "target": 13 },
+        { "id": "calc-fourier-series", "name": "Fourier series: arbitrary period, even/odd, half-range expansions", "target": 14 },
+        { "id": "calc-fourier-transform", "name": "Fourier integrals and Fourier transform", "target": 9 }
+      ]
+    },
+    {
+      "id": "dsa",
+      "idPrefix": "dsa",
+      "name": "Data Structures & Algorithms",
+      "short": "DSA",
+      "color": "#3b82f6",
+      "blurb": "Sorting, graphs, hashing, recursion and running time, in C++.",
+      "target": 100,
+      "sections": [
+        { "id": "dsa-sorting-1", "name": "Sorting algorithms I", "target": 14 },
+        { "id": "dsa-sorting-2", "name": "Sorting algorithms II", "target": 14 },
+        { "id": "dsa-graphs-intro", "name": "Introduction to graphs", "target": 12 },
+        { "id": "dsa-search", "name": "Search operations", "target": 12 },
+        { "id": "dsa-hash", "name": "Hash tables", "target": 14 },
+        { "id": "dsa-recursion", "name": "Recursion", "target": 12 },
+        { "id": "dsa-mst-shortest", "name": "Spanning trees and shortest paths", "target": 14 },
+        { "id": "dsa-runtime", "name": "Running time, function growth, parallelism", "target": 8 }
+      ]
+    },
+    {
+      "id": "ai-ml",
+      "idPrefix": "aim",
+      "name": "AI & Machine Learning",
+      "short": "AI/ML",
+      "color": "#ec4899",
+      "blurb": "Ensembles, neural nets, clustering, backprop, LLMs and responsible AI.",
+      "target": 100,
+      "sections": [
+        { "id": "aim-ensembles", "name": "Ensemble learning, random forests, bagging, boosting", "target": 18 },
+        { "id": "aim-neural-nets", "name": "Neural networks: neurons, layers, activations", "target": 18 },
+        { "id": "aim-clustering-pca", "name": "Clustering and PCA", "target": 18 },
+        { "id": "aim-backprop", "name": "Backpropagation and optimisation issues", "target": 20 },
+        { "id": "aim-deep-genai", "name": "Deep learning, generative AI, large language models", "target": 14 },
+        { "id": "aim-responsible", "name": "Responsible and explainable AI", "target": 12 }
+      ]
+    }
+  ]
+}

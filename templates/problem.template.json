@@ -1,0 +1,51 @@
+{
+  "id": "mic-002",
+  "subject": "microelectronics",
+  "section": "mic-bjt-model",
+  "number": 1,
+  "title": "Short descriptive title",
+  "difficulty": "easy",
+  "statement": "Scenario text. Use $...$ for inline maths, e.g. $V_{BE} = 0.7$ V. State every assumption the student needs.",
+  "given": [{ "label": "$V_{CC}$", "value": "10 V" }],
+  "assumptions": ["$V_T = 26$ mV, $V_{BE} = 0.7$ V, neglect $r_o$."],
+  "params": { "VCC": 10 },
+  "levels": [
+    {
+      "id": "l1",
+      "question": "First sub-question, e.g. find a DC voltage.",
+      "answer": { "type": "decimal", "value": 4, "unit": "V", "display": "4 V" },
+      "hint": "One or two sentences pointing to the idea. Never the answer.",
+      "hint2": "May name the formula without substituting numbers.",
+      "solution": "Full exam-style working, line by line. Use \\n for new lines and $...$ for maths."
+    },
+    {
+      "id": "l2",
+      "question": "Second sub-question that uses the exact earlier value.",
+      "answer": {
+        "type": "decimal",
+        "value": 0.001,
+        "unit": "A",
+        "display": "1 mA",
+        "mistakes": [{ "value": 0.002, "rel": 0.01, "message": "Describe the likely mistake without giving the answer." }]
+      },
+      "hint": "Point to the next step.",
+      "hint2": "Name the law or formula.",
+      "solution": "Working that reuses the exact level-1 value, not a rounded one."
+    },
+    {
+      "id": "l3",
+      "question": "A multi-part or region question.",
+      "answer": {
+        "type": "multi",
+        "display": "5 V, saturation",
+        "parts": [
+          { "key": "v", "label": "$V_{DS}$", "type": "decimal", "value": 5, "unit": "V", "display": "5 V" },
+          { "key": "region", "label": "region", "type": "choice", "value": "saturation", "options": ["cutoff", "triode", "saturation"], "display": "saturation" }
+        ]
+      },
+      "hint": "Point to the comparison.",
+      "hint2": "Name the condition.",
+      "solution": "Working plus the region check."
+    }
+  ]
+}

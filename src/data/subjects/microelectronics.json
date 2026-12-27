@@ -1,0 +1,144 @@
+{
+  "problems": [
+    {
+      "id": "mic-001",
+      "subject": "microelectronics",
+      "section": "mic-bipolar-vs-mos",
+      "number": 1,
+      "title": "NMOS voltage-divider bias: the full walk-through",
+      "difficulty": "medium",
+      "statement": "An NMOS transistor is biased by a voltage divider. The input signal is coupled to the gate through a large capacitor $C_1$, and the output is taken at the drain. $R_S$ is fully bypassed for AC by a large capacitor $C_S$. Work through the DC operating point, then the small-signal gain, then push the design to its limit.",
+      "given": [
+        { "label": "$V_{DD}$", "value": "10 V" },
+        { "label": "$R_1$ ($V_{DD}$ to gate)", "value": "6 MΩ" },
+        { "label": "$R_2$ (gate to ground)", "value": "4 MΩ" },
+        { "label": "$R_D$", "value": "6 kΩ" },
+        { "label": "$R_S$ (fully bypassed for AC)", "value": "4 kΩ" },
+        { "label": "$V_t$", "value": "1 V" },
+        { "label": "$\\mu_n C_{ox}(W/L)$", "value": "1 mA/V²" }
+      ],
+      "assumptions": [
+        "Square law in saturation: $I_D = \\frac{1}{2}\\mu_n C_{ox}\\frac{W}{L}(V_{GS}-V_t)^2$.",
+        "Neglect $r_o$ (channel-length modulation). No external load.",
+        "Coupling and bypass capacitors are large: AC shorts, DC opens."
+      ],
+      "params": { "VDD": 10, "R1": 6000000, "R2": 4000000, "RD": 6000, "RS": 4000, "Vt": 1, "k": 0.001 },
+      "visual": { "type": "circuit", "circuit": "nmos-divider-bias" },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Find the gate voltage $V_G$.",
+          "answer": { "type": "decimal", "value": 4, "unit": "V", "display": "4 V" },
+          "hint": "No current enters the gate, so what do $R_1$ and $R_2$ form?",
+          "hint2": "A voltage divider: $V_G = V_{DD}\\,R_2/(R_1+R_2)$.",
+          "solution": "The gate draws no DC current, so $R_1$ and $R_2$ form an unloaded voltage divider:\n$V_G = V_{DD}\\frac{R_2}{R_1+R_2} = 10\\cdot\\frac{4}{6+4} = 4$ V."
+        },
+        {
+          "id": "l2",
+          "question": "Find the drain current $I_D$.",
+          "answer": {
+            "type": "decimal",
+            "value": 0.0005,
+            "unit": "A",
+            "display": "0.5 mA",
+            "mistakes": [
+              {
+                "value": 0.001125,
+                "rel": 0.01,
+                "message": "That is the other root of the quadratic. It gives $V_{GS} = -0.5$ V, below $V_t = 1$ V, so the transistor would be off. Reject it and keep the root with $V_{GS} > V_t$."
+              },
+              {
+                "value": 0.0045,
+                "rel": 0.01,
+                "message": "That ignores the drop across $R_S$: $V_{GS} = V_G - I_D R_S$, not $V_G$. The source sits above ground."
+              }
+            ]
+          },
+          "hint": "$V_S$ depends on $I_D$. You will get two roots, so test each one.",
+          "hint2": "Write $I_D = \\frac{1}{2}k(V_G - I_D R_S - V_t)^2$ with $k = \\mu_n C_{ox}(W/L)$, solve the quadratic, and keep the root with $V_{GS} > V_t$.",
+          "solution": "Let $k = \\mu_n C_{ox}(W/L) = 1$ mA/V². Since $V_S = I_D R_S$, we have $V_{GS} = 4 - 4000\\,I_D$.\nAssuming saturation: $I_D = \\frac{k}{2}(V_{GS}-V_t)^2 = \\frac{10^{-3}}{2}(3 - 4000\\,I_D)^2$.\nExpanding gives $8000\\,I_D^2 - 13\\,I_D + 0.0045 = 0$, with roots $I_D = 0.5$ mA and $I_D = 1.125$ mA.\nTest each root: $I_D = 1.125$ mA gives $V_{GS} = 4 - 4.5 = -0.5$ V $< V_t$, so the transistor would be off — reject it.\n$I_D = 0.5$ mA gives $V_{GS} = 2$ V $> V_t$ ✓. The region is confirmed in the next level."
+        },
+        {
+          "id": "l3",
+          "question": "Find $V_{DS}$ and state the operating region.",
+          "answer": {
+            "type": "multi",
+            "display": "5 V, saturation",
+            "parts": [
+              {
+                "key": "vds",
+                "label": "$V_{DS}$",
+                "type": "decimal",
+                "value": 5,
+                "unit": "V",
+                "display": "5 V",
+                "mistakes": [
+                  { "value": 7, "rel": 0.01, "message": "That is $V_D$, not $V_{DS}$ — subtract the source voltage: $V_{DS} = V_D - V_S$." }
+                ]
+              },
+              {
+                "key": "region",
+                "label": "region",
+                "type": "choice",
+                "value": "saturation",
+                "options": ["cutoff", "triode", "saturation"],
+                "display": "saturation"
+              }
+            ]
+          },
+          "hint": "Find both the drain and source voltages first, then compare with the overdrive.",
+          "hint2": "$V_D = V_{DD} - I_D R_D$ and $V_S = I_D R_S$; compare $V_{DS}$ with the overdrive $V_{GS} - V_t$ to pick the region.",
+          "solution": "$V_D = 10 - (0.5\\text{ mA})(6\\text{ k}\\Omega) = 7$ V.\n$V_S = (0.5\\text{ mA})(4\\text{ k}\\Omega) = 2$ V.\n$V_{DS} = 7 - 2 = 5$ V.\nOverdrive: $V_{OV} = V_{GS} - V_t = 2 - 1 = 1$ V. Since $V_{DS} = 5$ V $\\ge V_{OV} = 1$ V, the transistor is in saturation — the assumption holds."
+        },
+        {
+          "id": "l4",
+          "question": "Find the transconductance $g_m$.",
+          "answer": {
+            "type": "decimal",
+            "value": 0.001,
+            "unit": "S",
+            "display": "1 mS",
+            "mistakes": [
+              { "value": 0.0005, "rel": 0.01, "message": "$g_m = 2I_D/V_{OV}$, not $I_D/V_{OV}$ — the factor of 2 comes from differentiating the square law." }
+            ]
+          },
+          "hint": "It depends on the overdrive voltage you already know.",
+          "hint2": "$g_m = k\\,V_{OV} = 2I_D/V_{OV}$.",
+          "solution": "$V_{OV} = V_{GS} - V_t = 1$ V.\n$g_m = k\\,V_{OV} = (1\\text{ mA/V}^2)(1\\text{ V}) = 1$ mS.\nCheck: $g_m = 2I_D/V_{OV} = 2(0.5\\text{ mA})/(1\\text{ V}) = 1$ mS ✓."
+        },
+        {
+          "id": "l5",
+          "question": "Find the voltage gain $v_{out}/v_{in}$.",
+          "answer": {
+            "type": "decimal",
+            "value": -6,
+            "display": "−6",
+            "mistakes": [
+              { "value": -1.2, "rel": 0.02, "message": "That is the gain with $R_S$ unbypassed. The bypass capacitor shorts $R_S$ at signal frequencies, so the source is at AC ground." }
+            ]
+          },
+          "hint": "What does the bypass capacitor do to $R_S$ for AC? Mind the sign.",
+          "hint2": "With the source at AC ground, $A_v = -g_m R_D$ (no load, $r_o$ neglected).",
+          "solution": "$C_S$ shorts $R_S$ for AC, so the source is at AC ground and there is no degeneration.\nWith no load and $r_o$ neglected: $A_v = -g_m R_D = -(1\\text{ mS})(6\\text{ k}\\Omega) = -6$.\nThe minus sign: a rising gate voltage raises $I_D$, which pulls the drain down."
+        },
+        {
+          "id": "l6",
+          "boss": true,
+          "question": "Boss: find the largest $R_D$ that keeps the transistor in saturation (same bias, $I_D$ unchanged).",
+          "answer": {
+            "type": "decimal",
+            "value": 14000,
+            "unit": "Ω",
+            "display": "14 kΩ",
+            "mistakes": [
+              { "value": 20000, "rel": 0.01, "message": "The drain cannot fall all the way to 0 V — saturation ends when $V_D$ drops below $V_G - V_t$." }
+            ]
+          },
+          "hint": "How low can the drain go relative to the gate?",
+          "hint2": "At the edge of saturation $V_D = V_G - V_t$; set $V_{DD} - I_D R_D$ equal to that.",
+          "solution": "In saturation $I_D$ is set by $V_{GS}$, so it stays 0.5 mA as $R_D$ changes (with $r_o$ neglected).\nSaturation requires $V_{DS} \\ge V_{OV}$, i.e. $V_D \\ge V_S + V_{OV} = V_G - V_t = 4 - 1 = 3$ V.\nAt the boundary: $V_{DD} - I_D R_{D,max} = 3$ V, so $R_{D,max} = (10-3)/(0.5\\text{ mA}) = 14$ kΩ."
+        }
+      ]
+    }
+  ]
+}

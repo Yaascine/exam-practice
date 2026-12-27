@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://yaascine.github.io/exam-practice/schema/problem.schema.json",
+  "title": "Problem",
+  "description": "One exam problem with 3-6 linked levels. Content is fully separate from code.",
+  "type": "object",
+  "required": ["id", "subject", "section", "number", "title", "difficulty", "statement", "levels"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z]{2,4}-[0-9]{3,}$",
+      "description": "Permanent ID, e.g. mic-001. Never reuse or change once shipped."
+    },
+    "subject": { "type": "string", "description": "Subject id from catalog.json" },
+    "section": { "type": "string", "description": "Section id from catalog.json" },
+    "number": { "type": "integer", "minimum": 1, "description": "Order within the section (easy to hard)" },
+    "title": { "type": "string", "minLength": 1 },
+    "difficulty": { "enum": ["easy", "medium", "hard"] },
+    "statement": { "type": "string", "minLength": 1, "description": "May contain $...$ inline KaTeX" },
+    "given": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "value"],
+        "additionalProperties": false,
+        "properties": { "label": { "type": "string" }, "value": { "type": "string" } }
+      }
+    },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "params": { "type": "object", "additionalProperties": { "type": "number" } },
+    "visual": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "type": "string" }, "circuit": { "type": "string" } }
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": { "$ref": "#/definitions/level" }
+    }
+  },
+  "definitions": {
+    "level": {
+      "type": "object",
+      "required": ["id", "question", "answer", "hint", "hint2", "solution"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "question": { "type": "string", "minLength": 1 },
+        "boss": { "type": "boolean" },
+        "answer": { "$ref": "#/definitions/answer" },
+        "hint": { "type": "string", "minLength": 1, "description": "Must NOT contain the answer" },
+        "hint2": { "type": "string", "minLength": 1, "description": "May name the formula, no numbers substituted" },
+        "solution": { "type": "string", "minLength": 1, "description": "Full exam-style working" }
+      }
+    },
+    "numericMistake": {
+      "type": "object",
+      "required": ["value", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": "number" },
+        "rel": { "type": "number" },
+        "message": { "type": "string" }
+      }
+    },
+    "decimal": {
+      "type": "object",
+      "required": ["type", "value", "display"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "decimal" },
+        "value": { "type": "number", "description": "SI base-unit value" },
+        "unit": { "type": "string" },
+        "rel": { "type": "number", "description": "Relative tolerance, default 0.03" },
+        "abs": { "type": "number", "description": "Absolute tolerance for near-zero" },
+        "display": { "type": "string" },
+        "mistakes": { "type": "array", "items": { "$ref": "#/definitions/numericMistake" } }
+      }
+    },
+    "integer": {
+      "type": "object",
+      "required": ["type", "value", "display"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "integer" },
+        "value": { "type": "integer" },
+        "display": { "type": "string" },
+        "width": { "type": "integer", "description": "Required digit count (binary/BCD)" }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "required": ["type", "value", "options", "display"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "choice" },
+        "value": { "type": "string" },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "display": { "type": "string" }
+      }
+    },
+    "answer": {
+      "oneOf": [
+        { "$ref": "#/definitions/decimal" },
+        { "$ref": "#/definitions/integer" },
+        { "$ref": "#/definitions/choice" },
+        {
+          "type": "object",
+          "required": ["type", "parts", "display"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "multi" },
+            "display": { "type": "string" },
+            "parts": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "allOf": [
+                  {
+                    "type": "object",
+                    "required": ["key", "label"],
+                    "properties": { "key": { "type": "string" }, "label": { "type": "string" } }
+                  },
+                  {
+                    "oneOf": [
+                      { "$ref": "#/definitions/decimal" },
+                      { "$ref": "#/definitions/integer" },
+                      { "$ref": "#/definitions/choice" }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
