@@ -174,7 +174,39 @@
           "hint2": "Enumerate all pairs of decimal digits and test the correction condition.",
           "solution": "Correction is needed when $a+b>9$. For $a=1$ there is $1$ choice ($b=9$), for $a=2$ there are $2$, ..., for $a=9$ there are $9$. Total $1+2+\\cdots+9=45$."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "gates",
+        "inputs": [
+          "S3",
+          "S2",
+          "S1"
+        ],
+        "gates": [
+          {
+            "id": "g1",
+            "type": "OR",
+            "in": [
+              "S2",
+              "S1"
+            ],
+            "x": 190,
+            "y": 140
+          },
+          {
+            "id": "g2",
+            "type": "AND",
+            "in": [
+              "S3",
+              "g1"
+            ],
+            "x": 320,
+            "y": 95
+          }
+        ],
+        "output": "g2"
+      }
     },
     {
       "id": "dld-003",
@@ -248,7 +280,202 @@
           "hint2": "Evaluate the unsigned product of the two operand values.",
           "solution": "$A=11_2=3$, $B=10_2=2$. Product $=3\\times2=6=0110_2$. Check: $P_3P_2P_1P_0=0110$."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "truth-table",
+        "vars": [
+          "A1",
+          "A0",
+          "B1",
+          "B0"
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "outputs": [
+          {
+            "name": "P3",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "P2",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "P1",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "P0",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l4"
+      }
     },
     {
       "id": "dld-004",
@@ -645,7 +872,113 @@
           "hint2": "Solve 2^n = number of outputs for n.",
           "solution": "$16=2^4$, so $4$ select lines are required."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "truth-table",
+        "vars": [
+          "E",
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "outputs": [
+          {
+            "name": "Y0",
+            "values": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Y1",
+            "values": [
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Y2",
+            "values": [
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Y3",
+            "values": [
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l1"
+      }
     },
     {
       "id": "dld-007",
@@ -718,7 +1051,18 @@
           "hint2": "Evaluate the odd-parity function at the given inputs.",
           "solution": "$111$ has three 1s (odd parity), so $F=1$. Minterm $7$ is in the list."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "kmap",
+        "vars": 3,
+        "minterms": [
+          1,
+          2,
+          4,
+          7
+        ]
+      }
     },
     {
       "id": "dld-008",
@@ -927,7 +1271,181 @@
           "hint2": "OR all of the inputs together.",
           "solution": "$V=D_3+D_2+D_1+D_0$."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "truth-table",
+        "vars": [
+          "D3",
+          "D2",
+          "D1",
+          "D0"
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "outputs": [
+          {
+            "name": "Y1",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Y0",
+            "values": [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "V",
+            "values": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l3"
+      }
     },
     {
       "id": "dld-010",
@@ -1000,7 +1518,158 @@
           "hint2": "One valid pattern per input line.",
           "solution": "Exactly one of the $8$ inputs high gives $8$ valid patterns."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "truth-table",
+        "vars": [
+          "D0",
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7"
+        ],
+        "rows": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "outputs": [
+          {
+            "name": "Y2",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Y1",
+            "values": [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Y0",
+            "values": [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l3"
+      }
     },
     {
       "id": "dld-011",
@@ -1073,7 +1742,45 @@
           "hint2": "Solve 2^n = number of inputs for n.",
           "solution": "$16=2^4$, so $4$ select lines."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "truth-table",
+        "vars": [
+          "S",
+          "T"
+        ],
+        "rows": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "outputs": [
+          {
+            "name": "F (ABCD=1010)",
+            "values": [
+              1,
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "revealLevel": "l3"
+      }
     },
     {
       "id": "dld-012",
@@ -1152,7 +1859,139 @@
           "hint2": "Sum the combinations with zero or one enable asserted.",
           "solution": "All-disabled: $1$ combination. Exactly one enabled: $4$ combinations. Total $1+4=5$ contention-free combinations."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "truth-table",
+        "vars": [
+          "E3",
+          "E2",
+          "E1",
+          "E0"
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "outputs": [
+          {
+            "name": "C",
+            "values": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l4"
+      }
     },
     {
       "id": "dld-013",
@@ -1236,7 +2075,37 @@
           "hint2": "Evaluate the simplified function at the given inputs.",
           "solution": "$1011_2=11$, not in the minterm list. Also $B=0,D=1$ gives $BD+B'D'=0$. So $F=0$."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "kmap",
+        "vars": 4,
+        "minterms": [
+          0,
+          2,
+          5,
+          7,
+          8,
+          10,
+          13,
+          15
+        ],
+        "groups": [
+          [
+            0,
+            2,
+            8,
+            10
+          ],
+          [
+            5,
+            7,
+            13,
+            15
+          ]
+        ],
+        "revealLevel": "l3"
+      }
     },
     {
       "id": "dld-014",
@@ -1312,7 +2181,87 @@
           "hint2": "Substitute the forced output values into the sum.",
           "solution": "Under $S=R=1$, $Q=0$ and $Q'=0$, so $Q+Q'=0$ (normally it should be $1$)."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "truth-table",
+        "vars": [
+          "S",
+          "R",
+          "Q"
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "outputs": [
+          {
+            "name": "Q(next)",
+            "values": [
+              0,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Q'(next)",
+            "values": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "revealLevel": "l4"
+      }
     },
     {
       "id": "dld-015",
@@ -1522,7 +2471,53 @@
           "hint2": "Evaluate the latch state after the final input pair.",
           "solution": "The last step $(1,1)$ holds the reset value, so final $Q=0$."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "S'",
+            "values": [
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "R'",
+            "values": [
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "Q",
+            "values": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "revealLevel": "l2"
+      }
     },
     {
       "id": "dld-017",
@@ -1719,7 +2714,47 @@
           "hint2": "Evaluate the state after the fifth clock edge.",
           "solution": "After edge 5 (a toggle from $0$), $Q=1$."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "J",
+            "values": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "K",
+            "values": [
+              0,
+              1,
+              1,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "Q",
+            "values": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l2"
+      }
     },
     {
       "id": "dld-019",
@@ -1803,7 +2838,34 @@
           "hint2": "Evaluate D = T XOR Q with T tied to the present state.",
           "solution": "$T=Q$: from $Q=1$, $D=1\\oplus1=0\\to Q=0$. Then $T=0$, $D=0\\oplus0=0$, so it holds $0$. Trace: $0,0,0,0$."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "T",
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Q",
+            "values": [
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l2"
+      }
     },
     {
       "id": "dld-020",
@@ -1952,7 +3014,32 @@
           "hint2": "Count the input pairs that command a toggle.",
           "solution": "Only $(J,K)=(1,1)$ toggles: $1$ combination."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "D",
+            "values": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "Q",
+            "values": [
+              1,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l3"
+      }
     },
     {
       "id": "dld-022",
@@ -2034,7 +3121,60 @@
           "hint2": "Subtract the used states from all possible states.",
           "solution": "Two flip-flops give $4$ states, all used: $0$ unused."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "state-diagram",
+        "states": [
+          {
+            "id": "00",
+            "label": "00",
+            "x": 100,
+            "y": 60
+          },
+          {
+            "id": "10",
+            "label": "10",
+            "x": 340,
+            "y": 60
+          },
+          {
+            "id": "01",
+            "label": "01",
+            "x": 340,
+            "y": 180
+          },
+          {
+            "id": "11",
+            "label": "11",
+            "x": 100,
+            "y": 180
+          }
+        ],
+        "transitions": [
+          {
+            "from": "00",
+            "to": "10",
+            "label": "clk"
+          },
+          {
+            "from": "10",
+            "to": "01",
+            "label": "clk"
+          },
+          {
+            "from": "01",
+            "to": "11",
+            "label": "clk"
+          },
+          {
+            "from": "11",
+            "to": "00",
+            "label": "clk"
+          }
+        ],
+        "start": "00"
+      }
     },
     {
       "id": "dld-023",
@@ -2117,7 +3257,44 @@
           "hint2": "Evaluate the least-significant state bit after the last clock.",
           "solution": "After clock 5 the state is $01$, so $B=1$."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "x",
+            "values": [
+              1,
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "A",
+            "values": [
+              1,
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "values": [
+              0,
+              1,
+              0,
+              1,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l2"
+      }
     },
     {
       "id": "dld-024",
@@ -2198,7 +3375,60 @@
           "hint2": "Count the transitions from the unused state into the cycle.",
           "solution": "From $11$: $J_A=B'=0,K_A=1\\to A=0$; $J_B=A=1,K_B=1\\to B$ toggles to $0$. Next state $00$, which is in the cycle: $1$ clock (self-correcting)."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "state-diagram",
+        "states": [
+          {
+            "id": "00",
+            "label": "00",
+            "x": 90,
+            "y": 120
+          },
+          {
+            "id": "10",
+            "label": "10",
+            "x": 220,
+            "y": 55
+          },
+          {
+            "id": "01",
+            "label": "01",
+            "x": 220,
+            "y": 185
+          },
+          {
+            "id": "11",
+            "label": "11",
+            "x": 380,
+            "y": 120
+          }
+        ],
+        "transitions": [
+          {
+            "from": "00",
+            "to": "10",
+            "label": "clk"
+          },
+          {
+            "from": "10",
+            "to": "01",
+            "label": "clk"
+          },
+          {
+            "from": "01",
+            "to": "00",
+            "label": "clk"
+          },
+          {
+            "from": "11",
+            "to": "00",
+            "label": "clk"
+          }
+        ],
+        "start": "00"
+      }
     },
     {
       "id": "dld-025",
@@ -2291,7 +3521,47 @@
           "hint2": "Trace the next-state map restricted to the unused states.",
           "solution": "$010\\to101\\to010$: the two unused states form a separate 2-cycle, so the counter is not self-correcting."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "A",
+            "values": [
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "B",
+            "values": [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "values": [
+              0,
+              0,
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "revealLevel": "l1"
+      }
     },
     {
       "id": "dld-026",
@@ -2667,7 +3937,56 @@
           "hint2": "Apply the Moore state transition function per bit.",
           "solution": "$S_0\\to S_1\\to S_2\\to S_1\\to S_1\\to S_2\\to S_0$."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "state-diagram",
+        "states": [
+          {
+            "id": "A",
+            "label": "A",
+            "x": 130,
+            "y": 120
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "x": 310,
+            "y": 120
+          }
+        ],
+        "transitions": [
+          {
+            "from": "A",
+            "to": "A",
+            "label": "0/0"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "1/0"
+          },
+          {
+            "from": "B",
+            "to": "A",
+            "label": "0/1"
+          },
+          {
+            "from": "B",
+            "to": "B",
+            "label": "1/0"
+          }
+        ],
+        "inputSequence": [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "start": "A"
+      }
     },
     {
       "id": "dld-029",
@@ -3155,7 +4474,74 @@
           "hint2": "Locate the first asserted output after reset.",
           "solution": "The first '101' completes on the 3rd clock, so z first becomes 1 after $3$ clocks."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "state-diagram",
+        "states": [
+          {
+            "id": "A",
+            "label": "A",
+            "x": 80,
+            "y": 120
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "x": 220,
+            "y": 120
+          },
+          {
+            "id": "C",
+            "label": "C",
+            "x": 360,
+            "y": 120
+          }
+        ],
+        "transitions": [
+          {
+            "from": "A",
+            "to": "A",
+            "label": "0"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "1"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "0"
+          },
+          {
+            "from": "B",
+            "to": "B",
+            "label": "1"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "0"
+          },
+          {
+            "from": "C",
+            "to": "B",
+            "label": "1"
+          }
+        ],
+        "inputSequence": [
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        "start": "A"
+      }
     },
     {
       "id": "dld-034",
@@ -3388,7 +4774,72 @@
           "hint2": "Apply the overlapping detector table per bit.",
           "solution": "Detections complete at bits 3 and 6: outputs $0,0,1,0,0,1$."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "state-diagram",
+        "states": [
+          {
+            "id": "A",
+            "label": "A",
+            "x": 80,
+            "y": 120
+          },
+          {
+            "id": "B",
+            "label": "B",
+            "x": 220,
+            "y": 120
+          },
+          {
+            "id": "C",
+            "label": "C",
+            "x": 360,
+            "y": 120
+          }
+        ],
+        "transitions": [
+          {
+            "from": "A",
+            "to": "A",
+            "label": "0/0"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "label": "1/0"
+          },
+          {
+            "from": "B",
+            "to": "A",
+            "label": "0/0"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "label": "1/0"
+          },
+          {
+            "from": "C",
+            "to": "A",
+            "label": "0/1"
+          },
+          {
+            "from": "C",
+            "to": "C",
+            "label": "1/0"
+          }
+        ],
+        "inputSequence": [
+          "1",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0"
+        ],
+        "start": "A"
+      }
     },
     {
       "id": "dld-036",
@@ -3470,7 +4921,59 @@
           "hint2": "Count one flip-flop per register bit.",
           "solution": "A 4-bit register uses $4$ flip-flops."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "in",
+            "values": [
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Q3",
+            "values": [
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Q2",
+            "values": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "Q1",
+            "values": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "Q0",
+            "values": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l1"
+      }
     },
     {
       "id": "dld-037",
@@ -3553,7 +5056,59 @@
           "hint2": "Add the two operand values.",
           "solution": "$A=1011_2=11$, $B=0110_2=6$; sum $=17=10001_2$ (the final carry is the fifth bit)."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "X",
+            "values": [
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "Y",
+            "values": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "C",
+            "values": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "S",
+            "values": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Cout",
+            "values": [
+              0,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l3"
+      }
     },
     {
       "id": "dld-038",
@@ -3635,7 +5190,68 @@
           "hint2": "Count one clock per bit shifted out.",
           "solution": "Four bits need $4$ clocks to shift out."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "S1",
+            "values": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "S0",
+            "values": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Q3",
+            "values": [
+              1,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Q2",
+            "values": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Q1",
+            "values": [
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Q0",
+            "values": [
+              1,
+              0,
+              1,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l2"
+      }
     },
     {
       "id": "dld-039",
@@ -3705,7 +5321,82 @@
           "hint2": "Evaluate 2^n - 1 for the counter width.",
           "solution": "$2^4-1=15$."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "Q0",
+            "values": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "Q1",
+            "values": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "Q2",
+            "values": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "Q3",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l2"
+      }
     },
     {
       "id": "dld-040",
@@ -3779,7 +5470,50 @@
           "hint2": "Count the asserted bits in a valid state.",
           "solution": "Exactly one 1 circulates: $1$."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "Q3",
+            "values": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Q2",
+            "values": [
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Q1",
+            "values": [
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "Q0",
+            "values": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l1"
+      }
     },
     {
       "id": "dld-041",
@@ -3856,7 +5590,79 @@
           "hint2": "Reduce the enabled-clock count modulo the counter range.",
           "solution": "$25\\bmod16=9$, so $q=9$."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "en",
+            "values": [
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "q0",
+            "values": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "q1",
+            "values": [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "q2",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "q3",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "revealLevel": "l1"
+      }
     },
     {
       "id": "dld-042",
@@ -3933,7 +5739,78 @@
           "hint2": "Count the transitions from the unused state into the cycle.",
           "solution": "The unused state $1101$ is forced to $0000$ on the next clock: $1$ clock (self-correcting)."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "q0",
+            "values": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "q1",
+            "values": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "q2",
+            "values": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "q3",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "revealLevel": "l2"
+      }
     },
     {
       "id": "dld-043",
@@ -4011,7 +5888,66 @@
           "hint2": "Find the cycle length among the unused states.",
           "solution": "The eight unused states form one 8-cycle ($0010\\to0101\\to1011\\to0110\\to1101\\to1010\\to0100\\to1001\\to0010$), so the counter is not self-correcting."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "timing",
+        "signals": [
+          {
+            "name": "Q3",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "Q2",
+            "values": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "Q1",
+            "values": [
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Q0",
+            "values": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "revealLevel": "l2"
+      }
     },
     {
       "id": "dld-044",
@@ -4173,7 +6109,87 @@
           "hint2": "OR the pairwise ANDs of the three adder inputs.",
           "solution": "$C_{out}=AB+AC+BC$."
         }
-      ]
+      ],
+      "visual": {
+        "type": "dld",
+        "kind": "truth-table",
+        "vars": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "outputs": [
+          {
+            "name": "S",
+            "values": [
+              0,
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "Cout",
+            "values": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "revealLevel": "l2"
+      }
     }
   ]
 }

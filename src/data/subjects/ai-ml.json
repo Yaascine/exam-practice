@@ -82,6 +82,13 @@
         { "label": "Point C", "value": "T1=1, T2=1, T3=1, T4=1, T5=0" }
       ],
       "assumptions": ["Simple majority vote (no weights).", "Five trees, so no ties are possible.", "Classes are encoded 0 and 1."],
+      "visual": {
+        "type": "ai",
+        "kind": "network",
+        "layers": [5, 1],
+        "weights": [[[1], [1], [1], [1], [1]]],
+        "labels": ["", "majority vote"]
+      },
       "levels": [
         {
           "id": "l1",
@@ -307,6 +314,14 @@
         { "label": "True class", "value": "class 0" }
       ],
       "assumptions": ["Softmax over the three logits.", "Cross-entropy uses the true-class probability.", "Gradient requested is ∂L/∂z_1 (the second logit)."],
+      "visual": {
+        "type": "ai",
+        "kind": "network",
+        "layers": [3, 3],
+        "values": [[2, 1, 0], [0.665, 0.245, 0.09]],
+        "labels": ["logits z", "probabilities p"],
+        "revealLevel": "l4"
+      },
       "levels": [
         {
           "id": "l1",
@@ -709,6 +724,15 @@
         { "label": "Weights", "value": "unit (×1) between layers" }
       ],
       "assumptions": ["Each layer multiplies the gradient by σ'(0)=0.25.", "Upstream gradient magnitude starts at 1."],
+      "visual": {
+        "type": "ai",
+        "kind": "network",
+        "layers": [1, 1, 1, 1],
+        "weights": [[[1]], [[1]], [[1]]],
+        "values": [[0.015625], [0.0625], [0.25], [1]],
+        "labels": ["input", "sigmoid", "sigmoid", "sigmoid"],
+        "revealLevel": "l2"
+      },
       "levels": [
         {
           "id": "l1",
@@ -910,6 +934,14 @@
         { "label": "Temperature", "value": "T=2" }
       ],
       "assumptions": ["Scaled logits = z/T.", "Softmax over the scaled logits.", "Top token = the one with the largest logit."],
+      "visual": {
+        "type": "ai",
+        "kind": "network",
+        "layers": [3, 3],
+        "values": [[2, 1, 0], [0.506, 0.307, 0.186]],
+        "labels": ["logits z", "softmax(z/T)"],
+        "revealLevel": "l4"
+      },
       "levels": [
         {
           "id": "l1",
@@ -959,6 +991,14 @@
         { "label": "Values", "value": "v₁=(2,0), v₂=(0,4)" }
       ],
       "assumptions": ["Score = q·k (no √d scaling).", "Attention weights = softmax(scores).", "Context = Σ weight_i · v_i."],
+      "visual": {
+        "type": "ai",
+        "kind": "network",
+        "layers": [2, 2, 2],
+        "values": [[1, 0], [0.731, 0.269], [1.462, 1.076]],
+        "labels": ["scores q·k", "attention weights", "context"],
+        "revealLevel": "l4"
+      },
       "levels": [
         {
           "id": "l1",

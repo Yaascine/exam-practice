@@ -61,15 +61,25 @@ See `schema/problem.schema.json` for the full contract.
 
 ## Visual kinds (optional `visual` field)
 
-- `{type:'circuit', circuit}` — drawn circuits: `nmos-divider-bias` (with
-  small-signal toggle), `ce-stage`. Add more topologies in
-  `src/components/circuit/CircuitView.tsx`. Omit `visual` for undrawn circuits.
+- `{type:'circuit', circuit}` — named circuits: `nmos-divider-bias` (with
+  small-signal toggle), `ce-stage`. **Or `circuit:'generic'`** for any topology,
+  drawn from data by `src/components/circuit/GenericCircuit.tsx`:
+  `{type:'circuit', circuit:'generic', w:440, h:320, wires:[[[x,y],...],...],
+  parts:[...], labels:[{x,y,t,a?,accent?,size?}]}`. Parts:
+  `{k:'res',x1,y1,x2,y2}`, `{k:'cap',x,y,o}`, `{k:'nmos'|'npn'|'pnp',x,y}`,
+  `{k:'isrc',x,y,o,dir}`, `{k:'vsrc',x,y}`, `{k:'opamp',x,y}`, `{k:'gnd',x,y}`,
+  `{k:'vdd',x,y}`, `{k:'dot',x,y}`, `{k:'term',x,y}`. Transistor drain/collector
+  lead exits at `(x+40,y-24)`, source/emitter at `(x+40,y+24)`; op-amp − input at
+  `(x-34,y-14)`, + at `(x-34,y+14)`, output at `(x+38,y)`. See `mic-020` for a
+  worked example. Supply top, ground bottom, signal left→right; no overlaps.
 - `{type:'dld', kind}` — `truth-table` (vars, rows, outputs, revealLevel),
   `kmap` (vars 2/3/4, minterms, dontcares, groups, revealLevel), `state-diagram`
   (states, transitions, inputSequence, start), `gates` (inputs, gates, output),
   `timing` (signals).
 - `{type:'calculus', kind}` — `fourier` (period, a0, an, bn, fn, xRange),
-  `surface3d` (fn, xRange, yRange), `curve3d` (rx, ry, rz, tRange).
+  `surface3d` (fn, xRange, yRange), `curve3d` (rx, ry, rz, tRange),
+  `plot2d` (fns:[{expr,color?}], xRange), `vectorfield2d` (P, Q, xRange, yRange,
+  grid?).
 - `{type:'dsa', kind}` — `array` (steps, revealLevel), `graph` (nodes, edges,
   order, revealLevel), `recursion-tree` (tree), `hash` (buckets, entries).
 - `{type:'ai', kind}` — `network` (layers, weights, values, labels, revealLevel),

@@ -85,6 +85,15 @@
         "$\\mathbf u$ is a unit vector: $\\|(2,-1,2)\\|=3$, so dividing by $3$ normalises it.",
         "Directional derivative convention: $D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "vectorfield2d",
+        "P": "2*x*y",
+        "Q": "x^2+1",
+        "xRange": [0, 2],
+        "yRange": [0.5, 3.5],
+        "grid": 9
+      },
       "levels": [
         {
           "id": "l1",
@@ -219,6 +228,14 @@
         "Curvature of a graph: $\\kappa=\\dfrac{|y''|}{(1+(y')^2)^{3/2}}$.",
         "Radius of curvature $R=1/\\kappa$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "plot2d",
+        "fns": [
+          { "expr": "x^3" }
+        ],
+        "xRange": [-1.5, 1.5]
+      },
       "levels": [
         {
           "id": "l1",
@@ -360,6 +377,15 @@
       "assumptions": [
         "$\\mathbf F=(P,Q,R)$ with $\\nabla\\cdot\\mathbf F=P_x+Q_y+R_z$ and $\\nabla\\times\\mathbf F=(R_y-Q_z,\\;P_z-R_x,\\;Q_x-P_y)$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "vectorfield2d",
+        "P": "x^2*y",
+        "Q": "3*y^2",
+        "xRange": [0, 2],
+        "yRange": [0.5, 3.5],
+        "grid": 9
+      },
       "levels": [
         {
           "id": "l1",
@@ -417,6 +443,13 @@
       "assumptions": [
         "$f$ is harmonic when $\\nabla^2f=f_{xx}+f_{yy}=0$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "surface3d",
+        "fn": "x^3-3*x*y^2",
+        "xRange": [-2, 2],
+        "yRange": [-2, 2]
+      },
       "levels": [
         {
           "id": "l1",
@@ -475,6 +508,14 @@
         "Parametrise $C$ by $\\mathbf r(t)=(3t,4t)$, $0\\le t\\le1$.",
         "$\\int_Cg\\,ds=\\int_a^bg(\\mathbf r(t))\\|\\mathbf r'(t)\\|\\,dt$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "curve3d",
+        "rx": "3*t",
+        "ry": "4*t",
+        "rz": "0",
+        "tRange": [0, 1]
+      },
       "levels": [
         {
           "id": "l1",
@@ -526,6 +567,15 @@
         "Parametrise the parabola by $\\mathbf r(t)=(t,t^2)$, $0\\le t\\le2$.",
         "Work $W=\\int_C\\mathbf F\\cdot d\\mathbf r$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "vectorfield2d",
+        "P": "y",
+        "Q": "x",
+        "xRange": [0, 2.5],
+        "yRange": [0, 4.5],
+        "grid": 9
+      },
       "levels": [
         {
           "id": "l1",
@@ -576,6 +626,15 @@
       "assumptions": [
         "Parametrise $C$ by $\\mathbf r(t)=(\\cos t,\\sin t)$, $0\\le t\\le2\\pi$ (counterclockwise)."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "vectorfield2d",
+        "P": "-y",
+        "Q": "x",
+        "xRange": [-1.5, 1.5],
+        "yRange": [-1.5, 1.5],
+        "grid": 9
+      },
       "levels": [
         {
           "id": "l1",
@@ -633,6 +692,13 @@
       "assumptions": [
         "Iterate in the order $dy\\,dx$; Fubini applies since the integrand is continuous."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "surface3d",
+        "fn": "x*y",
+        "xRange": [0, 2],
+        "yRange": [0, 3]
+      },
       "levels": [
         {
           "id": "l1",
@@ -675,6 +741,13 @@
       "assumptions": [
         "Polar substitution: $x=r\\cos\\theta$, $y=r\\sin\\theta$, $dA=r\\,dr\\,d\\theta$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "surface3d",
+        "fn": "x^2+y^2",
+        "xRange": [-2, 2],
+        "yRange": [-2, 2]
+      },
       "levels": [
         {
           "id": "l1",
@@ -718,6 +791,14 @@
         "$I_x=\\iint y^2\\rho\\,dA$, $I_y=\\iint x^2\\rho\\,dA$, $I_0=I_x+I_y$ (perpendicular-axis theorem for a lamina).",
         "Radius of gyration $k_x=\\sqrt{I_x/m}$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "plot2d",
+        "fns": [
+          { "expr": "1-x" }
+        ],
+        "xRange": [0, 1]
+      },
       "levels": [
         {
           "id": "l1",
@@ -768,6 +849,15 @@
       "assumptions": [
         "Green: $\\oint_C P\\,dx+Q\\,dy=\\iint_R(Q_x-P_y)\\,dA$ for counterclockwise $C$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "vectorfield2d",
+        "P": "x^2-y",
+        "Q": "x+y^2",
+        "xRange": [-0.25, 1.25],
+        "yRange": [-0.25, 1.25],
+        "grid": 9
+      },
       "levels": [
         {
           "id": "l1",
@@ -819,6 +909,14 @@
         "The parametrisation runs counterclockwise.",
         "$A=\\frac12\\oint_C(x\\,dy-y\\,dx)=\\frac12\\int_a^b(xy'-yx')\\,dt$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "curve3d",
+        "rx": "cos(t)^3",
+        "ry": "sin(t)^3",
+        "rz": "0",
+        "tRange": [0, 6.283185307]
+      },
       "levels": [
         {
           "id": "l1",
@@ -862,6 +960,13 @@
         "Graph area: $A=\\iint_D\\sqrt{1+z_x^2+z_y^2}\\,dA$.",
         "The apex is a single point (measure zero) and does not affect the integral."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "surface3d",
+        "fn": "sqrt(x^2+y^2)",
+        "xRange": [-1, 1],
+        "yRange": [-1, 1]
+      },
       "levels": [
         {
           "id": "l1",
@@ -963,6 +1068,13 @@
         "Orientation: the vertex order matches the normal $\\mathbf n=(1,1,1)/\\sqrt3$ by the right-hand rule.",
         "Stokes: $\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "surface3d",
+        "fn": "1-x-y",
+        "xRange": [0, 1],
+        "yRange": [0, 1]
+      },
       "levels": [
         {
           "id": "l1",
@@ -1062,6 +1174,13 @@
       "assumptions": [
         "$dV=\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$; $\\phi\\in[0,\\pi]$, $\\theta\\in[0,2\\pi]$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "surface3d",
+        "fn": "sqrt(4-x^2-y^2)",
+        "xRange": [-1.4, 1.4],
+        "yRange": [-1.4, 1.4]
+      },
       "levels": [
         {
           "id": "l1",
@@ -1105,6 +1224,15 @@
         "Gauss: $\\oiint_S\\mathbf F\\cdot\\mathbf n\\,dS=\\iiint_B\\nabla\\cdot\\mathbf F\\,dV$.",
         "On the unit sphere the outward unit normal is $(x,y,z)$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "vectorfield2d",
+        "P": "x^3",
+        "Q": "y^3",
+        "xRange": [-1.2, 1.2],
+        "yRange": [-1.2, 1.2],
+        "grid": 9
+      },
       "levels": [
         {
           "id": "l1",
@@ -1396,6 +1524,14 @@
         "Convention: $\\hat f(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}\\,dt$; inverse $f(t)=\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}\\hat f(\\omega)e^{i\\omega t}\\,d\\omega$.",
         "$f$ is real and even, so $\\hat f$ is real and even."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "plot2d",
+        "fns": [
+          { "expr": "(1+sign(1-abs(x)))/2" }
+        ],
+        "xRange": [-4, 4]
+      },
       "levels": [
         {
           "id": "l1",
@@ -1445,6 +1581,14 @@
       "assumptions": [
         "Convention: $\\hat f(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}\\,dt$, inverse $f(t)=\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}\\hat f(\\omega)e^{i\\omega t}\\,d\\omega$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "plot2d",
+        "fns": [
+          { "expr": "exp(-abs(x))" }
+        ],
+        "xRange": [-4, 4]
+      },
       "levels": [
         {
           "id": "l1",
@@ -1495,6 +1639,14 @@
         "Convention: $\\hat f(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}\\,dt$, inverse $f(t)=\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}\\hat f(\\omega)e^{i\\omega t}\\,d\\omega$.",
         "Gaussian integral: $\\int_{-\\infty}^{\\infty}e^{-u^2}\\,du=\\sqrt\\pi$."
       ],
+      "visual": {
+        "type": "calculus",
+        "kind": "plot2d",
+        "fns": [
+          { "expr": "exp(-x^2)" }
+        ],
+        "xRange": [-3, 3]
+      },
       "levels": [
         {
           "id": "l1",

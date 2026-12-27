@@ -101,7 +101,7 @@ export interface Level {
 }
 
 export type Visual =
-  | { type: 'circuit'; circuit: string }
+  | { type: 'circuit'; circuit: string; [k: string]: unknown }
   | { type: 'dld'; kind: string; [k: string]: unknown }
   | { type: 'calculus'; kind: string; [k: string]: unknown }
   | { type: 'dsa'; kind: string; [k: string]: unknown }

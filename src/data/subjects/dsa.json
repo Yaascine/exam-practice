@@ -657,6 +657,12 @@
         "A probe is one evaluation of a[mid] against the target.",
         "Worst case is over all possible targets, present or absent."
       ],
+      "visual": {
+        "type": "dsa",
+        "kind": "array",
+        "steps": [[3, 9, 14, 21, 27, 33, 42, 58, 61, 74, 89], [42, 58, 61, 74, 89], [74, 89], [74]],
+        "revealLevel": "l1"
+      },
       "levels": [
         {
           "id": "l1",
@@ -836,6 +842,16 @@
         "Slots are numbered 0 through 6.",
         "Searching a key at position p in its chain costs p comparisons."
       ],
+      "visual": {
+        "type": "dsa",
+        "kind": "hash",
+        "buckets": 7,
+        "entries": [
+          { "key": "24", "slot": 3 }, { "key": "11", "slot": 4 }, { "key": "38", "slot": 3 },
+          { "key": "5", "slot": 5 }, { "key": "19", "slot": 5 }, { "key": "32", "slot": 4 },
+          { "key": "46", "slot": 4 }
+        ]
+      },
       "levels": [
         {
           "id": "l1",
@@ -889,6 +905,15 @@
         "A probe counts every slot examined, occupied or empty.",
         "A cluster is a maximal run of consecutively occupied slots (wrap-around allowed)."
       ],
+      "visual": {
+        "type": "dsa",
+        "kind": "hash",
+        "buckets": 11,
+        "entries": [
+          { "key": "22", "slot": 0 }, { "key": "33", "slot": 1 }, { "key": "44", "slot": 2 },
+          { "key": "12", "slot": 3 }, { "key": "55", "slot": 4 }, { "key": "27", "slot": 5 }
+        ]
+      },
       "levels": [
         {
           "id": "l1",
@@ -943,6 +968,15 @@
         "The step size h2 is never zero here (11 is prime and smaller than 13).",
         "Load factor = number of stored keys / number of slots."
       ],
+      "visual": {
+        "type": "dsa",
+        "kind": "hash",
+        "buckets": 13,
+        "entries": [
+          { "key": "19", "slot": 6 }, { "key": "32", "slot": 7 }, { "key": "45", "slot": 3 },
+          { "key": "58", "slot": 1 }, { "key": "71", "slot": 12 }
+        ]
+      },
       "levels": [
         {
           "id": "l1",
@@ -995,6 +1029,53 @@
         "The initial call g(6) counts as one call.",
         "Calls are counted, not distinct argument values."
       ],
+      "visual": {
+        "type": "dsa",
+        "kind": "recursion-tree",
+        "tree": {
+          "label": "g(6)",
+          "children": [
+            {
+              "label": "g(5)",
+              "children": [
+                {
+                  "label": "g(4)",
+                  "children": [
+                    {
+                      "label": "g(3)",
+                      "children": [
+                        { "label": "g(2)", "children": [ { "label": "g(1)" }, { "label": "g(0)" } ] },
+                        { "label": "g(1)" }
+                      ]
+                    },
+                    { "label": "g(2)", "children": [ { "label": "g(1)" }, { "label": "g(0)" } ] }
+                  ]
+                },
+                {
+                  "label": "g(3)",
+                  "children": [
+                    { "label": "g(2)", "children": [ { "label": "g(1)" }, { "label": "g(0)" } ] },
+                    { "label": "g(1)" }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "g(4)",
+              "children": [
+                {
+                  "label": "g(3)",
+                  "children": [
+                    { "label": "g(2)", "children": [ { "label": "g(1)" }, { "label": "g(0)" } ] },
+                    { "label": "g(1)" }
+                  ]
+                },
+                { "label": "g(2)", "children": [ { "label": "g(1)" }, { "label": "g(0)" } ] }
+              ]
+            }
+          ]
+        }
+      },
       "levels": [
         {
           "id": "l1",
@@ -1047,6 +1128,17 @@
         "Disks are numbered 1 (smallest) to n (largest).",
         "Move counts include every single-disk transfer."
       ],
+      "visual": {
+        "type": "dsa",
+        "kind": "recursion-tree",
+        "tree": {
+          "label": "3: A→C",
+          "children": [
+            { "label": "2: A→B" },
+            { "label": "2: B→C" }
+          ]
+        }
+      },
       "levels": [
         {
           "id": "l1",
@@ -1380,6 +1472,11 @@
         "n is a positive integer.",
         "The growth factor question asks for the asymptotic ratio T(2n)/T(n)."
       ],
+      "visual": {
+        "type": "dsa",
+        "kind": "array",
+        "steps": [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]
+      },
       "levels": [
         {
           "id": "l1",
@@ -1432,6 +1529,12 @@
         "n ≥ 2.",
         "The outer loop stops before i reaches n."
       ],
+      "visual": {
+        "type": "dsa",
+        "kind": "array",
+        "steps": [[1], [1, 2], [1, 2, 4], [1, 2, 4, 8], [1, 2, 4, 8, 16], [1, 2, 4, 8, 16, 32], [1, 2, 4, 8, 16, 32, 64], [1, 2, 4, 8, 16, 32, 64, 128], [1, 2, 4, 8, 16, 32, 64, 128, 256], [1, 2, 4, 8, 16, 32, 64, 128, 256, 512]],
+        "revealLevel": "l1"
+      },
       "levels": [
         {
           "id": "l1",

@@ -1,5 +1,6 @@
 import type { Visual } from '../../lib/types';
 import { CircuitView } from '../circuit/CircuitView';
+import { GenericCircuit, type GenericData } from '../circuit/GenericCircuit';
 import { DldVisual } from './DldVisual';
 import { CalculusVisual } from './CalculusVisual';
 import { DsaVisual } from './DsaVisual';
@@ -16,6 +17,7 @@ export function ProblemVisual({
 }) {
   switch (visual.type) {
     case 'circuit':
+      if (visual.circuit === 'generic') return <GenericCircuit data={visual as unknown as GenericData} />;
       return <CircuitView circuit={visual.circuit} params={params} solved={solved} />;
     case 'dld':
       return <DldVisual visual={visual} solved={solved} />;

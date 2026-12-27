@@ -6,8 +6,8 @@ An interactive exam-practice site for an Electrical Engineering student. Each
 problem is a scenario you crack **level by level** — like a good exam paper, but
 instant feedback, free hints, and nothing ever locked.
 
-> **Status: early access.** The app and the reference problem are live and fully
-> verified. Content is being added in verified rounds — **1 / 500 problems** so
+> **Status: early access.** The app and its problems are live, with every answer
+> verified. Content is being added in verified rounds — **152 / 500 problems** so
 > far. See [`STATUS.md`](STATUS.md) for exact per-section counts. This README
 > never claims more than is actually shipped.
 
