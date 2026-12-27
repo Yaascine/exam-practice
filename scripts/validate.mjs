@@ -32,8 +32,16 @@ function numericStrings(ans) {
     }
   } else if (ans.type === 'multi') {
     for (const p of ans.parts) numericStrings(p).forEach((s) => out.add(s));
+  } else if (ans.type === 'vector') {
+    for (const p of ans.components) numericStrings(p).forEach((s) => out.add(s));
   } else if (ans.type === 'choice') {
     if (ans.value) out.add(ans.value.toLowerCase());
+  } else if (ans.type === 'boolean' || ans.type === 'expression') {
+    if (ans.expr) out.add(ans.expr.toLowerCase().replace(/\s+/g, ''));
+  } else if (ans.type === 'sequence') {
+    if (ans.values) out.add(ans.values.join('').toLowerCase());
+  } else if (ans.type === 'complexity') {
+    if (ans.value) out.add(ans.value.toLowerCase().replace(/\s+/g, ''));
   }
   return out;
 }
@@ -41,13 +49,15 @@ function numericStrings(ans) {
 function containsAnswer(text, ans) {
   if (!text) return false;
   const lower = text.toLowerCase();
+  const noSpace = lower.replace(/\s+/g, '');
   for (const s of numericStrings(ans)) {
     if (s.length === 0) continue;
     if (/^-?\d+(\.\d+)?$/.test(s)) {
       const esc = s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const re = new RegExp(`(?<![\\d.])${esc}(?![\\d.])`);
+      // Ignore digits embedded in identifiers/subscripts (z_1, x1, h2).
+      const re = new RegExp(`(?<![\\d.A-Za-z_])${esc}(?![\\d.])`);
       if (re.test(text)) return true;
-    } else if (lower.includes(s)) {
+    } else if (noSpace.includes(s.replace(/\s+/g, ''))) {
       return true;
     }
   }
@@ -70,6 +80,16 @@ function checkAnswer(ans, where) {
     if (!Array.isArray(ans.parts) || ans.parts.length === 0)
       errors.push(`${where}: multi answer has no parts`);
     else ans.parts.forEach((p) => checkAnswer(p, `${where}[${p.key}]`));
+  } else if (ans.type === 'vector') {
+    if (!Array.isArray(ans.components) || ans.components.length === 0)
+      errors.push(`${where}: vector has no components`);
+    else ans.components.forEach((p) => checkAnswer(p, `${where}[${p.key}]`));
+  } else if (ans.type === 'boolean' || ans.type === 'expression') {
+    if (!ans.expr || typeof ans.expr !== 'string') errors.push(`${where}: missing expr`);
+  } else if (ans.type === 'sequence') {
+    if (!Array.isArray(ans.values) || ans.values.length === 0) errors.push(`${where}: missing values`);
+  } else if (ans.type === 'complexity') {
+    if (!ans.value) errors.push(`${where}: missing complexity value`);
   } else {
     errors.push(`${where}: unknown answer type "${ans.type}"`);
   }

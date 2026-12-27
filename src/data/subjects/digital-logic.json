@@ -1,3 +1,60 @@
 {
-  "problems": []
+  "problems": [
+    {
+      "id": "dld-001",
+      "subject": "digital-logic",
+      "section": "dld-adders",
+      "number": 1,
+      "title": "Three-judge voting machine: majority logic",
+      "difficulty": "easy",
+      "statement": "A voting machine has three judges $A$, $B$, $C$. Each presses a button (1 = yes, 0 = no). The output $F$ is 1 exactly when a majority (at least two) vote yes. Derive the logic, minimise it, and read the K-map.",
+      "given": [
+        { "label": "Inputs", "value": "A, B, C (active-high)" },
+        { "label": "Output", "value": "F = 1 iff at least two inputs are 1" }
+      ],
+      "assumptions": ["Active-high logic; no don't-cares.", "A is the most-significant bit of the minterm index."],
+      "visual": {
+        "type": "dld",
+        "kind": "kmap",
+        "vars": 3,
+        "minterms": [3, 5, 6, 7],
+        "groups": [[3, 7], [5, 7], [6, 7]],
+        "revealLevel": "l3"
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "How many of the 8 input combinations make $F = 1$?",
+          "answer": { "type": "integer", "value": 4, "display": "4" },
+          "hint": "List the combinations with at least two 1s.",
+          "hint2": "Count the weight-2 and weight-3 rows of the truth table.",
+          "solution": "The rows with at least two 1s are 011, 101, 110, 111 — minterms 3, 5, 6, 7. That is 4 combinations."
+        },
+        {
+          "id": "l2",
+          "question": "Write $F$ as a sum-of-products boolean expression.",
+          "answer": { "type": "boolean", "expr": "AB+BC+AC", "display": "AB + BC + AC" },
+          "hint": "Each pair of judges being yes is enough; OR the pairs.",
+          "hint2": "F is the OR of the three pairwise ANDs.",
+          "solution": "A majority means at least one pair is yes: $F = AB + BC + AC$. (Any equivalent form is accepted, e.g. the canonical sum $A'BC+AB'C+ABC'+ABC$.)"
+        },
+        {
+          "id": "l3",
+          "question": "What is the minimum number of literals in a sum-of-products for $F$?",
+          "answer": { "type": "integer", "value": 6, "display": "6" },
+          "hint": "Group the 1s in the K-map into the largest possible blocks.",
+          "hint2": "Three essential prime implicants, each a 2-literal product.",
+          "solution": "The K-map gives three essential prime implicants: $AB$, $BC$, $AC$ (each covers a minterm the others miss). Minimal SOP $F=AB+BC+AC$ has $2+2+2=6$ literals."
+        },
+        {
+          "id": "l4",
+          "question": "For $A=1, B=0, C=1$, what is $F$?",
+          "answer": { "type": "integer", "value": 1, "display": "1" },
+          "hint": "Substitute into your expression, or count the yes votes.",
+          "hint2": "Two of the three inputs are yes.",
+          "solution": "$A=1,B=0,C=1$ has two yes votes (A and C), a majority, so $F=1$. Check: $AC=1$ makes $F=1$."
+        }
+      ]
+    }
+  ]
 }

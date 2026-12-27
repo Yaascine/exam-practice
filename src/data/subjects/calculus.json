@@ -1,3 +1,72 @@
 {
-  "problems": []
+  "problems": [
+    {
+      "id": "calc-001",
+      "subject": "calculus",
+      "section": "calc-fourier-series",
+      "number": 1,
+      "title": "Fourier series of the sawtooth f(x) = x",
+      "difficulty": "medium",
+      "statement": "Let $f(x) = x$ on $-\\pi < x < \\pi$, extended periodically with period $2\\pi$. Use symmetry to shortcut the coefficients, compute the first sine coefficients, and build the partial sum. The plot shows the target (dashed) and the partial sum (solid) as you add terms.",
+      "given": [
+        { "label": "$f(x)$", "value": "x on (−π, π)" },
+        { "label": "Period", "value": "2π" }
+      ],
+      "assumptions": [
+        "Fourier series convention: $f(x) \\sim \\frac{a_0}{2} + \\sum_{n\\ge1}[a_n\\cos(nx)+b_n\\sin(nx)]$, with $a_n=\\frac1\\pi\\int_{-\\pi}^{\\pi}f\\cos(nx)\\,dx$, $b_n=\\frac1\\pi\\int_{-\\pi}^{\\pi}f\\sin(nx)\\,dx$."
+      ],
+      "visual": {
+        "type": "calculus",
+        "kind": "fourier",
+        "period": 6.283185307,
+        "a0": 0,
+        "an": [],
+        "bn": [2, -1, 0.666666667, -0.5, 0.4, -0.333333333],
+        "fn": "x",
+        "xRange": [-3.14159265, 3.14159265]
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Is $f$ even, odd, or neither on $(−\\pi,\\pi)$?",
+          "answer": { "type": "choice", "value": "odd", "options": ["even", "odd", "neither"], "display": "odd" },
+          "hint": "Compare $f(-x)$ with $f(x)$.",
+          "hint2": "$f(-x) = -x = -f(x)$.",
+          "solution": "$f(-x)=-x=-f(x)$, so $f$ is odd."
+        },
+        {
+          "id": "l2",
+          "question": "Which coefficients are all zero?",
+          "answer": { "type": "choice", "value": "cosine terms (a0, an)", "options": ["cosine terms (a0, an)", "sine terms (bn)", "neither"], "display": "cosine terms (a0, an)" },
+          "hint": "Odd functions have only one kind of term.",
+          "hint2": "The integrand $f(x)\\cos(nx)$ is odd, so its symmetric integral vanishes.",
+          "solution": "For an odd $f$, $a_0=0$ and $a_n=0$ (odd × even = odd, integrates to 0 over a symmetric interval). Only $b_n$ survive."
+        },
+        {
+          "id": "l3",
+          "question": "Compute $b_1$.",
+          "answer": { "type": "decimal", "value": 2, "display": "2" },
+          "hint": "Integrate $x\\sin(x)$ by parts over the symmetric interval.",
+          "hint2": "$b_n=\\frac{1}{\\pi}\\int_{-\\pi}^{\\pi}x\\sin(nx)\\,dx$; the antiderivative is $-x\\cos x+\\sin x$.",
+          "solution": "$b_1=\\frac1\\pi\\int_{-\\pi}^{\\pi}x\\sin x\\,dx=\\frac2\\pi\\int_0^\\pi x\\sin x\\,dx$. By parts $\\int_0^\\pi x\\sin x\\,dx=[-x\\cos x+\\sin x]_0^\\pi=\\pi$. So $b_1=\\frac2\\pi\\cdot\\pi=2$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute $b_2$.",
+          "answer": { "type": "decimal", "value": -1, "display": "−1" },
+          "hint": "The sine coefficients alternate in sign and shrink as $n$ grows.",
+          "hint2": "Use the general sine-coefficient formula for this odd sawtooth, evaluated at the second harmonic.",
+          "solution": "In general $b_n=\\frac{2(-1)^{n+1}}{n}$. For $n=2$: $b_2=\\frac{2(-1)^3}{2}=-1$."
+        },
+        {
+          "id": "l5",
+          "question": "Write the partial sum with the first two nonzero terms (as an expression in $x$).",
+          "answer": { "type": "expression", "expr": "2sin(x)-sin(2x)", "variables": ["x"], "display": "2 sin(x) − sin(2x)" },
+          "hint": "Combine $b_1\\sin(x)+b_2\\sin(2x)$.",
+          "hint2": "Substitute the $b_1$ and $b_2$ you found.",
+          "solution": "$S_2(x)=b_1\\sin x+b_2\\sin 2x=2\\sin x-\\sin 2x$. Adding more terms makes the solid curve hug the dashed line $f(x)=x$ (try the slider)."
+        }
+      ]
+    }
+  ]
 }

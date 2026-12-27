@@ -1,3 +1,72 @@
 {
-  "problems": []
+  "problems": [
+    {
+      "id": "aim-001",
+      "subject": "ai-ml",
+      "section": "aim-neural-nets",
+      "number": 1,
+      "title": "Forward pass and one gradient in a tiny network",
+      "difficulty": "medium",
+      "statement": "A network has 2 inputs, 2 hidden neurons with ReLU, and 1 linear output. Inputs are $x_1=1, x_2=2$. Hidden weights/biases: $h_1: (0.5, -1), b=0.5$; $h_2: (1, 0.5), b=-1$. Output weights $(v_1,v_2)=(2,3)$, bias $c=0.5$. The target is $t=2$ and the loss is $L=\\tfrac12(y-t)^2$. Compute the forward pass, the loss, and one gradient.",
+      "given": [
+        { "label": "Inputs", "value": "x₁=1, x₂=2" },
+        { "label": "h₁", "value": "w=(0.5, −1), b=0.5" },
+        { "label": "h₂", "value": "w=(1, 0.5), b=−1" },
+        { "label": "Output", "value": "v=(2, 3), c=0.5" },
+        { "label": "Target / loss", "value": "t=2, L=½(y−t)²" }
+      ],
+      "assumptions": ["ReLU(z)=max(0,z).", "Output is linear (no activation).", "Weights multiply inputs as w·x."],
+      "visual": {
+        "type": "ai",
+        "kind": "network",
+        "layers": [2, 2, 1],
+        "weights": [[[0.5, 1], [-1, 0.5]], [[2], [3]]],
+        "values": [[1, 2], [0, 1], [3.5]],
+        "labels": ["input", "hidden (ReLU)", "output"],
+        "revealLevel": "l3"
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "Compute the pre-activation $z_1$ of hidden neuron $h_1$.",
+          "answer": { "type": "decimal", "value": -1, "display": "−1" },
+          "hint": "Take the dot product of the inputs with h₁'s weights, then add the bias.",
+          "hint2": "$z = w\\cdot x + b$ (dot product of inputs and weights, plus bias).",
+          "solution": "$z_1 = 0.5(1) + (-1)(2) + 0.5 = 0.5 - 2 + 0.5 = -1$."
+        },
+        {
+          "id": "l2",
+          "question": "What is the activation $a_1 = \\mathrm{ReLU}(z_1)$?",
+          "answer": { "type": "decimal", "value": 0, "abs": 0.001, "display": "0" },
+          "hint": "ReLU passes positive values and clips negatives.",
+          "hint2": "ReLU is the positive part — it clips negative inputs to zero.",
+          "solution": "$z_1=-1<0$, so $a_1=\\mathrm{ReLU}(-1)=0$."
+        },
+        {
+          "id": "l3",
+          "question": "Compute the output $y$.",
+          "answer": { "type": "decimal", "value": 3.5, "display": "3.5" },
+          "hint": "You also need $a_2$; then combine with the output weights and bias.",
+          "hint2": "Find $a_2$ from its own dot product, then $y = v_1 a_1 + v_2 a_2 + c$.",
+          "solution": "$z_2=1+1-1=1$, $a_2=\\mathrm{ReLU}(1)=1$. Then $y=2(0)+3(1)+0.5=3.5$."
+        },
+        {
+          "id": "l4",
+          "question": "Compute the loss $L$.",
+          "answer": { "type": "decimal", "value": 1.125, "display": "1.125" },
+          "hint": "Plug y and t into the squared-error loss.",
+          "hint2": "$L=\\tfrac12(y-t)^2$.",
+          "solution": "$y-t=3.5-2=1.5$. $L=\\tfrac12(1.5)^2=\\tfrac12(2.25)=1.125$."
+        },
+        {
+          "id": "l5",
+          "question": "Compute $\\partial L/\\partial v_2$ (the output weight on $a_2$).",
+          "answer": { "type": "decimal", "value": 1.5, "display": "1.5" },
+          "hint": "Chain rule through the output: the error times the presynaptic activation.",
+          "hint2": "$\\partial L/\\partial v_2=(y-t)\\,a_2$.",
+          "solution": "$\\frac{\\partial L}{\\partial v_2}=\\frac{\\partial L}{\\partial y}\\frac{\\partial y}{\\partial v_2}=(y-t)\\,a_2=1.5\\times1=1.5$."
+        }
+      ]
+    }
+  ]
 }

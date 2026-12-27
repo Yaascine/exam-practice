@@ -12,6 +12,10 @@ export function subjectForProblem(problemId: string): SubjectMeta | undefined {
   return catalog.subjects.find((s) => s.idPrefix === prefix);
 }
 
+export function loadAll(): Promise<Problem[]> {
+  return Promise.all(catalog.subjects.map((s) => loadSubject(s.id))).then((arr) => arr.flat());
+}
+
 const cache = new Map<string, Promise<Problem[]>>();
 
 // Each subject's content is a separate chunk, loaded only when opened.

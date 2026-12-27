@@ -645,3 +645,358 @@ main {
 .katex {
   font-size: 1.02em;
 }
+
+/* ---- subject visuals ---- */
+.visual-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.8rem;
+  margin: 0.8rem 0;
+  overflow-x: auto;
+}
+.visual-note {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin: 0.4rem 0 0;
+}
+.tt {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin: 0 auto;
+}
+.tt th,
+.tt td {
+  border: 1px solid var(--line);
+  padding: 0.2rem 0.6rem;
+  text-align: center;
+}
+.tt th {
+  background: var(--bg);
+}
+.tt-out {
+  color: var(--accent);
+  font-weight: 600;
+}
+.kmap {
+  display: grid;
+  gap: 3px;
+  justify-content: center;
+  align-items: center;
+}
+.kmap-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+.kmap-cell {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.kmap-cell.picked {
+  background: var(--accent-soft);
+}
+.state-svg,
+.graph-svg,
+.tree-svg,
+.net-svg,
+.plot-svg {
+  width: 100%;
+  height: auto;
+  color: var(--ink);
+  display: block;
+}
+.clock-row,
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+.slider-row input[type='range'] {
+  flex: 1;
+  min-width: 8rem;
+  accent-color: var(--accent);
+}
+.three-wrap {
+  width: 100%;
+  height: 300px;
+}
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 150px;
+  padding: 0.4rem;
+}
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  min-width: 0;
+}
+.bar-block {
+  width: 100%;
+  max-width: 34px;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+  transition: height 0.2s;
+}
+.bar-block.changed {
+  background: var(--warn);
+}
+.bar-val {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.hash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 6px;
+}
+.hash-slot {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+  background: var(--bg);
+}
+.hash-index {
+  color: var(--muted);
+  font-size: 0.75rem;
+  min-width: 1.2rem;
+}
+.hash-keys {
+  font-size: 0.85rem;
+}
+
+/* ---- features ---- */
+.app-nav {
+  display: flex;
+  gap: 0.2rem;
+  flex-wrap: wrap;
+  padding: 0.3rem 1rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+.app-nav a {
+  color: var(--muted);
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+}
+.app-nav a:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+.filter-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0.7rem 0;
+  align-items: center;
+}
+.filter-row select,
+.filter-row input[type='date'],
+.filter-row input[type='number'],
+.exam-setup select,
+.exam-setup input {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.85rem;
+}
+.filter-row .answer-text {
+  flex: 1;
+  min-width: 12rem;
+}
+.legend {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+.grid-section h2 {
+  font-size: 0.95rem;
+  margin: 1rem 0 0.4rem;
+}
+.qgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 6px;
+}
+.qcell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.4rem 0;
+  background: var(--card);
+  color: var(--ink);
+}
+.qcell:hover {
+  text-decoration: none;
+  border-color: var(--subj);
+}
+.qcell-num {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.qcell-icon {
+  font-size: 0.8rem;
+}
+.qcell.st-solved {
+  background: var(--good-soft);
+  border-color: var(--good);
+}
+.qcell.st-helped {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+}
+.qcell.st-progress {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.qcell.st-skipped {
+  opacity: 0.6;
+}
+.subject-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.bookmark-btn.active {
+  color: var(--warn);
+  border-color: var(--warn);
+}
+.exam-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-width: 480px;
+}
+.exam-setup label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+}
+.exam-setup fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem;
+}
+.check-label {
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  padding: 0.15rem 0;
+}
+.exam-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 0.5rem 0;
+  z-index: 5;
+}
+.timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--accent);
+}
+.timer.low {
+  color: var(--bad);
+}
+.exam-problem {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  margin: 0.8rem 0;
+}
+.exam-part {
+  margin: 0.7rem 0;
+  border-top: 1px dashed var(--line);
+  padding-top: 0.5rem;
+}
+.exam-result {
+  background: var(--card);
+  border: 1px solid var(--good);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  margin: 0.8rem 0;
+}
+.calc {
+  max-width: 340px;
+}
+.calc-display {
+  width: 100%;
+  margin-bottom: 0.3rem;
+}
+.calc-result {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent);
+  min-height: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+.calc-grid .btn {
+  padding: 0.5rem 0;
+}
+.scratchpad {
+  width: 100%;
+  min-height: 240px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 0.7rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+.formula-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+.formula-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.8rem;
+}
+.formula-name {
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: block;
+}

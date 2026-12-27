@@ -1,3 +1,71 @@
 {
-  "problems": []
+  "problems": [
+    {
+      "id": "dsa-001",
+      "subject": "dsa",
+      "section": "dsa-graphs-intro",
+      "number": 1,
+      "title": "BFS order and distances on a six-vertex graph",
+      "difficulty": "easy",
+      "statement": "An undirected graph has vertices $A$–$F$ and edges $AB, AC, BD, CD, CE, DF, EF$. Run breadth-first search from $A$. When several neighbours are available, visit them in alphabetical order, and mark a vertex visited when it is enqueued.",
+      "given": [
+        { "label": "Edges", "value": "AB, AC, BD, CD, CE, DF, EF" },
+        { "label": "Start", "value": "A" },
+        { "label": "Tie-break", "value": "alphabetical; mark visited on enqueue" }
+      ],
+      "assumptions": ["Undirected, unweighted graph.", "BFS uses a FIFO queue."],
+      "visual": {
+        "type": "dsa",
+        "kind": "graph",
+        "nodes": [
+          { "id": "A", "x": 60, "y": 130 },
+          { "id": "B", "x": 170, "y": 50 },
+          { "id": "C", "x": 170, "y": 210 },
+          { "id": "D", "x": 280, "y": 130 },
+          { "id": "E", "x": 300, "y": 225 },
+          { "id": "F", "x": 395, "y": 130 }
+        ],
+        "edges": [
+          { "a": "A", "b": "B" }, { "a": "A", "b": "C" }, { "a": "B", "b": "D" },
+          { "a": "C", "b": "D" }, { "a": "C", "b": "E" }, { "a": "D", "b": "F" }, { "a": "E", "b": "F" }
+        ],
+        "order": ["A", "B", "C", "D", "E", "F"],
+        "revealLevel": "l2"
+      },
+      "levels": [
+        {
+          "id": "l1",
+          "question": "What is the degree of vertex $A$?",
+          "answer": { "type": "integer", "value": 2, "display": "2" },
+          "hint": "Count the edges touching A.",
+          "hint2": "A appears in edges AB and AC.",
+          "solution": "A is an endpoint of AB and AC only, so deg(A) = 2."
+        },
+        {
+          "id": "l2",
+          "question": "Give the BFS visit order from $A$ (alphabetical tie-break).",
+          "answer": { "type": "sequence", "values": ["A", "B", "C", "D", "E", "F"], "display": "A B C D E F" },
+          "hint": "Use a queue; enqueue neighbours alphabetically as you dequeue.",
+          "hint2": "After A, enqueue B then C; process B (adds D), then C (adds E).",
+          "solution": "Queue trace: visit A → enqueue B,C. Dequeue B → enqueue D. Dequeue C → D already seen, enqueue E. Dequeue D → enqueue F. Dequeue E, F (nothing new). Order: A B C D E F."
+        },
+        {
+          "id": "l3",
+          "question": "What is the shortest-path distance (in edges) from $A$ to $F$?",
+          "answer": { "type": "integer", "value": 3, "display": "3" },
+          "hint": "BFS layers give shortest distances in an unweighted graph.",
+          "hint2": "F is first reached in the third layer.",
+          "solution": "Layers: {A}, {B,C}, {D,E}, {F}. F is in layer 3, so dist(A,F)=3 (e.g. A–B–D–F)."
+        },
+        {
+          "id": "l4",
+          "question": "How many vertices are at distance exactly 2 from $A$?",
+          "answer": { "type": "integer", "value": 2, "display": "2" },
+          "hint": "Look at the second BFS layer.",
+          "hint2": "The layer after {B,C}.",
+          "solution": "Distance-2 vertices are D and E — two vertices."
+        }
+      ]
+    }
+  ]
 }

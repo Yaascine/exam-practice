@@ -1,7 +1,48 @@
 import { useRef, type CSSProperties } from 'react';
+import { useState } from 'react';
 import { catalog } from '../data';
 import { href } from '../lib/router';
-import { useProgress, solvedCountForPrefix, exportProgress, importProgress } from '../lib/progress';
+import { useProgress, solvedCountForPrefix, exportProgress, importProgress, addExamDate, removeExamDate, daysUntil } from '../lib/progress';
+
+function ExamDates() {
+  const store = useProgress();
+  const [subject, setSubject] = useState(catalog.subjects[0].id);
+  const [date, setDate] = useState('');
+  const remaining = (id: string) => {
+    const meta = catalog.subjects.find((s) => s.id === id)!;
+    return Math.max(0, meta.target - solvedCountForPrefix(meta.idPrefix, store));
+  };
+  return (
+    <section className="home-tools">
+      <h2>Exam dates</h2>
+      <div className="filter-row">
+        <select value={subject} onChange={(e) => setSubject(e.target.value)} aria-label="exam subject">
+          {catalog.subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+        </select>
+        <input type="date" value={date} onChange={(e) => setDate(e.target.value)} aria-label="exam date" />
+        <button type="button" className="btn" onClick={() => { if (date) { addExamDate(subject, date); setDate(''); } }}>Add</button>
+      </div>
+      {store.examDates.length === 0 ? (
+        <p className="honest-note">Add an exam date to see days left and a suggested daily target.</p>
+      ) : (
+        <div className="problem-list">
+          {store.examDates.map((e) => {
+            const d = daysUntil(e.date);
+            const perDay = d > 0 ? Math.ceil(remaining(e.subject) / d) : remaining(e.subject);
+            return (
+              <div key={e.id} className="problem-row">
+                <span className="problem-row-title">{catalog.subjects.find((s) => s.id === e.subject)?.name}</span>
+                <span className="visual-note">{e.date} · {d < 0 ? 'past' : `${d} days left`}</span>
+                <span className="diff-chip diff-medium">{d > 0 ? `~${perDay}/day` : `${remaining(e.subject)} left`}</span>
+                <button type="button" className="btn ghost" onClick={() => removeExamDate(e.id)}>✕</button>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
 
 function continueTarget(subjectId: string, prefix: string, store: ReturnType<typeof useProgress>): string {
   const inProgress = Object.entries(store.problems).find(
@@ -65,13 +106,15 @@ export function Home() {
               <div className="bar">
                 <div className="bar-fill" style={{ width: `${(solved / s.target) * 100}%` }} />
               </div>
-              <a className="btn primary" href={continueTarget(s.id, s.idPrefix, store)}>
-                Continue →
-              </a>
+              <div className="level-actions">
+                <a className="btn primary" href={continueTarget(s.id, s.idPrefix, store)}>Continue →</a>
+                <a className="btn" href={href.grid(s.id)}>All questions</a>
+              </div>
             </div>
           );
         })}
       </div>
+      <ExamDates />
       <section className="home-tools">
         <h2>Your progress</h2>
         <p>Saved on this device. Export a backup or import one from another device.</p>

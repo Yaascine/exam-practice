@@ -1,0 +1,46 @@
+{
+  "microelectronics": [
+    { "name": "MOS square law (saturation)", "tex": "I_D = \\tfrac{1}{2}\\mu_n C_{ox}\\tfrac{W}{L}(V_{GS}-V_t)^2" },
+    { "name": "Overdrive & saturation condition", "tex": "V_{OV}=V_{GS}-V_t,\\quad V_{DS}\\ge V_{OV}" },
+    { "name": "Transconductance", "tex": "g_m = k V_{OV} = \\frac{2I_D}{V_{OV}} = \\sqrt{2k I_D}" },
+    { "name": "CS gain (no degeneration)", "tex": "A_v = -g_m (R_D \\parallel r_o)" },
+    { "name": "CS with source degeneration", "tex": "A_v \\approx \\frac{-g_m R_D}{1+g_m R_S}" },
+    { "name": "Source follower gain", "tex": "A_v = \\frac{g_m R_S}{1+g_m R_S}" },
+    { "name": "BJT small signal", "tex": "g_m=\\frac{I_C}{V_T},\\quad r_\\pi=\\frac{\\beta}{g_m},\\quad r_o=\\frac{V_A}{I_C}" },
+    { "name": "CE gain", "tex": "A_v = -g_m (R_C\\parallel r_o)" },
+    { "name": "Voltage divider bias", "tex": "V_G = V_{DD}\\frac{R_2}{R_1+R_2}" }
+  ],
+  "digital-logic": [
+    { "name": "De Morgan", "tex": "(A+B)'=A'B',\\quad (AB)'=A'+B'" },
+    { "name": "XOR / XNOR", "tex": "A\\oplus B = A'B+AB',\\quad (A\\oplus B)'=AB+A'B'" },
+    { "name": "Full adder", "tex": "S=A\\oplus B\\oplus C_{in},\\quad C_{out}=AB+C_{in}(A\\oplus B)" },
+    { "name": "JK flip-flop", "tex": "Q^{+}=JQ'+K'Q" },
+    { "name": "D / T flip-flops", "tex": "Q^{+}=D,\\quad Q^{+}=T\\oplus Q" },
+    { "name": "Minterm count", "tex": "n\\text{ variables}\\Rightarrow 2^n\\text{ minterms}" }
+  ],
+  "calculus": [
+    { "name": "Gradient & directional derivative", "tex": "\\nabla f,\\quad D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u" },
+    { "name": "Curvature", "tex": "\\kappa=\\frac{\\|\\mathbf r'\\times\\mathbf r''\\|}{\\|\\mathbf r'\\|^3}" },
+    { "name": "Green's theorem", "tex": "\\oint_C P\\,dx+Q\\,dy=\\iint_D(Q_x-P_y)\\,dA" },
+    { "name": "Stokes' theorem", "tex": "\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS" },
+    { "name": "Divergence theorem", "tex": "\\iint_S\\mathbf F\\cdot\\mathbf n\\,dS=\\iiint_V\\nabla\\cdot\\mathbf F\\,dV" },
+    { "name": "Fourier coefficients", "tex": "a_n=\\frac1\\pi\\int_{-\\pi}^{\\pi}f\\cos nx\\,dx,\\quad b_n=\\frac1\\pi\\int_{-\\pi}^{\\pi}f\\sin nx\\,dx" },
+    { "name": "Fourier transform convention", "tex": "\\hat f(\\omega)=\\int_{-\\infty}^{\\infty}f(t)e^{-i\\omega t}\\,dt" }
+  ],
+  "dsa": [
+    { "name": "Master theorem", "tex": "T(n)=aT(n/b)+f(n)" },
+    { "name": "Common growth classes", "tex": "O(1)<O(\\log n)<O(n)<O(n\\log n)<O(n^2)<O(2^n)" },
+    { "name": "Comparison sort lower bound", "tex": "\\Omega(n\\log n)" },
+    { "name": "Hash load factor", "tex": "\\alpha = n/m" },
+    { "name": "BFS / DFS", "tex": "O(V+E)" },
+    { "name": "Dijkstra (binary heap)", "tex": "O((V+E)\\log V)" }
+  ],
+  "ai-ml": [
+    { "name": "ReLU / sigmoid", "tex": "\\mathrm{ReLU}(z)=\\max(0,z),\\quad \\sigma(z)=\\frac{1}{1+e^{-z}}" },
+    { "name": "MSE loss & gradient", "tex": "L=\\tfrac12(y-t)^2,\\quad \\frac{\\partial L}{\\partial w}=(y-t)\\frac{\\partial y}{\\partial w}" },
+    { "name": "Gradient descent", "tex": "w\\leftarrow w-\\eta\\,\\nabla_w L" },
+    { "name": "k-means assignment", "tex": "c_i=\\arg\\min_k\\|x_i-\\mu_k\\|^2" },
+    { "name": "Gini impurity", "tex": "G=1-\\sum_k p_k^2" },
+    { "name": "Bagging vs boosting", "tex": "\\text{bagging: parallel, reduces variance; boosting: sequential, reduces bias}" }
+  ]
+}

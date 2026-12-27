@@ -1,6 +1,7 @@
 import type { AnswerSpec, DecimalAnswer, PartAnswer } from '../types';
 import { parseAnswer, type DropdownPrefix, type ParseResult } from './parser';
 import { formatPlain } from './format';
+import { checkBoolean, checkExpression, checkSequence, checkComplexity } from './advanced';
 
 export interface CheckResult {
   verdict: 'correct' | 'wrong' | 'invalid';
@@ -116,40 +117,57 @@ function checkPart(part: PartAnswer, input: StudentInput): CheckResult {
       return checkInteger(part, input);
     case 'choice':
       return checkChoice(part, input);
+    case 'expression':
+      return checkExpression(part, input);
   }
 }
 
-/** Check one level's answer. `inputs` is keyed by part key for multi answers. */
-export function checkAnswer(spec: AnswerSpec, inputs: Record<string, StudentInput>): CheckResult {
-  if (spec.type === 'multi') {
-    const parts: Record<string, CheckResult> = {};
-    let allCorrect = true;
-    let anyInvalid = false;
-    for (const part of spec.parts) {
-      const input = inputs[part.key] ?? { text: '', prefix: 'none' };
-      const r = checkPart(part, input);
-      parts[part.key] = r;
-      if (r.verdict !== 'correct') allCorrect = false;
-      if (r.verdict === 'invalid') anyInvalid = true;
-    }
-    if (allCorrect) return { verdict: 'correct', parts };
-    const wrongLabels = spec.parts
-      .filter((pt) => parts[pt.key].verdict !== 'correct')
-      .map((pt) => pt.label);
-    return {
-      verdict: anyInvalid ? 'invalid' : 'wrong',
-      parts,
-      message: `Check: ${wrongLabels.join(', ')}.`
-    };
+function checkParts(parts: PartAnswer[], inputs: Record<string, StudentInput>): CheckResult {
+  const results: Record<string, CheckResult> = {};
+  let allCorrect = true;
+  let anyInvalid = false;
+  for (const part of parts) {
+    const input = inputs[part.key] ?? { text: '', prefix: 'none' };
+    const r = checkPart(part, input);
+    results[part.key] = r;
+    if (r.verdict !== 'correct') allCorrect = false;
+    if (r.verdict === 'invalid') anyInvalid = true;
   }
+  if (allCorrect) return { verdict: 'correct', parts: results };
+  const wrongLabels = parts.filter((pt) => results[pt.key].verdict !== 'correct').map((pt) => pt.label);
+  return {
+    verdict: anyInvalid ? 'invalid' : 'wrong',
+    parts: results,
+    message: `Check: ${wrongLabels.join(', ')}.`
+  };
+}
+
+/** Check one level's answer. `inputs` is keyed by part key for multi/vector. */
+export function checkAnswer(spec: AnswerSpec, inputs: Record<string, StudentInput>): CheckResult {
+  if (spec.type === 'multi') return checkParts(spec.parts, inputs);
+  if (spec.type === 'vector') return checkParts(spec.components, inputs);
   const input = inputs['main'] ?? { text: '', prefix: 'none' };
-  return checkPart({ ...spec, key: 'main', label: '' } as PartAnswer, input);
+  switch (spec.type) {
+    case 'boolean':
+      return checkBoolean(spec, input);
+    case 'expression':
+      return checkExpression(spec, input);
+    case 'sequence':
+      return checkSequence(spec, input);
+    case 'complexity':
+      return checkComplexity(spec, input);
+    default:
+      return checkPart({ ...spec, key: 'main', label: '' } as PartAnswer, input);
+  }
 }
 
 /** Live preview for the input box ("Read as ..."). */
 export function previewInput(spec: AnswerSpec, input: StudentInput): string {
   if (spec.type === 'choice') return input.text ? `Selected: ${input.text}` : '';
   if (spec.type === 'integer') return input.text.trim() ? `Read as ${input.text.trim()}` : '';
+  if (spec.type === 'boolean' || spec.type === 'expression' || spec.type === 'sequence' || spec.type === 'complexity') {
+    return input.text.trim() ? `Read as ${input.text.trim()}` : '';
+  }
   const p = parseAnswer(input.text, input.prefix);
   if (!p.ok) return input.text.trim() ? '…' : '';
   const unit = spec.type === 'decimal' ? spec.unit : undefined;

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import type { Level, PartAnswer, Problem } from '../lib/types';
+import type { AnswerSpec, Level, Problem } from '../lib/types';
 import { loadSubject, subjectForProblem } from '../data';
 import { href } from '../lib/router';
 import {
@@ -10,12 +10,15 @@ import {
   markProblemSkipped,
   resetProblem,
   levelIsDone,
-  problemStatus
+  problemStatus,
+  recordWrong,
+  toggleBookmark
 } from '../lib/progress';
 import { checkAnswer, type CheckResult, type StudentInput } from '../lib/answer/checker';
+import { printPaper } from '../lib/print';
 import { TeX } from './TeX';
 import { AnswerInput } from './AnswerInput';
-import { CircuitView } from './circuit/CircuitView';
+import { ProblemVisual } from './visuals/ProblemVisual';
 
 const REPO = 'Yaascine/exam-practice';
 
@@ -86,11 +89,14 @@ function CurrentLevel({
   onReveal: () => void;
   onSkip: () => void;
 }) {
-  const isMulti = level.answer.type === 'multi';
-  const parts: PartAnswer[] =
+  const isMulti = level.answer.type === 'multi' || level.answer.type === 'vector';
+  type Single = Exclude<AnswerSpec, { type: 'multi' } | { type: 'vector' }>;
+  const parts: { spec: Single; key: string; label: string }[] =
     level.answer.type === 'multi'
-      ? level.answer.parts
-      : [{ ...level.answer, key: 'main', label: '' }];
+      ? level.answer.parts.map((p) => ({ spec: p, key: p.key, label: p.label }))
+      : level.answer.type === 'vector'
+        ? level.answer.components.map((p) => ({ spec: p, key: p.key, label: p.label }))
+        : [{ spec: level.answer, key: 'main', label: '' }];
   const [inputs, setInputs] = useState<Record<string, StudentInput>>(() =>
     Object.fromEntries(parts.map((p) => [p.key, { text: '', prefix: 'none' }]))
   );
@@ -116,7 +122,7 @@ function CurrentLevel({
         {parts.map((p, i) => (
           <AnswerInput
             key={p.key}
-            spec={p}
+            spec={p.spec}
             label={isMulti ? p.label : undefined}
             input={inputs[p.key] ?? { text: '', prefix: 'none' }}
             autoFocus={i === 0}
@@ -265,6 +271,8 @@ export function ProblemPage({ problemId }: { problemId: string }) {
     if (result.verdict === 'correct') {
       markLevel(problem.id, currentLevel.id, 'solved', currentLevel.boss ? 25 : 10);
       setBanner(`Correct! Exact value: ${currentLevel.answer.display}`);
+    } else if (result.verdict === 'wrong') {
+      recordWrong(problem.id, currentLevel.id);
     }
     return result;
   };
@@ -304,6 +312,15 @@ export function ProblemPage({ problemId }: { problemId: string }) {
             <span className="problem-number">#{problem.number}</span> {problem.title}
           </h1>
           <span className={`diff-chip diff-${problem.difficulty}`}>{problem.difficulty}</span>
+          <button
+            type="button"
+            className={`icon-btn bookmark-btn ${store.bookmarks.includes(problem.id) ? 'active' : ''}`}
+            aria-label="Bookmark this problem"
+            title="Bookmark"
+            onClick={() => toggleBookmark(problem.id)}
+          >
+            {store.bookmarks.includes(problem.id) ? '★' : '☆'}
+          </button>
         </div>
         <div className="problem-statement">
           <TeX block>{problem.statement}</TeX>
@@ -333,8 +350,8 @@ export function ProblemPage({ problemId }: { problemId: string }) {
         )}
       </header>
 
-      {problem.visual?.type === 'circuit' && (
-        <CircuitView circuit={problem.visual.circuit} params={problem.params ?? {}} solved={solvedSet} />
+      {problem.visual && (
+        <ProblemVisual visual={problem.visual} params={problem.params ?? {}} solved={solvedSet} />
       )}
 
       {nav}
@@ -384,6 +401,9 @@ export function ProblemPage({ problemId }: { problemId: string }) {
 
       <footer className="problem-footer">
         <span className="problem-id">ID: {problem.id}</span>
+        <button type="button" className="btn ghost" onClick={() => printPaper([problem], `${meta.name} — ${problem.title}`)}>
+          Print / PDF
+        </button>
         <a
           href={`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(
             `[${problem.id}] content issue`

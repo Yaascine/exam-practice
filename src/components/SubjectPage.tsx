@@ -32,6 +32,10 @@ export function SubjectPage({ subjectId }: { subjectId: string }) {
       </nav>
       <h1>{meta.name}</h1>
       <p className="subject-blurb">{meta.blurb}</p>
+      <div className="level-actions">
+        <a className="btn" href={href.grid(meta.id)}>All questions grid</a>
+        <a className="btn" href={href.exam()}>Exam Paper mode</a>
+      </div>
       <div className="overall-progress">
         <div className="bar big">
           <div className="bar-fill" style={{ width: `${(solvedTotal / meta.target) * 100}%` }} />

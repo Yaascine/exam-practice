@@ -2,14 +2,26 @@
 
 Honest counts. **Never claim 500 until all 500 exist and are verified.**
 
-## Current state: Round 0 (reference problem) — deployed for review
+## Current state: Round 1 (platform + one reference per subject)
 
-- Total verified problems: **1 / 500**
-- App shell, answer checker (41 unit tests), circuit renderer, hash routing,
-  lazy subject loading, offline PWA, progress export/import: **done**
-- Reference problem `mic-001` (6 levels incl. boss): **done & verified**
-  - Independent Python solver: all 6 levels PASS
-  - ngspice LEVEL=1 cross-check: V_G, V_D, V_S, I_D PASS
+- Total verified problems: **5 / 500** (one per subject)
+- App shell, hash routing, lazy subject loading, offline PWA, export/import: **done**
+- Answer checker: decimal, integer, choice, multi, **boolean (truth tables),
+  expression (sample points), sequence, complexity, vector** — **58 unit tests**
+- Visuals: circuits (DC + small-signal), DLD (truth table, K-map, state diagram
+  with clock), calculus (Fourier slider, Three.js curve/surface), DSA (array
+  steps, graph, recursion tree, hash), AI (network, scatter)
+- Features: question grid + filters, search, bookmarks, random unsolved,
+  mistakes list (1/3/7-day spaced review), Exam Paper mode (timed, graded,
+  section breakdown), Print/PDF (A4 question + solution papers, offline),
+  formula sheet, scientific calculator, scratchpad, exam dates + daily target,
+  XP + daily streak, boss levels
+- Reference problems (all independently verified):
+  - `mic-001` NMOS divider bias — Python solver + ngspice PASS
+  - `dld-001` majority voting — exhaustive truth table + prime implicants PASS
+  - `calc-001` Fourier of f(x)=x — numerical integration PASS
+  - `dsa-001` BFS order/distances — real BFS PASS
+  - `aim-001` forward pass + gradient — finite differences PASS
 
 ## Verified counts per section
 
@@ -29,10 +41,10 @@ Honest counts. **Never claim 500 until all 500 exist and are verified.**
 | Common-gate stage, comparison of CMOS topologies | 0 / 4 |
 | Op-amp as a black box: general considerations | 0 / 3 |
 
-### Digital Logic Design — 0 / 100 (all 13 sections 0)
-### Multivariable Calculus — 0 / 100 (all 9 sections 0)
-### Data Structures & Algorithms — 0 / 100 (all 8 sections 0)
-### AI & Machine Learning — 0 / 100 (all 6 sections 0)
+### Digital Logic Design — 1 / 100 (dld-adders 1/10; rest 0)
+### Multivariable Calculus — 1 / 100 (calc-fourier-series 1/14; rest 0)
+### Data Structures & Algorithms — 1 / 100 (dsa-graphs-intro 1/12; rest 0)
+### AI & Machine Learning — 1 / 100 (aim-neural-nets 1/18; rest 0)
 
 ## What to do next (per the build prompt's order of work)
 
@@ -50,19 +62,20 @@ Honest counts. **Never claim 500 until all 500 exist and are verified.**
 6. Final pass: links, visuals, counts, phone layout. `FINAL=1 npm run validate`.
 
 ## Features present now
-Home cards + progress bars, subject/section pages, problem page with level flow,
+Home cards + progress bars + exam dates, subject/section pages, question grid
+with filters, search, bookmarks, random unsolved, problem page with level flow,
 hints (2-stage), show-solution (confirm), skip level/problem, prev/next,
 close-answer checking with mistake detection, prefix dropdown + live preview,
-light/dark, keyboard (Enter/H/N), XP, progress export/import, report-a-mistake.
+mistakes list with spaced review, Exam Paper mode, Print/PDF, formula sheet,
+calculator, scratchpad, light/dark, keyboard (Enter/H/N), XP + daily streak,
+boss levels, progress export/import, report-a-mistake.
 
-## Features not yet built (later rounds)
-Question grid, search, bookmarks, random unsolved, mistakes list with spaced
-repetition, Exam Paper mode, Print/PDF, new-numbers regeneration, formula sheet,
-calculator, scratchpad, exam dates, daily streak, boss animations.
+## Features not yet built
+- New-numbers regeneration (needs per-problem parameter generators).
+- DLD gate schematic + timing diagram visuals (truth table/K-map/state done).
+- Boss animations / stars beyond XP+streak (deliberately low-key).
 
 ## Known limitations
 - Only the `nmos-divider-bias` circuit is drawn; other circuits need symbols
   added to the renderer as their problems are written.
-- Answer types implemented: decimal, integer, choice, multi. Boolean-expression,
-  maths-expression, vector, sequence and complexity checkers come with the
-  DLD/calculus/DSA rounds.
+- Content is far from 100/subject; counts above are honest.

@@ -140,7 +140,7 @@ function tokenize(src: string): Tok[] {
 
 class Parser {
   private pos = 0;
-  constructor(private toks: Tok[]) {}
+  constructor(private toks: Tok[], private vars: Record<string, number> = {}) {}
 
   private peek(): Tok | undefined {
     return this.toks[this.pos];
@@ -233,6 +233,7 @@ class Parser {
         return v;
       }
       if (name in CONSTANTS) return CONSTANTS[name];
+      if (name in this.vars) return this.vars[name];
       throw new Error(`Unknown symbol "${name}"`);
     }
     if (tok.t === 'op' && tok.v === '(') {
@@ -245,8 +246,23 @@ class Parser {
   }
 }
 
-export function evalExpression(src: string): number {
-  return new Parser(tokenize(src)).parse();
+export function evalExpression(src: string, vars: Record<string, number> = {}): number {
+  return new Parser(tokenize(src), vars).parse();
+}
+
+/** Free variable names in an expression (ids that are not constants/functions). */
+export function freeVariables(src: string): string[] {
+  const toks = tokenize(src);
+  const out = new Set<string>();
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i];
+    if (t.t !== 'id') continue;
+    const nxt = toks[i + 1];
+    const isCall = nxt && nxt.t === 'op' && nxt.v === '(';
+    if (isCall || t.v in CONSTANTS || t.v in FUNCTIONS) continue;
+    out.add(t.v);
+  }
+  return [...out].sort();
 }
 
 interface Suffix {

@@ -30,7 +30,39 @@ export interface ChoiceAnswer {
   display: string;
 }
 
-export type PartAnswer = (DecimalAnswer | IntegerAnswer | ChoiceAnswer) & {
+export interface BooleanAnswer {
+  type: 'boolean';
+  expr: string;
+  variables?: string[];
+  display: string;
+  minimal?: boolean;
+  literals?: number;
+}
+
+export interface ExpressionAnswer {
+  type: 'expression';
+  expr: string;
+  variables?: string[];
+  domain?: Record<string, [number, number]>;
+  rel?: number;
+  display: string;
+}
+
+export interface SequenceAnswer {
+  type: 'sequence';
+  values: string[];
+  alternatives?: string[][];
+  caseSensitive?: boolean;
+  display: string;
+}
+
+export interface ComplexityAnswer {
+  type: 'complexity';
+  value: string;
+  display: string;
+}
+
+export type PartAnswer = (DecimalAnswer | IntegerAnswer | ChoiceAnswer | ExpressionAnswer) & {
   key: string;
   label: string;
 };
@@ -41,7 +73,22 @@ export interface MultiAnswer {
   display: string;
 }
 
-export type AnswerSpec = DecimalAnswer | IntegerAnswer | ChoiceAnswer | MultiAnswer;
+export interface VectorAnswer {
+  type: 'vector';
+  components: PartAnswer[];
+  display: string;
+}
+
+export type AnswerSpec =
+  | DecimalAnswer
+  | IntegerAnswer
+  | ChoiceAnswer
+  | MultiAnswer
+  | BooleanAnswer
+  | ExpressionAnswer
+  | SequenceAnswer
+  | ComplexityAnswer
+  | VectorAnswer;
 
 export interface Level {
   id: string;
@@ -52,6 +99,13 @@ export interface Level {
   solution: string;
   boss?: boolean;
 }
+
+export type Visual =
+  | { type: 'circuit'; circuit: string }
+  | { type: 'dld'; kind: string; [k: string]: unknown }
+  | { type: 'calculus'; kind: string; [k: string]: unknown }
+  | { type: 'dsa'; kind: string; [k: string]: unknown }
+  | { type: 'ai'; kind: string; [k: string]: unknown };
 
 export interface Problem {
   id: string;
@@ -64,7 +118,7 @@ export interface Problem {
   given?: { label: string; value: string }[];
   assumptions?: string[];
   params?: Record<string, number>;
-  visual?: { type: 'circuit'; circuit: string };
+  visual?: Visual;
   levels: Level[];
 }
 
